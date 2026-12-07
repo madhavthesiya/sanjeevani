@@ -117,6 +117,8 @@ export type GraphStepHelpers = {
     error?: (message: string, meta?: Record<string, unknown>) => void
   }
   job?: { attempts: number; max_attempts: number }
+  /** graphile-worker's; aborts five seconds into a graceful shutdown (a deploy, a restart). */
+  abortSignal?: AbortSignal
   /** graphile-worker's; queues the heal again when every provider it may use is limited. */
   addJob?: (
     identifier: string,
@@ -1100,8 +1102,9 @@ export async function syncStep(
   deps: { github: SyncGitHub | null; store: SyncStore },
 ): Promise<void> {
   if (!deps.github) return
-  const report = await syncGithub(deps.github, deps.store)
-  helpers.logger.info('GitHub sync', {
+  // A deploy stops the worker; the pass stops with it instead of holding the stop for minutes.
+  const report = await syncGithub(deps.github, deps.store, undefined, helpers.abortSignal)
+  helpers.logger.info(report.stopped ? 'GitHub sync stopped for a shutdown' : 'GitHub sync', {
     installations: report.installations,
     repositories: report.repositories,
     queued: report.queued,

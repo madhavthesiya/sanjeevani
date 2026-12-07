@@ -129,6 +129,8 @@ export interface SyncReport {
   readonly queued: string[]
   readonly reviewed: string[]
   readonly errors: string[]
+  /** The worker began shutting down and the pass stopped before its end. */
+  readonly stopped: boolean
 }
 
 function message(error: unknown): string {
@@ -140,10 +142,16 @@ export function securityHealKey(findingId: string, scannedSha: string): string {
   return `security:${findingId}:${scannedSha}`
 }
 
+/**
+ * `signal` aborts when the worker shuts down. A pass over every repository takes minutes, and a
+ * deploy waited for it to finish; the pass now stops at the next repository instead. Nothing is
+ * lost: the next worker runs a sync as soon as it starts.
+ */
 export async function syncGithub(
   github: SyncGitHub,
   store: SyncStore,
   newRunId: () => string = randomUUID,
+  signal?: AbortSignal,
 ): Promise<SyncReport> {
   const report = {
     installations: 0,
@@ -151,9 +159,14 @@ export async function syncGithub(
     queued: [] as string[],
     reviewed: [] as string[],
     errors: [] as string[],
+    stopped: false,
   }
 
   for (const installation of await github.listInstallations()) {
+    if (signal?.aborted) {
+      report.stopped = true
+      break
+    }
     // A suspended installation cannot mint tokens; its rows stay for history.
     if (installation.suspended) continue
     try {
@@ -170,6 +183,10 @@ export async function syncGithub(
       // repositories are still recorded, but asking GitHub about them waits for the next pass.
       let rateLimited = false
       for (const repo of listed) {
+        if (signal?.aborted) {
+          report.stopped = true
+          break
+        }
         const repositoryRowId = await store.upsertRepository({
           installationId: installationRowId,
           githubRepoId: repo.id,
@@ -198,6 +215,7 @@ export async function syncGithub(
               owner: repo.owner,
               name: repo.name,
             })) {
+              if (signal?.aborted) break
               const conflictRun = await store.transaction(async (tx) => {
                 const queued = await tx.createQueuedRun({
                   runId: newRunId(),
@@ -221,7 +239,7 @@ export async function syncGithub(
             }
           }
 
-          if (store.listFixableFindings && store.countOpenSecurityRuns) {
+          if (store.listFixableFindings && store.countOpenSecurityRuns && !signal?.aborted) {
             const openRuns = await store.countOpenSecurityRuns(repositoryRowId)
             let allowedSlots = Math.max(0, 3 - openRuns)
             if (allowedSlots > 0) {
@@ -237,7 +255,7 @@ export async function syncGithub(
               let admitted: boolean | undefined
 
               for (const vuln of findings) {
-                if (allowedSlots <= 0) break
+                if (allowedSlots <= 0 || signal?.aborted) break
                 if (packagesSeen.has(vuln.packageName)) continue
                 packagesSeen.add(vuln.packageName)
 
@@ -308,6 +326,9 @@ export async function syncGithub(
       report.errors.push(`installation ${installation.id}: ${message(error)}`)
     }
   }
+
+  // Shutting down: reviews are settled by the next worker's sync, or by the merge webhook.
+  if (report.stopped || signal?.aborted) return { ...report, stopped: true }
 
   const awaiting = await store.awaitingReview()
   await mapLimit(awaiting, 6, async (run) => {

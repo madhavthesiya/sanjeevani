@@ -13,6 +13,7 @@
 #
 # Environment:
 #   ADAMANT_DEPLOY_HEALTH_TIMEOUT   seconds to wait for a healthy API (default 120)
+#   ADAMANT_DEPLOY_WORKER_SETTLE    seconds the new worker must stay up, unrestarted (default 30)
 #   ADAMANT_DEPLOY_REMOTE           git remote to fetch from (default origin)
 
 set -euo pipefail
@@ -23,6 +24,7 @@ PREVIOUS_FILE="$STATE_DIR/previous-image"
 IMAGE_REPO=adamant-server
 WORKSPACE_ROOT=/var/lib/adamant/workspaces
 HEALTH_TIMEOUT="${ADAMANT_DEPLOY_HEALTH_TIMEOUT:-120}"
+WORKER_SETTLE="${ADAMANT_DEPLOY_WORKER_SETTLE:-30}"
 REMOTE="${ADAMANT_DEPLOY_REMOTE:-origin}"
 
 log() { printf '\033[1m==>\033[0m %s\n' "$*"; }
@@ -89,25 +91,39 @@ container_of() {
   compose "$1" ps -q "$2"
 }
 
-wait_healthy() {
+wait_api_healthy() {
   local image="$1" deadline=$((SECONDS + HEALTH_TIMEOUT)) id status
   log "Waiting up to ${HEALTH_TIMEOUT}s for the API to be healthy"
   while ((SECONDS < deadline)); do
     id="$(container_of "$image" api)"
     status="$([[ -n "$id" ]] && docker inspect -f '{{.State.Health.Status}}' "$id" 2>/dev/null || echo starting)"
     case "$status" in
-      healthy) break ;;
+      healthy) return 0 ;;
       unhealthy) return 1 ;;
     esac
     sleep 3
   done
-  [[ "$status" == healthy ]] || return 1
+  return 1
+}
 
-  # The worker has no health check: it must be running and not restarting.
+wait_worker_settled() {
+  # The worker has no health check. It must stay running, with no restart, for WORKER_SETTLE
+  # seconds: one that fails a few seconds into its start (a bad env value, a database it cannot
+  # reach) is restarted by Docker, and a single look a moment after `up` saw it running.
+  local image="$1" id until=$((SECONDS + WORKER_SETTLE)) restarts
   id="$(container_of "$image" worker)"
   [[ -n "$id" ]] || return 1
-  sleep 5
-  [[ "$(docker inspect -f '{{.State.Running}} {{.State.Restarting}}' "$id")" == "true false" ]]
+  restarts="$(docker inspect -f '{{.RestartCount}}' "$id" 2>/dev/null)" || return 1
+  log "Waiting ${WORKER_SETTLE}s for the worker to stay up"
+  while ((SECONDS < until)); do
+    [[ "$(docker inspect -f '{{.State.Running}} {{.State.Restarting}} {{.RestartCount}}' "$id" 2>/dev/null)" == "true false $restarts" ]] || return 1
+    sleep 3
+  done
+}
+
+wait_healthy() {
+  local image="$1"
+  wait_api_healthy "$image" && wait_worker_settled "$image"
 }
 
 start() {
@@ -115,9 +131,47 @@ start() {
   # Called from an `if`, where set -e does not apply: every step returns its own failure.
   log "Running migrations"
   compose "$image" run --rm --no-deps migrate || return 1
-  log "Starting api, worker and caddy on $image"
-  compose "$image" up -d --no-build --remove-orphans api worker caddy || return 1
+  up_services "$image"
+}
+
+up_services() {
+  # One `up` of api, worker and caddy started no new container until it had stopped every old
+  # one, and the old worker takes up to its stop_grace_period (15 min) to finish its running
+  # jobs, so the API was down all that time. Now:
+  #
+  # 1. The old worker stops first, while the old API keeps serving. Jobs queued meanwhile wait
+  #    in Postgres, and no old worker ever takes a job the new API queued.
+  # 2. The new API and caddy start, and the API must be healthy. A release whose API is not
+  #    healthy fails here, before a new worker exists.
+  # 3. The new worker starts.
+  local image="$1"
+  log "Stopping the worker (it finishes its running jobs; the API keeps serving)"
+  compose "$image" stop worker || return 1
+  up_api "$image" || return 1
+  log "Starting worker on $image"
+  compose "$image" up -d --no-build --no-deps worker
+}
+
+up_api() {
+  # The migrations have already run, so --no-deps does not wait for the migrate service.
+  local image="$1"
+  log "Starting api and caddy on $image"
+  compose "$image" up -d --no-build --no-deps --remove-orphans api caddy || return 1
   reload_caddy "$image"
+  wait_api_healthy "$image"
+}
+
+restore_services() {
+  # A rollback puts the earlier API back first: the release being left may be serving errors
+  # or wrong answers, and a worker's drain (up to 15 min) must not hold that up. The running
+  # worker is the newer one, which reads the jobs the earlier API queues; compose replaces it
+  # only if its image differs. The worker is started even when the API is not healthy, so a
+  # failed rollback does not also leave no worker.
+  local image="$1" api=0
+  up_api "$image" || api=1
+  log "Starting worker on $image"
+  compose "$image" up -d --no-build --no-deps worker || return 1
+  return "$api"
 }
 
 reload_caddy() {
@@ -138,8 +192,7 @@ roll_back_to() {
     return 1
   fi
   warn "rolling back to $previous"
-  compose "$previous" up -d --no-build --remove-orphans api worker caddy
-  if wait_healthy "$previous"; then
+  if restore_services "$previous" && wait_healthy "$previous"; then
     log "Rolled back to $previous"
   else
     warn "$previous is not healthy either"
@@ -208,8 +261,8 @@ rollback() {
   docker image inspect "$previous" >/dev/null 2>&1 || die "$previous is no longer on this server"
 
   log "Rolling back from ${current:-unknown} to $previous"
-  compose "$previous" up -d --no-build --remove-orphans api worker caddy
-  if ! wait_healthy "$previous"; then
+  # In a condition, so a failed start shows the logs instead of set -e ending the script.
+  if ! restore_services "$previous" || ! wait_healthy "$previous"; then
     show_logs "$previous"
     die "$previous did not come up healthy"
   fi
@@ -233,7 +286,7 @@ main() {
 
   case "${1:-}" in
     -h | --help)
-      sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       return
       ;;
     --rollback)

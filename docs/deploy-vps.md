@@ -124,10 +124,16 @@ but not the previous schema, so check that the migration is additive (expand now
 column in a later release). Everything else deploys without waiting. While a deploy waits, the
 ones after it queue behind it, so approve or reject it promptly.
 
-Deploys are meant to go unnoticed by users. Caddy holds and retries requests for up to 30 s
-while the `api` container is replaced, and the worker gets 15 minutes (`stop_grace_period`)
-to finish the heals it is running before it is stopped; queued jobs wait in Postgres for the
-new worker. Big features should ship dark (merged but switched off) so `main` stays
+Deploys are meant to go unnoticed by users. `deploy.sh` first stops the old worker while the old
+API keeps serving: the worker gets 15 minutes (`stop_grace_period`) to finish the heals it is
+running, a GitHub sync pass stops at the next repository, and jobs queued meanwhile wait in
+Postgres. Then the `api` container is replaced (Caddy holds and retries requests for up to 30 s)
+and must be healthy before the new worker starts, so a release whose API fails is rolled back
+before its worker runs. The new worker must then stay up for 30 s without a restart
+(`ADAMANT_DEPLOY_WORKER_SETTLE`). A rollback puts the earlier API back first and the worker
+after it, so a bad release stops serving at once. (One `docker compose up` of both started no
+new container until the old worker had stopped, so the API was down for as long as the worker
+took to finish.) Big features should ship dark (merged but switched off) so `main` stays
 deployable.
 
 To ship a fix from somewhere other than `main`, run the workflow by hand (Actions → CD →
