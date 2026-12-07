@@ -1,6 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm'
 import { githubInstallations, repositories, securityFindings, type Db } from '../db/client.ts'
 import { mapLimit } from '../shared/concurrency.ts'
+import { isRateLimited, sleep, type RateLimited } from '../shared/rate-limit.ts'
 import { rankSourcePaths, scanSourceCode, shouldSkipPath } from './code-scan.ts'
 import { markRepositoryScan } from './scan-status.ts'
 import { readRepoLockfile } from './lockfiles.ts'
@@ -571,6 +572,14 @@ export interface CodeScanAdapter {
     path: string
     ref: string
   }): Promise<string | null>
+  /** Many files per request; used instead of getFileContents when present. */
+  getFileContentsBatch?(input: {
+    installationId: string
+    owner: string
+    name: string
+    paths: readonly string[]
+    ref: string
+  }): Promise<Map<string, string | null>>
 }
 
 export interface ScanDependencies {
@@ -595,6 +604,7 @@ export interface ScanDependencies {
       name: string
       ref: string
     }): Promise<string[]>
+    getFileContentsBatch?: CodeScanAdapter['getFileContentsBatch']
   }
   readonly queryOsv?: typeof queryOsv | undefined
   readonly codeScan?: CodeScanAdapter | 'disabled' | undefined
@@ -638,13 +648,18 @@ export function createGitHubCodeScan(github: {
     path: string
     ref?: string
   }): Promise<string | null>
+  getFileContentsBatch?: CodeScanAdapter['getFileContentsBatch']
 }): CodeScanAdapter | undefined {
   const listFiles = github.listFiles
   const getFileContents = github.getFileContents
   if (!listFiles || !getFileContents) return undefined
+  const getFileContentsBatch = github.getFileContentsBatch
   return {
     listFiles: (input) => listFiles(input),
     getFileContents: (input) => getFileContents(input),
+    ...(getFileContentsBatch
+      ? { getFileContentsBatch: (input) => getFileContentsBatch(input) }
+      : {}),
   }
 }
 
@@ -700,6 +715,7 @@ async function scanCodePass(
     const eligibleFiles = allFiles.filter((file) => !shouldSkipPath(file))
     const hasCapSkips = eligibleFiles.length > MAX_CODE_SCAN_FILES
     const filesToScan = rankSourcePaths(eligibleFiles).slice(0, MAX_CODE_SCAN_FILES)
+    const readBatch = codeScan.getFileContentsBatch?.bind(codeScan)
     const codeScanResult = await scanSourceCode({
       filePaths: filesToScan,
       getFileContents: (file) =>
@@ -710,6 +726,18 @@ async function scanCodePass(
           path: file,
           ref: headSha,
         }),
+      ...(readBatch
+        ? {
+            getFileContentsBatch: (paths: readonly string[]) =>
+              readBatch({
+                installationId: input.installationId,
+                owner: input.owner,
+                name: input.name,
+                paths,
+                ref: headSha,
+              }),
+          }
+        : {}),
     })
     if (codeScanResult.status === 'scanner_error') {
       deps.logger?.error?.('CWE-22 code scanner error', {
@@ -779,6 +807,8 @@ async function scanCodePass(
     }
     return { newFindings, updatedFindings, status: 'complete', codeScanStatus: 'complete' }
   } catch (codeScanError) {
+    // GitHub asked to wait. The scan is not broken; it is tried again once the limit lifts.
+    if (isRateLimited(codeScanError)) throw codeScanError
     const message = codeScanError instanceof Error ? codeScanError.message : String(codeScanError)
     deps.logger?.error?.('CWE-22 code scanning failed', {
       repositoryId: input.repositoryId,
@@ -864,6 +894,8 @@ export async function scanRepository(
   })
   // The source pass does not need the lockfile or OSV, so it runs beside them.
   const codePromise = scanCodePass(input, deps, headSha)
+  // A rate limit ends whichever pass meets it first; the other must not reject unobserved.
+  codePromise.catch(() => undefined)
 
   let manifest: Awaited<ReturnType<typeof readRepoLockfile>> | undefined
   let lockError: string | undefined
@@ -882,6 +914,11 @@ export async function scanRepository(
       return text
     })
   } catch (error) {
+    // GitHub asked to wait: the lockfile is not unreadable, and the scan runs again later.
+    if (isRateLimited(error)) {
+      await codePromise.catch(() => undefined)
+      throw error
+    }
     // An unparseable or oversized lockfile is the repository's problem, not a reason to fail the job.
     // The source pass still runs; it does not need the lockfile.
     lockError = `Lockfile could not be read: ${error instanceof Error ? error.message : String(error)}`
@@ -993,8 +1030,19 @@ async function loadScanTargets(db: Db, repositoryId: string | undefined): Promis
   }))
 }
 
+/** A rate limit shorter than this is waited out; a longer one ends the nightly pass. */
+export const MAX_RATE_LIMIT_WAIT_MS = 5 * 60_000
+/** The most one nightly pass waits in all, so it never holds its worker slot for long. */
+export const MAX_TOTAL_RATE_LIMIT_WAIT_MS = 15 * 60_000
+
 /**
  * Worker step for the `security_scan` background job.
+ *
+ * The nightly pass scans every repository in turn. When GitHub rate limits it, it waits for a
+ * short limit to lift and scans that repository again. A long limit (a used-up hour) ends the
+ * pass for that installation only: its repositories not yet reached keep their last scan, and
+ * other installations' repositories are still scanned. It used to go on regardless, so every
+ * repository after the limit was marked failed in a few seconds.
  */
 export async function securityScanStep(
   payload: unknown,
@@ -1012,6 +1060,8 @@ export async function securityScanStep(
     store?: SecurityStore
     codeScan?: ScanDependencies['codeScan']
     disableCodeScan?: boolean
+    /** Waits out a rate limit; tests pass one that does not. */
+    sleep?: (ms: number) => Promise<void>
   },
 ): Promise<void> {
   const store = deps.store ?? createPostgresSecurityStore(deps.db)
@@ -1019,28 +1069,9 @@ export async function securityScanStep(
 
   const isCodeScanDisabled = deps.disableCodeScan === true || deps.codeScan === 'disabled'
 
-  const listFiles = deps.github.listFiles
-  const getFileContents = deps.github.getFileContents
   const codeScan = isCodeScanDisabled
     ? 'disabled'
-    : (deps.codeScan ??
-      (listFiles && getFileContents
-        ? {
-            listFiles: (input: {
-              installationId: string
-              owner: string
-              name: string
-              ref: string
-            }) => listFiles(input),
-            getFileContents: (input: {
-              installationId: string
-              owner: string
-              name: string
-              path: string
-              ref: string
-            }) => getFileContents(input),
-          }
-        : undefined))
+    : (deps.codeScan ?? createGitHubCodeScan(deps.github))
 
   if (!codeScan && !isCodeScanDisabled) {
     helpers.logger.warn?.(
@@ -1061,7 +1092,11 @@ export async function securityScanStep(
   }
 
   const targets = await loadScanTargets(deps.db, jobPayload.repositoryId)
-  const scanOne = async (repo: ScanTarget, rethrow: boolean): Promise<void> => {
+  /** Scans one repository; the rate limit that stopped it, if one did. */
+  const scanOne = async (
+    repo: ScanTarget,
+    rethrow: boolean,
+  ): Promise<(Error & RateLimited) | null> => {
     try {
       const result = await scanRepository(
         {
@@ -1077,7 +1112,16 @@ export async function securityScanStep(
         repositoryId: repo.id,
         result,
       })
+      return null
     } catch (error) {
+      // The nightly pass decides: scan it again after a wait, or record the limit and move on.
+      if (!rethrow && isRateLimited(error)) {
+        helpers.logger.info('security scan hit a GitHub rate limit', {
+          repositoryId: repo.id,
+          retryAfterMs: error.retryAfterMs,
+        })
+        return error
+      }
       await markRepositoryScan(deps.db, {
         repositoryId: repo.id,
         status: 'incomplete',
@@ -1089,6 +1133,7 @@ export async function securityScanStep(
         repositoryId: repo.id,
         error: error instanceof Error ? error.message : String(error),
       })
+      return null
     }
   }
 
@@ -1107,8 +1152,42 @@ export async function securityScanStep(
     return
   }
 
-  for (const repo of targets) {
-    if (!repo.defaultBranch) continue
-    await scanOne(repo, false)
+  const wait = deps.sleep ?? sleep
+  let waitedMs = 0
+  const retried = new Set<string>()
+  // GitHub limits each installation on its own budget, so one installation out of requests
+  // leaves the others to be scanned.
+  const leftForTomorrow = new Set<string>()
+  for (let index = 0; index < targets.length; index += 1) {
+    const repo = targets[index]
+    if (!repo?.defaultBranch || leftForTomorrow.has(repo.installationId)) continue
+    const limit = await scanOne(repo, false)
+    if (!limit) continue
+    if (
+      !retried.has(repo.id) &&
+      limit.retryAfterMs <= MAX_RATE_LIMIT_WAIT_MS &&
+      waitedMs + limit.retryAfterMs <= MAX_TOTAL_RATE_LIMIT_WAIT_MS
+    ) {
+      retried.add(repo.id)
+      waitedMs += limit.retryAfterMs
+      await wait(limit.retryAfterMs)
+      index -= 1 // The same repository again.
+      continue
+    }
+    // The repository the limit cut short says so. The installation's repositories not reached
+    // keep their last scan, for the next nightly run or Scan again.
+    await markRepositoryScan(deps.db, {
+      repositoryId: repo.id,
+      status: 'incomplete',
+      error: limit.message,
+    }).catch(() => undefined)
+    leftForTomorrow.add(repo.installationId)
+    helpers.logger.warn?.('security scan left an installation for a GitHub rate limit', {
+      installationId: repo.installationId,
+      repositoriesLeft: targets
+        .slice(index + 1)
+        .filter((target) => target.installationId === repo.installationId).length,
+      retryAfterMs: limit.retryAfterMs,
+    })
   }
 }

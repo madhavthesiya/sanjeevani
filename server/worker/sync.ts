@@ -19,6 +19,7 @@ import { admitsAutomaticHeal } from '../api/services/heal-limit.ts'
 import { enqueueGraphStep } from '../api/services/jobs.ts'
 import { resolveDurableGraphStepPayload } from '../api/services/run-job-payload.ts'
 import { mapLimit } from '../shared/concurrency.ts'
+import { isRateLimited } from '../shared/rate-limit.ts'
 import { type GitHubClient } from './github.ts'
 import { reopenFindingsForDeadRun } from '../security/scan.ts'
 import { createUnifiedDiff, updatePackageLockJson } from '../security/upgrade.ts'
@@ -165,6 +166,9 @@ export async function syncGithub(
       report.installations += 1
 
       const listed = await github.listInstallationRepositories(String(installation.id))
+      // GitHub rate limits an installation, not a repository. Once it does, the rest of its
+      // repositories are still recorded, but asking GitHub about them waits for the next pass.
+      let rateLimited = false
       for (const repo of listed) {
         const repositoryRowId = await store.upsertRepository({
           installationId: installationRowId,
@@ -175,7 +179,7 @@ export async function syncGithub(
         })
         report.repositories += 1
         // Nothing can be pushed to an archived repository.
-        if (repo.archived) continue
+        if (repo.archived || rateLimited) continue
         try {
           const runId = await queueRedHead(github, store, newRunId, {
             installationId: String(installation.id),
@@ -297,6 +301,7 @@ export async function syncGithub(
           }
         } catch (error) {
           report.errors.push(`${repo.owner}/${repo.name}: ${message(error)}`)
+          if (isRateLimited(error)) rateLimited = true
         }
       }
     } catch (error) {

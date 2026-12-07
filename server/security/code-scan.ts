@@ -1,4 +1,5 @@
 import { mapLimit } from '../shared/concurrency.ts'
+import { isRateLimited } from '../shared/rate-limit.ts'
 
 /**
  * CWE-22 (Path Traversal) source-code scanner.
@@ -142,6 +143,60 @@ export interface CodeScanInput {
    * Throws on network/API errors (the scanner handles the throw).
    */
   readonly getFileContents: (path: string) => Promise<string | null>
+  /**
+   * Fetches many files in one go (GitHub's GraphQL API: one request per few dozen files instead
+   * of one per file). Used before getFileContents when given. A path mapped to null is
+   * unavailable. A path left out of the map, or every path of a call that throws (other than for
+   * a rate limit), is read with getFileContents instead.
+   */
+  readonly getFileContentsBatch?: (paths: readonly string[]) => Promise<Map<string, string | null>>
+}
+
+/** Paths per getFileContentsBatch call; the GitHub adapter splits its requests further. */
+const BATCH_PATHS = 50
+
+type FetchedFile = { path: string; content: string | null; fetchError?: unknown }
+
+/** Each file on its own. A slow file holds only its lane; fixed groups waited on their slowest. */
+function fetchEach(paths: readonly string[], input: CodeScanInput): Promise<FetchedFile[]> {
+  return mapLimit(paths, FETCH_CONCURRENCY, async (path) => {
+    try {
+      return { path, content: await input.getFileContents(path) }
+    } catch (fetchError) {
+      return { path, content: null, fetchError }
+    }
+  })
+}
+
+async function fetchFiles(paths: readonly string[], input: CodeScanInput): Promise<FetchedFile[]> {
+  const batch = input.getFileContentsBatch
+  if (!batch) return fetchEach(paths, input)
+  const fetched: FetchedFile[] = []
+  for (let start = 0; start < paths.length; start += BATCH_PATHS) {
+    const chunk = paths.slice(start, start + BATCH_PATHS)
+    let contents: Map<string, string | null>
+    try {
+      contents = await batch(chunk)
+    } catch (fetchError) {
+      // The rest would meet the same limit; the caller waits and scans again.
+      if (isRateLimited(fetchError)) throw fetchError
+      // Any other failure (a timeout, a 502) costs no file: they are read one by one instead.
+      contents = new Map()
+    }
+    // A path the batch left out (binary, cut short, or a failed batch) is read on its own.
+    const single = new Map(
+      (
+        await fetchEach(
+          chunk.filter((path) => !contents.has(path)),
+          input,
+        )
+      ).map((file) => [file.path, file]),
+    )
+    for (const path of chunk) {
+      fetched.push(single.get(path) ?? { path, content: contents.get(path) ?? null })
+    }
+  }
+  return fetched
 }
 
 // ---------------------------------------------------------------------------
@@ -548,6 +603,9 @@ export function shouldSkipPath(filePath: string): boolean {
  *                     findings are partial.
  * - 'scanner_error' — an unrecoverable error prevented a trustworthy result.
  *
+ * Throws the error instead when a fetch was refused for a rate limit (see isRateLimited): the
+ * caller waits and scans again rather than recording files that were never read.
+ *
  * A finding is a *candidate* — a suspicious pattern — not a confirmed vulnerability.
  */
 export async function scanSourceCode(input: CodeScanInput): Promise<CodeScanResult> {
@@ -580,18 +638,11 @@ export async function scanSourceCode(input: CodeScanInput): Promise<CodeScanResu
   const allFindings: CodeScanFinding[] = []
   let hadSkips = preFilteredSkips > 0 || beyondCapSkips > 0
 
-  // A slow file holds only its lane. Fixed batches waited on the slowest file in each group.
-  let results: Array<{ path: string; content: string | null; fetchError?: unknown }>
+  let results: FetchedFile[]
   try {
-    results = await mapLimit(toFetch, FETCH_CONCURRENCY, async (path) => {
-      try {
-        const content = await input.getFileContents(path)
-        return { path, content }
-      } catch (fetchError) {
-        return { path, content: null, fetchError }
-      }
-    })
+    results = await fetchFiles(toFetch, input)
   } catch (fatalError) {
+    if (isRateLimited(fatalError)) throw fatalError
     return {
       status: 'scanner_error',
       findings: [],
@@ -605,6 +656,10 @@ export async function scanSourceCode(input: CodeScanInput): Promise<CodeScanResu
       },
     }
   }
+
+  // A file GitHub refused for a rate limit is not missing: the pass is cut short, not complete.
+  const limited = results.find((result) => isRateLimited(result.fetchError))
+  if (limited) throw limited.fetchError
 
   for (const result of results) {
     if (result.fetchError !== undefined || result.content === null) {

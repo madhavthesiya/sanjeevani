@@ -37,6 +37,32 @@ const LOG_DOWNLOAD_CONCURRENCY = 4
 const PAGE_SIZE = 100
 /** 10,000 installations or repositories; past that a sync would hold its slot too long. */
 const MAX_PAGES = 100
+/**
+ * Files per GraphQL request. Each costs one point however many it holds, where the REST
+ * contents API costs a request per file: the code scan read up to 100 files per repository that
+ * way, every night, for every repository. GitHub returns at most ~512 KB of text per file.
+ */
+const FILE_BATCH_SIZE = 25
+
+const BlobBatchResponseSchema = z.object({
+  data: z
+    .object({
+      repository: z
+        .record(
+          z.string(),
+          z
+            .object({
+              isTruncated: z.boolean().optional(),
+              text: z.string().nullable().optional(),
+            })
+            .nullable(),
+        )
+        .nullable(),
+    })
+    .nullable()
+    .optional(),
+  errors: z.array(z.object({ type: z.string().optional() })).optional(),
+})
 
 function base64url(input: Buffer | string): string {
   return Buffer.from(input).toString('base64url')
@@ -393,6 +419,18 @@ export interface GitHubClient {
     path: string
     ref?: string
   }): Promise<string | null>
+  /**
+   * Text files at a commit, a few dozen per request. A path maps to null when nothing is there or
+   * it is not a file. A file GitHub returns no whole text for (binary, or over about 512 KB) is
+   * left out of the map, for the caller to read with getFileContents.
+   */
+  getFileContentsBatch?(input: {
+    installationId: string
+    owner: string
+    name: string
+    paths: readonly string[]
+    ref: string
+  }): Promise<Map<string, string | null>>
   listFiles?(input: {
     installationId: string
     owner: string
@@ -490,6 +528,59 @@ export class GitHubApiError extends Error {
   }
 }
 
+/**
+ * GitHub refused a request for a rate limit, or the client did not send it because GitHub had
+ * asked it to wait. `retryAfterMs` is how long is left.
+ */
+export class GitHubRateLimitError extends GitHubApiError {
+  readonly retryAfterMs: number
+
+  constructor(status: number, message: string, retryAfterMs: number) {
+    super(status, message)
+    this.name = 'GitHubRateLimitError'
+    this.retryAfterMs = retryAfterMs
+  }
+}
+
+/** GitHub's advice for a secondary limit that names no time: wait at least a minute. */
+const UNNAMED_LIMIT_WAIT_MS = 60_000
+/** A primary limit resets within the hour; a longer wait is a bad header or a wrong clock. */
+const MAX_LIMIT_WAIT_MS = 61 * 60_000
+
+function limitWait(ms: number): number {
+  return Math.min(MAX_LIMIT_WAIT_MS, Math.max(1_000, Math.ceil(ms)))
+}
+
+/**
+ * How long GitHub asked the client to wait, or null when the response is no rate limit.
+ * A secondary limit answers 403 or 429, usually with `retry-after`; a used-up primary limit
+ * answers 403 or 429 with `x-ratelimit-remaining: 0` and `x-ratelimit-reset`. A plain 403 is
+ * a missing permission, unless GitHub's message says it is a limit.
+ */
+export async function rateLimitWaitMs(
+  response: Response,
+  now = Date.now(),
+): Promise<number | null> {
+  if (response.status !== 403 && response.status !== 429) return null
+  const retryAfter = response.headers.get('retry-after')
+  if (retryAfter !== null) {
+    const seconds = Number(retryAfter)
+    if (retryAfter.trim() !== '' && Number.isFinite(seconds)) return limitWait(seconds * 1_000)
+    const at = Date.parse(retryAfter)
+    if (!Number.isNaN(at)) return limitWait(at - now)
+  }
+  if (response.headers.get('x-ratelimit-remaining') === '0') {
+    const reset = Number(response.headers.get('x-ratelimit-reset'))
+    return limitWait(
+      Number.isFinite(reset) && reset > 0 ? reset * 1_000 - now : UNNAMED_LIMIT_WAIT_MS,
+    )
+  }
+  if (response.status === 429) return UNNAMED_LIMIT_WAIT_MS
+  // The body is read only to classify it; it never goes into the error.
+  const text = await response.text().catch(() => '')
+  return /rate limit/i.test(text.slice(0, 2_000)) ? UNNAMED_LIMIT_WAIT_MS : null
+}
+
 export class GitHubTreeTruncatedError extends Error {
   constructor(
     message = 'GitHub recursive tree response was truncated (repository exceeds tree limit)',
@@ -549,6 +640,53 @@ export function createGitHubClient(config: GitHubAppConfig, fetchImpl?: FetchLik
   }
   const doFetch: FetchLike = fetchImpl ?? ((url, init) => fetch(url, init))
 
+  // GitHub Enterprise Server answers REST under /api/v3 and GraphQL at /api/graphql.
+  const graphqlUrl = /\/api\/v3$/.test(api)
+    ? `${api.slice(0, -'/v3'.length)}/graphql`
+    : `${api}/graphql`
+
+  /**
+   * Budgets GitHub has rate limited, until when. GitHub warns that an integration which keeps
+   * sending while limited can be banned, and every such request fails anyway: the nightly scan
+   * sent hundreds into a limit, and each sync pass one per repository. Requests against a
+   * limited budget are refused here, unsent, until the time GitHub named.
+   *
+   * GitHub limits an installation, not a token, so a token minted during the wait is held back
+   * too; and it counts REST and GraphQL separately, so one running out leaves the other alone.
+   */
+  const limited = new Map<string, { until: number; status: number }>()
+
+  function budgetOf(token: string, path: string): string {
+    const resource =
+      path === '/graphql' ? 'graphql' : path.startsWith('/search/') ? 'search' : 'core'
+    // An installation token's cache key starts with its installation id; any other token
+    // (an App JWT, a user's token) stands for itself.
+    const owner = cacheKeyByToken.get(token)?.split('\0')[0] ?? token
+    return `${owner}\0${resource}`
+  }
+
+  function assertNotLimited(token: string, method: string, path: string): void {
+    const budget = budgetOf(token, path)
+    const limit = limited.get(budget)
+    if (!limit) return
+    const left = limit.until - Date.now()
+    if (left <= 0) {
+      limited.delete(budget)
+      return
+    }
+    throw new GitHubRateLimitError(
+      limit.status,
+      `GitHub ${method} ${path} not sent: rate limited for ${Math.ceil(left / 1_000)}s more`,
+      left,
+    )
+  }
+
+  function markLimited(token: string, path: string, status: number, waitMs: number): void {
+    const now = Date.now()
+    for (const [key, limit] of limited) if (limit.until <= now) limited.delete(key)
+    limited.set(budgetOf(token, path), { until: now + waitMs, status })
+  }
+
   async function call(
     token: string,
     method: string,
@@ -558,7 +696,8 @@ export function createGitHubClient(config: GitHubAppConfig, fetchImpl?: FetchLik
     timeoutMs = API_TIMEOUT_MS,
     allowRedirect = false,
   ): Promise<Response> {
-    const response = await doFetch(`${api}${path}`, {
+    assertNotLimited(token, method, path)
+    const response = await doFetch(path === '/graphql' ? graphqlUrl : `${api}${path}`, {
       method,
       headers: {
         accept,
@@ -576,6 +715,15 @@ export function createGitHubClient(config: GitHubAppConfig, fetchImpl?: FetchLik
       if (response.status === 401) {
         // Evict revoked/expired installation token immediately so subsequent retries re-mint cleanly.
         evictCachedTokenValue(token)
+      }
+      const waitMs = await rateLimitWaitMs(response)
+      if (waitMs !== null) {
+        markLimited(token, path, response.status, waitMs)
+        throw new GitHubRateLimitError(
+          response.status,
+          `GitHub ${method} ${path} failed: ${response.status} (rate limited for ${Math.ceil(waitMs / 1_000)}s)`,
+          waitMs,
+        )
       }
       // The body can echo request headers; only the status and path are kept.
       throw new GitHubApiError(
@@ -1319,6 +1467,66 @@ export function createGitHubClient(config: GitHubAppConfig, fetchImpl?: FetchLik
         }
         throw error
       }
+    },
+
+    async getFileContentsBatch(input) {
+      assertSha(input.ref)
+      const token = await client.installationToken(input.installationId)
+      const contents = new Map<string, string | null>()
+      for (let start = 0; start < input.paths.length; start += FILE_BATCH_SIZE) {
+        const batch = input.paths.slice(start, start + FILE_BATCH_SIZE)
+        // Paths travel as variables, never inside the query text.
+        const variables: Record<string, string> = { owner: input.owner, name: input.name }
+        batch.forEach((path, index) => {
+          variables[`p${index}`] = `${input.ref}:${path}`
+        })
+        const query = `query($owner: String!, $name: String!, ${batch
+          .map((_, index) => `$p${index}: String!`)
+          .join(', ')}) {
+          repository(owner: $owner, name: $name) {
+            ${batch
+              .map(
+                (_, index) =>
+                  `f${index}: object(expression: $p${index}) { ... on Blob { isTruncated text } }`,
+              )
+              .join('\n')}
+          }
+        }`
+        const response = await call(token, 'POST', '/graphql', { query, variables })
+        const result = BlobBatchResponseSchema.parse(await response.json())
+        // GraphQL answers a used-up limit with 200 and an error, not with a 403.
+        if (result.errors?.some((error) => error.type === 'RATE_LIMITED')) {
+          const waitMs = await rateLimitWaitMs(
+            new Response(null, { status: 429, headers: response.headers }),
+          )
+          markLimited(token, '/graphql', 429, waitMs ?? UNNAMED_LIMIT_WAIT_MS)
+          throw new GitHubRateLimitError(
+            429,
+            'GitHub POST /graphql failed: rate limited',
+            waitMs ?? UNNAMED_LIMIT_WAIT_MS,
+          )
+        }
+        const repository = result.data?.repository
+        if (!repository) {
+          throw new GitHubApiError(
+            502,
+            `GitHub POST /graphql returned no repository for ${input.owner}/${input.name}`,
+          )
+        }
+        batch.forEach((path, index) => {
+          const blob = repository[`f${index}`]
+          // Nothing at the path, or a tree or commit (the Blob fragment selects nothing).
+          if (!blob || blob.text === undefined) {
+            contents.set(path, null)
+            return
+          }
+          // A text GitHub cut at ~512 KB, or a file it reads as binary, is left out: the caller
+          // reads it on its own, as it read every file before.
+          if (typeof blob.text === 'string' && blob.isTruncated !== true)
+            contents.set(path, blob.text)
+        })
+      }
+      return contents
     },
 
     async listFiles(input) {
