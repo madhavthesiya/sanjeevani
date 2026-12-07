@@ -80,6 +80,7 @@ import {
 } from './runs.ts'
 import { RunRepairMetadataError } from '../api/services/run-job-payload.ts'
 import { startHeartbeat, type HeartbeatHandle } from './heartbeat.ts'
+import { createWorkerLogger } from './logger.ts'
 import { createPostgresSyncStore, syncGithub, type SyncGitHub, type SyncStore } from './sync.ts'
 import {
   createGitHubCodeScan,
@@ -1447,6 +1448,8 @@ async function main() {
   const runner = await run({
     pgPool: db.$client,
     concurrency,
+    // The default logger prints the message only; every task's run id and error were lost.
+    logger: createWorkerLogger(),
     parsedCronItems: [
       // Catches what webhooks missed: unbound installs and red builds.
       parseCronItem({ match: '* * * * *', task: GITHUB_SYNC_TASK, options: GITHUB_SYNC_JOB }),
