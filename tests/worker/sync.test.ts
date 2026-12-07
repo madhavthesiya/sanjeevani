@@ -8,11 +8,13 @@ import {
   type InstallationRepository,
   type WorkflowRunSummary,
 } from '../../server/worker/github.ts'
+import { type QueuedRunInput } from '../../server/api/services/webhookStore.ts'
 import {
   syncGithub,
   type ReviewRun,
   type SyncGitHub,
   type SyncStore,
+  type VulnerabilityCandidate,
 } from '../../server/worker/sync.ts'
 
 const RED = 'a'.repeat(40)
@@ -373,5 +375,199 @@ describe('GitHub sync', () => {
     assert.strictEqual(asked, 0)
     assert.deepStrictEqual(report.queued, [])
     assert.deepStrictEqual(webhooks.queuedRuns, [])
+  })
+})
+
+describe('GitHub sync: automatic vulnerability heals', () => {
+  const SCANNED = 'c'.repeat(40)
+  const REPOSITORY = 'repository-1420341093'
+
+  const vulnerable = (packageName: string, overrides: Partial<VulnerabilityCandidate> = {}) => ({
+    findingId: `finding-${packageName}`,
+    packageName,
+    installedVersion: '1.0.0',
+    fixedVersion: '1.0.1',
+    advisoryId: `GHSA-${packageName}`,
+    cveAliases: [],
+    severity: 'high' as const,
+    scannedSha: SCANNED,
+    ...overrides,
+  })
+
+  const packageLock = `${JSON.stringify(
+    {
+      name: 'demo',
+      lockfileVersion: 3,
+      packages: {
+        '': { dependencies: { lodash: '1.0.0', axios: '1.0.0', semver: '1.0.0' } },
+        'node_modules/lodash': { version: '1.0.0' },
+        'node_modules/axios': { version: '1.0.0' },
+        'node_modules/semver': { version: '1.0.0' },
+      },
+    },
+    null,
+    2,
+  )}\n`
+
+  /** A repository with a green head and only package-lock.json, counting every file read. */
+  function lockfileGithub() {
+    const reads: string[] = []
+    const github: SyncGitHub = {
+      ...fakeGithub({ heads: { 'vaishcodescape/test-repo-swe': null } }),
+      async getFileContents({ path, ref }) {
+        reads.push(`${path}@${ref?.slice(0, 7)}`)
+        return path === 'package-lock.json' ? packageLock : null
+      },
+    }
+    return { github, reads }
+  }
+
+  function vulnerabilityStore(findings: VulnerabilityCandidate[]) {
+    const { store, webhooks } = memoryStore()
+    store.countOpenSecurityRuns = async () => 0
+    store.listFixableFindings = async () => findings
+    const fixing: string[] = []
+    store.markFindingFixing = async (findingId) => {
+      fixing.push(findingId)
+    }
+    return { store, webhooks, fixing }
+  }
+
+  it('reads no lockfile, pass after pass, for a finding whose heal already ran at its commit', async () => {
+    const { store, webhooks } = vulnerabilityStore([vulnerable('lodash', { healQueued: true })])
+    // The heal the sync queued earlier; it failed and gave the finding back, so it is open again.
+    await webhooks.createQueuedRun({
+      runId: 'run-earlier',
+      repositoryId: REPOSITORY,
+      sourceSha: SCANNED,
+      idempotencyKey: `security:finding-lodash:${SCANNED}`,
+    })
+    const { github, reads } = lockfileGithub()
+
+    for (let pass = 0; pass < 3; pass += 1) {
+      const report = await syncGithub(github, store, ids)
+      assert.deepStrictEqual(report.queued, [])
+      assert.deepStrictEqual(report.errors, [])
+    }
+    assert.deepStrictEqual(
+      reads,
+      [],
+      'every pass used to read pnpm-lock.yaml and package-lock.json',
+    )
+  })
+
+  it('reads no lockfile where the heal would be refused, and still offers it so the refusal is recorded', async () => {
+    const { store } = vulnerabilityStore([vulnerable('lodash'), vulnerable('axios')])
+    let asked = 0
+    store.admitsAutomaticHeal = async () => {
+      asked += 1
+      return false
+    }
+    // Healing off, or the daily limit used: createQueuedRun refuses, and records a limit skip.
+    const offered: QueuedRunInput[] = []
+    store.transaction = (callback) =>
+      callback({
+        createQueuedRun: async (input) => {
+          offered.push(input)
+          return null
+        },
+        recordAudit: async () => {},
+      })
+    const { github, reads } = lockfileGithub()
+
+    const report = await syncGithub(github, store, ids)
+
+    assert.deepStrictEqual(report.queued, [])
+    assert.deepStrictEqual(reads, [])
+    assert.strictEqual(asked, 1, 'asked once per repository and pass')
+    assert.deepStrictEqual(
+      offered.map((input) => [input.idempotencyKey, input.upgradeDiff]),
+      [
+        [`security:finding-lodash:${SCANNED}`, undefined],
+        [`security:finding-axios:${SCANNED}`, undefined],
+      ],
+    )
+  })
+
+  it('reads a commit’s lockfile once for every package it upgrades', async () => {
+    const { store, webhooks, fixing } = vulnerabilityStore([
+      vulnerable('lodash'),
+      vulnerable('axios', { fixedVersion: '1.2.0' }),
+      vulnerable('semver'),
+    ])
+    let asked = 0
+    store.admitsAutomaticHeal = async () => {
+      asked += 1
+      return true
+    }
+    const { github, reads } = lockfileGithub()
+
+    const report = await syncGithub(github, store, ids)
+
+    assert.strictEqual(report.queued.length, 3)
+    assert.deepStrictEqual(reads, ['pnpm-lock.yaml@ccccccc', 'package-lock.json@ccccccc'])
+    assert.strictEqual(asked, 1)
+    assert.deepStrictEqual(fixing, ['finding-lodash', 'finding-axios', 'finding-semver'])
+    // Each heal still starts from its own package's upgrade, built from the one read.
+    const added = webhooks.queuedRuns.map((run) =>
+      (run.upgradeDiff ?? '')
+        .split('\n')
+        .filter((line) => line.startsWith('+') && !line.startsWith('+++'))
+        .join('\n'),
+    )
+    assert.match(added[0] ?? '', /"lodash": "1\.0\.1"/)
+    assert.match(added[1] ?? '', /"axios": "1\.2\.0"/)
+    assert.match(added[2] ?? '', /"semver": "1\.0\.1"/)
+    assert.doesNotMatch(added[0] ?? '', /"axios": "1\.2\.0"|"semver": "1\.0\.1"/)
+  })
+
+  it('does not ask whether a heal would run when every finding already had one', async () => {
+    const { store } = vulnerabilityStore([vulnerable('lodash', { healQueued: true })])
+    let asked = 0
+    store.admitsAutomaticHeal = async () => {
+      asked += 1
+      return true
+    }
+    await syncGithub(lockfileGithub().github, store, ids)
+    assert.strictEqual(asked, 0)
+  })
+})
+
+describe('GitHub sync: a failed admission check', () => {
+  it('builds the upgrade and offers the heal, as before the check existed', async () => {
+    const { store, webhooks } = memoryStore()
+    store.countOpenSecurityRuns = async () => 0
+    store.listFixableFindings = async () => [
+      {
+        findingId: 'finding-lodash',
+        packageName: 'lodash',
+        installedVersion: '1.0.0',
+        fixedVersion: '1.0.1',
+        advisoryId: 'GHSA-lodash',
+        cveAliases: [],
+        severity: 'high',
+        scannedSha: 'c'.repeat(40),
+      },
+    ]
+    store.admitsAutomaticHeal = async () => {
+      throw new Error('Connection terminated due to connection timeout')
+    }
+    const reads: string[] = []
+    const github: SyncGitHub = {
+      ...fakeGithub({ heads: { 'vaishcodescape/test-repo-swe': null } }),
+      async getFileContents({ path }) {
+        reads.push(path)
+        return path === 'package-lock.json'
+          ? JSON.stringify({ packages: { 'node_modules/lodash': { version: '1.0.0' } } })
+          : null
+      },
+    }
+
+    const report = await syncGithub(github, store, ids)
+
+    assert.deepStrictEqual(report.errors, [])
+    assert.deepStrictEqual(reads, ['pnpm-lock.yaml', 'package-lock.json'])
+    assert.strictEqual(webhooks.queuedRuns.length, 1)
+    assert.match(webhooks.queuedRuns[0]?.upgradeDiff ?? '', /"version": "1\.0\.1"/)
   })
 })

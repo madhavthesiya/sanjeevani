@@ -1,13 +1,10 @@
 import {
-  DEFAULT_REPOSITORY_HEAL_SETTINGS,
-  HEAL_WINDOW_MS,
-  RepositoryHealSettingsSchema,
   healAllowance,
   type CodeVulnerabilityRepair,
   type ConflictRepair,
   type VulnerabilityRepair,
 } from '@adamant/contract'
-import { and, desc, eq, gt, ne, sql } from 'drizzle-orm'
+import { and, desc, eq, ne, sql } from 'drizzle-orm'
 import {
   auditEvents,
   githubInstallations,
@@ -18,7 +15,7 @@ import {
   webhookDeliveries,
   type Db,
 } from '../../db/client.ts'
-import { countsTowardHealLimit } from './heal-limit.ts'
+import { countedHealTimes, healSettingsOf } from './heal-limit.ts'
 import { enqueueGraphStep } from './jobs.ts'
 import { enqueueSecurityScan } from '../../security/enqueue.ts'
 import { markRepositoryScan } from '../../security/scan-status.ts'
@@ -307,15 +304,7 @@ export function createPostgresWebhookStore(db: Db): WebhookStore {
           .where(eq(repositoryHealSettings.repositoryId, input.repositoryId))
           .limit(1)
           .for('update')
-        const settings = RepositoryHealSettingsSchema.parse(
-          policy
-            ? {
-                automatic: policy.automatic,
-                modelSettings: policy.modelSettings,
-                maxHealsPerDay: policy.maxHealsPerDay,
-              }
-            : DEFAULT_REPOSITORY_HEAL_SETTINGS,
-        )
+        const settings = healSettingsOf(policy)
         if (!settings.automatic) return null
         // A trigger that already has its run is a duplicate, not a heal the limit refused.
         const [existing] = await tx
@@ -330,19 +319,9 @@ export function createPostgresWebhookStore(db: Db): WebhookStore {
           .limit(1)
         if (existing) return null
         const now = new Date()
-        const recent = await tx
-          .select({ createdAt: runs.createdAt })
-          .from(runs)
-          .where(
-            and(
-              eq(runs.repositoryId, input.repositoryId),
-              gt(runs.createdAt, new Date(now.getTime() - HEAL_WINDOW_MS)),
-              countsTowardHealLimit,
-            ),
-          )
         const allowance = healAllowance(
           settings,
-          recent.map((row) => row.createdAt),
+          await countedHealTimes(tx, input.repositoryId, now),
           now,
         )
         if (!allowance.allowed) {

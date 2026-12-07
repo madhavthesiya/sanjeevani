@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { and, count, desc, eq, sql } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, sql } from 'drizzle-orm'
 import { type ConflictRepair, type VulnerabilityRepair } from '@adamant/contract'
 import { type WebhookStore } from '../api/services/webhookStore.ts'
 import { HEAL_ATTEMPT_CEILING, isRepeatedDiffNotice } from '../agent/repeated-diff.ts'
@@ -15,6 +15,7 @@ import {
   securityFindings,
   type Db,
 } from '../db/client.ts'
+import { admitsAutomaticHeal } from '../api/services/heal-limit.ts'
 import { enqueueGraphStep } from '../api/services/jobs.ts'
 import { resolveDurableGraphStepPayload } from '../api/services/run-job-payload.ts'
 import { mapLimit } from '../shared/concurrency.ts'
@@ -55,6 +56,11 @@ export interface VulnerabilityCandidate {
   readonly cveAliases: readonly string[]
   readonly severity: 'critical' | 'high' | 'moderate' | 'low'
   readonly scannedSha: string
+  /**
+   * A run already holds this finding's heal key at `scannedSha` (the sync or a first Fix click
+   * queued it; it may have failed and given the finding back), so createQueuedRun refuses another.
+   */
+  readonly healQueued?: boolean
 }
 
 export interface ReviewRun {
@@ -96,6 +102,12 @@ export interface SyncStore extends Pick<
   ): Promise<boolean>
   /** Critical and high security findings with a fixed version available to repair. */
   listFixableFindings?(repositoryId: string): Promise<VulnerabilityCandidate[]>
+  /**
+   * Whether the repository would admit an automatic heal now: healing on and its daily limit not
+   * used up. createQueuedRun still decides; this spares GitHub the lockfile read for a heal it
+   * would refuse. Absent in tests, where every heal is admitted.
+   */
+  admitsAutomaticHeal?(repositoryId: string): Promise<boolean>
   /** How many security PRs / runs are currently open for this repo. */
   countOpenSecurityRuns?(repositoryId: string): Promise<number>
   /** Marks a finding fixing and links it to the queued run. */
@@ -120,6 +132,11 @@ export interface SyncReport {
 
 function message(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
+}
+
+/** The key of a finding's automatic heal at a commit: one per finding and commit. */
+export function securityHealKey(findingId: string, scannedSha: string): string {
+  return `security:${findingId}:${scannedSha}`
 }
 
 export async function syncGithub(
@@ -206,43 +223,32 @@ export async function syncGithub(
             if (allowedSlots > 0) {
               const findings = await store.listFixableFindings(repositoryRowId)
               const packagesSeen = new Set<string>()
+              const readLockfile = lockfileReader(github, {
+                installationId: String(installation.id),
+                owner: repo.owner,
+                name: repo.name,
+              })
+              // Asked before the first lockfile read and kept for the pass: healing off or a
+              // used-up daily limit refuses every heal here, and a refused heal needs no diff.
+              let admitted: boolean | undefined
 
               for (const vuln of findings) {
                 if (allowedSlots <= 0) break
                 if (packagesSeen.has(vuln.packageName)) continue
                 packagesSeen.add(vuln.packageName)
 
+                // The lockfile is read only for a heal that will run. Every pass used to read it
+                // for findings whose heal had already run at this commit, or in a repository
+                // with healing off or its daily limit used; createQueuedRun then refused the
+                // heal, and GitHub answered 429 to the same lockfile for hours. A refused heal
+                // still goes to createQueuedRun, which records a daily-limit skip once.
                 let upgradeDiff: string | undefined
-                if (github.getFileContents) {
-                  const pnpmContent = await github.getFileContents({
-                    installationId: String(installation.id),
-                    owner: repo.owner,
-                    name: repo.name,
-                    path: 'pnpm-lock.yaml',
-                    ref: vuln.scannedSha,
-                  })
-                  if (pnpmContent) {
-                    const escapedPkg = vuln.packageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-                    const regex = new RegExp(`(/${escapedPkg}@)[^:\\s]+`, 'g')
-                    const newPnpm = pnpmContent.replace(regex, `$1${vuln.fixedVersion}`)
-                    upgradeDiff = createUnifiedDiff('pnpm-lock.yaml', pnpmContent, newPnpm)
-                  } else {
-                    const npmContent = await github.getFileContents({
-                      installationId: String(installation.id),
-                      owner: repo.owner,
-                      name: repo.name,
-                      path: 'package-lock.json',
-                      ref: vuln.scannedSha,
-                    })
-                    if (npmContent) {
-                      const newNpm = updatePackageLockJson(
-                        npmContent,
-                        vuln.packageName,
-                        vuln.fixedVersion,
-                      )
-                      upgradeDiff = createUnifiedDiff('package-lock.json', npmContent, newNpm)
-                    }
-                  }
+                if (readLockfile && !vuln.healQueued) {
+                  // Only a saving: when the check itself fails, createQueuedRun decides, as before.
+                  admitted ??= store.admitsAutomaticHeal
+                    ? await store.admitsAutomaticHeal(repositoryRowId).catch(() => true)
+                    : true
+                  if (admitted) upgradeDiff = await upgradeDiffFor(readLockfile, vuln)
                 }
 
                 const vulnerabilityRepair: VulnerabilityRepair = {
@@ -262,7 +268,7 @@ export async function syncGithub(
                     runId: newRunId(),
                     repositoryId: repositoryRowId,
                     sourceSha: vuln.scannedSha,
-                    idempotencyKey: `security:${vuln.findingId}:${vuln.scannedSha}`,
+                    idempotencyKey: securityHealKey(vuln.findingId, vuln.scannedSha),
                     vulnerabilityRepair,
                     ...(upgradeDiff ? { upgradeDiff } : {}),
                   })
@@ -325,6 +331,50 @@ export async function syncGithub(
   })
 
   return report
+}
+
+type LockfileReader = (path: string, ref: string) => Promise<string | null>
+
+/**
+ * Reads a repository's files at a commit for one pass. A commit's file never changes, so each is
+ * read once however many findings need it; every vulnerable package used to read it again.
+ */
+function lockfileReader(
+  github: SyncGitHub,
+  repo: { installationId: string; owner: string; name: string },
+): LockfileReader | null {
+  const getFileContents = github.getFileContents?.bind(github)
+  if (!getFileContents) return null
+  const reads = new Map<string, Promise<string | null>>()
+  return (path, ref) => {
+    const key = `${ref}:${path}`
+    let read = reads.get(key)
+    if (!read) {
+      read = getFileContents({ ...repo, path, ref })
+      reads.set(key, read)
+    }
+    return read
+  }
+}
+
+/** The lockfile change that upgrades the package, tried first by the heal; none without a lockfile. */
+async function upgradeDiffFor(
+  readLockfile: LockfileReader,
+  vuln: VulnerabilityCandidate,
+): Promise<string | undefined> {
+  const pnpmContent = await readLockfile('pnpm-lock.yaml', vuln.scannedSha)
+  if (pnpmContent) {
+    const escapedPkg = vuln.packageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const regex = new RegExp(`(/${escapedPkg}@)[^:\\s]+`, 'g')
+    const newPnpm = pnpmContent.replace(regex, `$1${vuln.fixedVersion}`)
+    return createUnifiedDiff('pnpm-lock.yaml', pnpmContent, newPnpm)
+  }
+  const npmContent = await readLockfile('package-lock.json', vuln.scannedSha)
+  if (npmContent) {
+    const newNpm = updatePackageLockJson(npmContent, vuln.packageName, vuln.fixedVersion)
+    return createUnifiedDiff('package-lock.json', npmContent, newNpm)
+  }
+  return undefined
 }
 
 /**
@@ -564,6 +614,17 @@ export function createPostgresSyncStore(db: Db, webhookStore: WebhookStore): Syn
             sql`${securityFindings.fixedVersion} is not null`,
           ),
         )
+      // The keys syncGithub would give these heals that a run already holds. The unique index
+      // on (repository_id, idempotency_key) answers it.
+      const keys = rows.map((r) => securityHealKey(r.id, r.scannedSha))
+      const held =
+        keys.length === 0
+          ? []
+          : await db
+              .select({ key: runs.idempotencyKey })
+              .from(runs)
+              .where(and(eq(runs.repositoryId, repositoryId), inArray(runs.idempotencyKey, keys)))
+      const queued = new Set(held.map((row) => row.key))
       return rows.map((r) => ({
         findingId: r.id,
         packageName: r.packageName,
@@ -573,8 +634,11 @@ export function createPostgresSyncStore(db: Db, webhookStore: WebhookStore): Syn
         cveAliases: r.cveAliases ?? [],
         severity: r.severity as 'critical' | 'high' | 'moderate' | 'low',
         scannedSha: r.scannedSha,
+        healQueued: queued.has(securityHealKey(r.id, r.scannedSha)),
       }))
     },
+
+    admitsAutomaticHeal: (repositoryId) => admitsAutomaticHeal(db, repositoryId),
 
     async countOpenSecurityRuns(repositoryId) {
       const [row] = await db

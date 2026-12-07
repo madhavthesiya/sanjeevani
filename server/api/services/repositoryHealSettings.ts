@@ -1,6 +1,5 @@
 import { and, gt, inArray } from 'drizzle-orm'
 import {
-  DEFAULT_REPOSITORY_HEAL_SETTINGS,
   HEAL_WINDOW_MS,
   RepositoryHealSettingsSchema,
   healAllowance,
@@ -8,22 +7,8 @@ import {
   type RepositoryHealStatus,
 } from '@adamant/contract'
 import { repositories, repositoryHealSettings, runs, type Db } from '../../db/client.ts'
-import { countsTowardHealLimit } from './heal-limit.ts'
+import { countsTowardHealLimit, healSettingsOf } from './heal-limit.ts'
 import { accessibleRepositories } from './repositoryAccess.ts'
-
-type SettingsRow = typeof repositoryHealSettings.$inferSelect
-
-function settingsOf(row: SettingsRow | undefined): RepositoryHealSettings {
-  return RepositoryHealSettingsSchema.parse(
-    row
-      ? {
-          automatic: row.automatic,
-          modelSettings: row.modelSettings,
-          maxHealsPerDay: row.maxHealsPerDay,
-        }
-      : DEFAULT_REPOSITORY_HEAL_SETTINGS,
-  )
-}
 
 export function createRepositoryHealSettingsStore(db: Db) {
   /** The repositories among `ids` whose installation this user owns or installed. */
@@ -71,7 +56,7 @@ export function createRepositoryHealSettingsStore(db: Db) {
       runsById.set(run.repositoryId, [...(runsById.get(run.repositoryId) ?? []), run.createdAt])
     }
     return ids.map((repositoryId) => {
-      const settings = settingsOf(settingsById.get(repositoryId))
+      const settings = healSettingsOf(settingsById.get(repositoryId))
       const allowance = healAllowance(settings, runsById.get(repositoryId) ?? [], now)
       return {
         ...settings,
