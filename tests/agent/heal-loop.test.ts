@@ -8,6 +8,7 @@ import {
   type SandboxOutcome,
 } from '../../server/agent/deps.ts'
 import { createMemoryRecorder, type MemoryRecorder } from '../../server/agent/recorder.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 /**
  * One red build healed without a human: diagnose, patch, prove it in the
@@ -121,12 +122,14 @@ describe('autonomous heal loop', () => {
   it('heals a red build end to end with no human step', async () => {
     const log = journal()
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['--- a/src/sum.ts\n+++ b/src/sum.ts\n']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['--- a/src/sum.ts\n+++ b/src/sum.ts\n']),
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-77', repository, baseSha: 'deadbeef' })
 
@@ -134,6 +137,8 @@ describe('autonomous heal loop', () => {
     assert.deepEqual(log.calls, [
       'fetch',
       'checkout',
+      'applyPatch',
+      // Again, once the old code has been seen to fail without it.
       'applyPatch',
       'commit',
       'push',
@@ -157,6 +162,8 @@ describe('autonomous heal loop', () => {
         'run.patched',
         'run.sandboxing',
         'run.sandboxed',
+        'run.cause_checking',
+        'run.cause_checked',
         'run.publishing',
         'run.pr_opened',
         'run.merged',
@@ -167,19 +174,25 @@ describe('autonomous heal loop', () => {
   it('retries after a failing candidate and only pushes once it passes', async () => {
     const log = journal()
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: sandboxScript([fail, pass]),
-      llm: scriptedLlm(['first candidate', 'second candidate']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: sandboxScript([fail, pass]),
+        llm: scriptedLlm(['first candidate', 'second candidate']),
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-78', repository, baseSha: 'abc' })
 
     assert.equal(finalState.status, 'completed')
     assert.equal(finalState.attemptNumber, 2)
     assert.equal(log.calls.filter((call) => call === 'push').length, 1)
-    assert.deepEqual(log.applied, ['first candidate\n', 'second candidate\n'])
+    assert.deepEqual(
+      log.applied,
+      ['first candidate\n', 'second candidate\n', 'second candidate\n'],
+      'the passing one is reapplied after the old code was seen to fail',
+    )
     assert.deepEqual(
       recorder.sandboxes.map((row) => row.verdict),
       ['fail', 'pass'],
@@ -194,18 +207,20 @@ describe('autonomous heal loop', () => {
     const log = journal()
     const recorder = createMemoryRecorder()
     let applies = 0
-    const graph = compileHealGraph({
-      git: fakeGit(log, {
-        applyPatch: async (patch) => {
-          applies += 1
-          if (applies === 1) throw new Error('error: patch does not apply')
-          log.applied.push(patch)
-        },
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log, {
+          applyPatch: async (patch) => {
+            applies += 1
+            if (applies === 1) throw new Error('error: patch does not apply')
+            log.applied.push(patch)
+          },
+        }),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['malformed diff', 'good diff']),
+        recorder,
       }),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['malformed diff', 'good diff']),
-      recorder,
-    })
+    )
 
     const finalState = await graph.invoke({ runId: 'run-79', repository, baseSha: 'abc' })
 
@@ -215,7 +230,7 @@ describe('autonomous heal loop', () => {
       recorder.patches.map((row) => row.outcome),
       ['generation_error', 'success'],
     )
-    assert.deepEqual(log.applied, ['good diff\n'])
+    assert.deepEqual([...new Set(log.applied)], ['good diff\n'])
   })
 
   it('refuses a candidate that deletes the failing test, and tells the next attempt why', async () => {
@@ -231,17 +246,23 @@ describe('autonomous heal loop', () => {
     ].join('\n')
     const fix = '--- a/src/sum.ts\n+++ b/src/sum.ts\n@@ -1 +1 @@\n-a - b\n+a + b\n'
     const seen: Parameters<LlmProvider['patch']>[0][] = []
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm([deleteTheTest, fix], seen),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm([deleteTheTest, fix], seen),
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-81', repository, baseSha: 'abc' })
 
     assert.equal(finalState.status, 'completed')
-    assert.deepEqual(log.applied, [fix], 'the refused diff never reached the worktree')
+    assert.deepEqual(
+      [...new Set(log.applied)],
+      [fix],
+      'the refused diff never reached the worktree',
+    )
     // The second attempt is told the refusal itself, not "did not apply".
     assert.match(
       String(seen[1]?.previousAttempt?.failure),
@@ -254,23 +275,25 @@ describe('autonomous heal loop', () => {
     )
     assert.deepEqual(
       recorder.tools.filter((row) => row.tool === 'git_apply_patch').map((row) => row.outcome),
-      ['denied', 'ok'],
+      ['denied', 'ok', 'ok'],
     )
   })
 
   it('clears the last sandbox verdict when the next diff does not apply', async () => {
     let applies = 0
-    const graph = compileHealGraph({
-      git: fakeGit(journal(), {
-        applyPatch: async () => {
-          applies += 1
-          if (applies === 2) throw new Error('error: patch does not apply')
-        },
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal(), {
+          applyPatch: async () => {
+            applies += 1
+            if (applies === 2) throw new Error('error: patch does not apply')
+          },
+        }),
+        sandbox: sandboxScript([fail]),
+        llm: scriptedLlm(['first', 'second']),
+        recorder: createMemoryRecorder(),
       }),
-      sandbox: sandboxScript([fail]),
-      llm: scriptedLlm(['first', 'second']),
-      recorder: createMemoryRecorder(),
-    })
+    )
 
     const finalState = await graph.invoke({ runId: 'run-79b', repository, baseSha: 'abc' })
 
@@ -292,12 +315,14 @@ describe('autonomous heal loop', () => {
         return 'good diff'
       },
     }
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: sandboxScript([pass]),
-      llm,
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: sandboxScript([pass]),
+        llm,
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-79e', repository, baseSha: 'abc' })
 
@@ -310,7 +335,11 @@ describe('autonomous heal loop', () => {
     assert.match(String(recorder.patches[0]?.failureReason), /cut off .*max_output_tokens/)
     assert.match(String(seen[1]?.previousAttempt?.failure), /cut off/)
     assert.equal(seen[1]?.previousAttempt?.patch, '', 'no fragment is shown as a rejected diff')
-    assert.deepEqual(log.applied, ['good diff\n'], 'the fragment never reaches git apply')
+    assert.deepEqual(
+      [...new Set(log.applied)],
+      ['good diff\n'],
+      'the fragment never reaches git apply',
+    )
   })
 
   it('does not run the sandbox again on a candidate identical to the rejected one', async () => {
@@ -318,17 +347,19 @@ describe('autonomous heal loop', () => {
     const recorder = createMemoryRecorder()
     let sandboxRuns = 0
     const seen: Parameters<LlmProvider['patch']>[0][] = []
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: {
-        runValidation: async () => {
-          sandboxRuns += 1
-          return fail
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: {
+          runValidation: async () => {
+            sandboxRuns += 1
+            return fail
+          },
         },
-      },
-      llm: scriptedLlm(['same diff', 'same diff'], seen),
-      recorder,
-    })
+        llm: scriptedLlm(['same diff', 'same diff'], seen),
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-79d', repository, baseSha: 'abc' })
 
@@ -348,12 +379,14 @@ describe('autonomous heal loop', () => {
 
   it('shows the model the source the failure points at', async () => {
     const seen: Parameters<LlmProvider['patch']>[0][] = []
-    const graph = compileHealGraph({
-      git: fakeGit(journal()),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['```diff\n--- a/src/sum.ts\n+++ b/src/sum.ts\n```'], seen),
-      recorder: createMemoryRecorder(),
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal()),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['```diff\n--- a/src/sum.ts\n+++ b/src/sum.ts\n```'], seen),
+        recorder: createMemoryRecorder(),
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-79c', repository, baseSha: 'abc' })
 
@@ -368,12 +401,14 @@ describe('autonomous heal loop', () => {
   it('gives up without opening a PR when every candidate fails', async () => {
     const log = journal()
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: sandboxScript([fail]),
-      llm: scriptedLlm(['a', 'b']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: sandboxScript([fail]),
+        llm: scriptedLlm(['a', 'b']),
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-80', repository, baseSha: 'abc' })
 
@@ -392,12 +427,14 @@ describe('autonomous heal loop', () => {
     // for a sandbox row that did not commit. The merge gate reads the row back.
     const blind = { ...recorder, latestSandboxVerdict: async () => null }
 
-    const graph = compileHealGraph({
-      git: fakeGit(log),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder: blind,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder: blind,
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-81', repository, baseSha: 'abc' })
 
@@ -410,12 +447,14 @@ describe('autonomous heal loop', () => {
 
   it('writes an audit trail and a tool log for the whole run', async () => {
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(journal()),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal()),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder,
+      }),
+    )
 
     await graph.invoke({ runId: 'run-82', repository, baseSha: 'abc' })
 
@@ -424,6 +463,9 @@ describe('autonomous heal loop', () => {
     assert.deepEqual(tools.slice(0, 3).sort(), ['get_failure_logs', 'git_checkout', 'git_fetch'])
     assert.deepEqual(tools.slice(3), [
       'git_read_file',
+      'git_apply_patch',
+      // The cause check: back to the old code, then the candidate again.
+      'git_reset',
       'git_apply_patch',
       'git_commit',
       'git_push',
@@ -442,12 +484,14 @@ describe('autonomous heal loop', () => {
         return inputs.length === 1 ? fail : pass
       },
     }
-    const graph = compileHealGraph({
-      git: fakeGit(journal()),
-      sandbox,
-      llm: scriptedLlm(['first', 'second']),
-      recorder: createMemoryRecorder(),
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal()),
+        sandbox,
+        llm: scriptedLlm(['first', 'second']),
+        recorder: createMemoryRecorder(),
+      }),
+    )
 
     const finalState = await graph.invoke({ runId: 'run-84', repository, baseSha: 'abc' })
 
@@ -467,23 +511,25 @@ describe('autonomous heal loop', () => {
     const fetching = new Promise<void>((resolve) => {
       releaseFetch = resolve
     })
-    const graph = compileHealGraph({
-      git: fakeGit(journal(), {
-        fetch: async () => {
-          order.push('fetch:start')
-          await fetching
-          order.push('fetch:end')
-        },
-        getFailureLogs: async () => {
-          order.push('logs')
-          releaseFetch()
-          return failingLog
-        },
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal(), {
+          fetch: async () => {
+            order.push('fetch:start')
+            await fetching
+            order.push('fetch:end')
+          },
+          getFailureLogs: async () => {
+            order.push('logs')
+            releaseFetch()
+            return failingLog
+          },
+        }),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder: createMemoryRecorder(),
       }),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder: createMemoryRecorder(),
-    })
+    )
 
     const finalState = await graph.invoke({ runId: 'run-83', repository, baseSha: 'abc' })
 
@@ -507,12 +553,14 @@ describe('autonomous heal loop', () => {
 
   it('records stage telemetry with non-negative durations and stage labels', async () => {
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(journal()),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal()),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder,
+      }),
+    )
 
     await graph.invoke({ runId: 'run-stage-telemetry', repository, baseSha: 'abc' })
 
@@ -547,16 +595,18 @@ describe('autonomous heal loop', () => {
 
   it('does not emit run.patched when diff application fails', async () => {
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(journal(), {
-        applyPatch: async () => {
-          throw new Error('patch does not apply')
-        },
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal(), {
+          applyPatch: async () => {
+            throw new Error('patch does not apply')
+          },
+        }),
+        sandbox: sandboxScript([fail]),
+        llm: scriptedLlm(['invalid diff', 'second diff']),
+        recorder,
       }),
-      sandbox: sandboxScript([fail]),
-      llm: scriptedLlm(['invalid diff', 'second diff']),
-      recorder,
-    })
+    )
 
     await graph.invoke({ runId: 'run-failed-patch', repository, baseSha: 'abc' })
 
@@ -571,12 +621,14 @@ describe('autonomous heal loop', () => {
 
   it('emits retry stages with incremented attempt numbers', async () => {
     const recorder = createMemoryRecorder()
-    const graph = compileHealGraph({
-      git: fakeGit(journal()),
-      sandbox: sandboxScript([fail, pass]),
-      llm: scriptedLlm(['first diff', 'second diff']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(journal()),
+        sandbox: sandboxScript([fail, pass]),
+        llm: scriptedLlm(['first diff', 'second diff']),
+        recorder,
+      }),
+    )
 
     await graph.invoke({ runId: 'run-retries', repository, baseSha: 'abc' })
 
@@ -595,17 +647,19 @@ describe('autonomous heal loop', () => {
     const log = journal()
     const recorder = createMemoryRecorder()
     const mergeFailure = new Error('GitHub PUT /repos/acme/eval/pulls/77/merge failed: 405')
-    const graph = compileHealGraph({
-      git: fakeGit(log, {
-        mergePr: async () => {
-          log.calls.push('mergePr')
-          throw mergeFailure
-        },
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log, {
+          mergePr: async () => {
+            log.calls.push('mergePr')
+            throw mergeFailure
+          },
+        }),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder,
       }),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder,
-    })
+    )
 
     const finalState = await graph.invoke({ runId: 'run-83', repository, baseSha: 'abc' })
 
@@ -638,23 +692,25 @@ describe('autonomous heal loop', () => {
     let fetchCalled = false
     let checkoutCalled = false
 
-    const graph = compileHealGraph({
-      git: fakeGit(log, {
-        conflictStillActive: async () => {
-          checkedActive = true
-          return false
-        },
-        fetch: async () => {
-          fetchCalled = true
-        },
-        checkout: async () => {
-          checkoutCalled = true
-        },
+    const graph = compileHealGraph(
+      redBase({
+        git: fakeGit(log, {
+          conflictStillActive: async () => {
+            checkedActive = true
+            return false
+          },
+          fetch: async () => {
+            fetchCalled = true
+          },
+          checkout: async () => {
+            checkoutCalled = true
+          },
+        }),
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder,
       }),
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder,
-    })
+    )
 
     const finalState = await graph.invoke({
       runId: 'run-conflict-resolved',
@@ -690,12 +746,14 @@ describe('autonomous heal loop', () => {
     })
     delete (git as Partial<GitProvider>).conflictStillActive
 
-    const graph = compileHealGraph({
-      git,
-      sandbox: sandboxScript([pass]),
-      llm: scriptedLlm(['diff']),
-      recorder,
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git,
+        sandbox: sandboxScript([pass]),
+        llm: scriptedLlm(['diff']),
+        recorder,
+      }),
+    )
 
     const finalState = await graph.invoke({
       runId: 'run-conflict-missing',

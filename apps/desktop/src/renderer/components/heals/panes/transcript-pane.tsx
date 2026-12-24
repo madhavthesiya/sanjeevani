@@ -64,6 +64,8 @@ const EVENT_ICONS: ReadonlyMap<string, LucideIcon> = new Map<string, LucideIcon>
   ['run.agent_tried', Wrench],
   ['run.sandboxing', FlaskConical],
   ['run.sandboxed', FlaskConical],
+  ['run.cause_checking', FlaskConical],
+  ['run.cause_checked', FlaskConical],
   ['run.attempt_failed', TriangleAlert],
   ['run.publishing', GitPullRequest],
   ['run.pr_opened', GitPullRequest],

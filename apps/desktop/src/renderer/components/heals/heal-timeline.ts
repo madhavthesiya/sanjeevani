@@ -102,6 +102,8 @@ const EVENT_KINDS: ReadonlyMap<string, EventKind> = new Map<string, EventKind>([
   ['run.patched', { stage: 2, phase: 'done' }],
   ['run.sandboxing', { stage: 3, phase: 'start' }],
   ['run.sandboxed', { stage: 3, phase: 'done' }],
+  ['run.cause_checking', { stage: 3, phase: 'note' }],
+  ['run.cause_checked', { stage: 3, phase: 'note' }],
   ['run.publishing', { stage: 4, phase: 'start' }],
   ['run.pr_opened', { stage: 4, phase: 'done' }],
   ['run.publish_failed', { stage: 4, phase: 'fail' }],
@@ -163,8 +165,22 @@ function plural(count: number, noun: string): string {
   return `${String(count)} ${noun}${count === 1 ? '' : 's'}`
 }
 
+/** Why a pull request waits: the worker sends these as codes. */
+const REVIEW_REASONS: ReadonlyMap<string, string> = new Map([
+  ['cause_test_change', 'it passes because its tests changed'],
+  ['cause_flaky', 'the failing check is flaky'],
+  ['cause_unproven', 'it is not proven to be what fixed the build'],
+  ['base_moved', 'the branch moved after the fix was tested'],
+  ['base_unreadable', 'the branch could not be read before merging'],
+  ['cd_deploy_review', 'deploy fixes are always reviewed'],
+  ['recovered_existing_pr', 'an earlier attempt had already opened it'],
+  ['recovered_after_publication', 'the worker restarted after opening it'],
+])
+
 /** Old audit records predate the worker's public-error boundary; format them on read too. */
 export function describeHealReason(reason: string): string {
+  const review = REVIEW_REASONS.get(reason)
+  if (review !== undefined) return review
   const safe = publicMessage(reason, 'The heal stopped on an internal error.', { paths: true })
   // Only a stored provider limit, not sandbox output that quotes one. The rewrite does not
   // mean a retry is scheduled now.
@@ -196,6 +212,20 @@ function sandboxWords(verdict: string | null): string {
       return 'Sandbox finished'
     default:
       return `Sandbox finished: ${verdict}`
+  }
+}
+
+function causeWords(payload: Record<string, unknown>): string {
+  const reason = textOf(payload, 'reason')
+  switch (textOf(payload, 'cause')) {
+    case 'source_change':
+      return withReason('The code change is what fixed it', reason)
+    case 'test_change':
+      return withReason('It passes because its tests changed', reason)
+    case 'flaky':
+      return withReason('The failing check is flaky', reason)
+    default:
+      return withReason('Not known to be what fixed the build', reason)
   }
 }
 
@@ -278,6 +308,10 @@ function describeEvent(event: AuditEvent): string {
       return 'Running the checks in the sandbox'
     case 'run.sandboxed':
       return sandboxWords(textOf(payload, 'verdict'))
+    case 'run.cause_checking':
+      return 'Checking the fix against the old code'
+    case 'run.cause_checked':
+      return causeWords(payload)
     case 'run.attempt_failed': {
       const attempt = numberOf(payload, 'attempt')
       const lead = attempt === null ? 'Attempt failed' : `Attempt ${String(attempt)} failed`
@@ -316,7 +350,10 @@ function describeEvent(event: AuditEvent): string {
     case 'run.publish_failed':
       return withReason('Could not open the pull request', textOf(payload, 'error'))
     case 'run.awaiting_review':
-      return pr === null ? 'Waiting for your review' : `Waiting for your review of #${String(pr)}`
+      return withReason(
+        pr === null ? 'Waiting for your review' : `Waiting for your review of #${String(pr)}`,
+        textOf(payload, 'reason'),
+      )
     case 'run.merged':
       return pr === null ? 'Merged the pull request' : `Merged pull request #${String(pr)}`
     case 'run.merge_failed':

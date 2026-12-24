@@ -46,6 +46,13 @@ export const sandboxResults = pgTable(
     verdict: text('verdict').notNull(),
     exitCode: integer('exit_code'),
     artifactRef: text('artifact_ref'),
+    /**
+     * Whether the candidate's change to the code is what made this pass
+     * (server/agent/cause.ts), and the runs that say so. Null until that check has finished,
+     * and on rows from before it existed; the merge gate reads null as not proven.
+     */
+    cause: text('cause'),
+    causeEvidence: jsonb('cause_evidence'),
     startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
     finishedAt: timestamp('finished_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -55,6 +62,11 @@ export const sandboxResults = pgTable(
     check(
       'sandbox_results_verdict_check',
       sql`${table.verdict} in ('pass','fail','timeout','error')`,
+    ),
+    check(
+      'sandbox_results_cause_check',
+      sql`${table.cause} is null
+          or ${table.cause} in ('source_change','test_change','flaky','unproven')`,
     ),
     check(
       'sandbox_results_baseline_candidate_check',

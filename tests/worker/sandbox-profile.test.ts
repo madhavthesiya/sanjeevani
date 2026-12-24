@@ -295,6 +295,30 @@ describe('sandbox profile', () => {
     assert.strictEqual(disposed, 1)
   })
 
+  it('repeats a check in the sandbox it decided on, and says so when that one cannot', async () => {
+    const make = async (probe: boolean) =>
+      createDetectingSandbox(
+        await checkout({}),
+        node,
+        (settings) => ({
+          runValidation: async () => ({ verdict: 'pass', commands: [], output: '' }),
+          ...(probe
+            ? {
+                probe: async () => ({
+                  verdict: 'fail' as const,
+                  commands: [settings.testCommand],
+                  output: '',
+                }),
+              }
+            : {}),
+          dispose: async () => {},
+        }),
+        {},
+      )
+    assert.deepStrictEqual((await (await make(true)).probe?.())?.commands, [node.testCommand])
+    await assert.rejects(async () => (await make(false)).probe?.(), /cannot repeat a check/)
+  })
+
   it('checks the detected image is usable without deciding the sandbox early', async () => {
     const dir = await checkout({ 'pyproject.toml': PYPROJECT_DEV })
     const asked: string[] = []

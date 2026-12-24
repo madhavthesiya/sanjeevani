@@ -23,6 +23,7 @@ import { graphStep, type GraphStepDependencies } from '../../server/worker/index
 import { type GitProvider, type SandboxProvider } from '../../server/agent/deps.ts'
 import { createMemoryRecorder } from '../../server/agent/recorder.ts'
 import { ScriptedDeepModel, finalRepair } from '../helpers/deep-model.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const RUN_ID = '00000000-0000-0000-0000-000000000001'
 const WORKER_1 = 'worker-1'
@@ -1371,11 +1372,12 @@ describe('FINDING-US08-17 — Fenced Deferral, setRunKind, and Transient Retry S
         recordAttemptFailure: async (_id, attempt) => {
           attemptFailures.push(attempt)
         },
-        createTools: () => ({
-          git: retryGit,
-          sandbox: retryDummySandbox,
-          recorder: createMemoryRecorder(),
-        }),
+        createTools: () =>
+          redBase({
+            git: retryGit,
+            sandbox: retryDummySandbox,
+            recorder: createMemoryRecorder(),
+          }),
         repairOptions: { chatModel: new ScriptedDeepModel([finalRepair()]), model: 'gpt-4o' },
       }
 

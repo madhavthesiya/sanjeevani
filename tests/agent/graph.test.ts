@@ -11,6 +11,7 @@ import { createMemoryRecorder, type MemoryRecorder } from '../../server/agent/re
 import { SandboxUnavailableError } from '../../server/agent/sandbox-unavailable.ts'
 import { SecureGitClient } from '../../server/agent/tools.ts'
 import { type AgentState } from '../../server/agent/state.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const HEAD_SHA = 'ab12'.repeat(10)
 
@@ -58,13 +59,13 @@ describe('Agent System LangGraph Core', () => {
   })
 
   it('graph can be constructed', () => {
-    const graph = compileHealGraph(createMockDeps())
+    const graph = compileHealGraph(redBase(createMockDeps()))
     assert.ok(graph)
   })
 
   it('successful sandbox routes to openPr, mergePr, and ends in completed', async () => {
     const deps = createMockDeps()
-    const graph = compileHealGraph(deps)
+    const graph = compileHealGraph(redBase(deps))
 
     const finalState = await graph.invoke({ runId: 'run-1', repository, baseSha: 'abc' })
 
@@ -90,7 +91,7 @@ describe('Agent System LangGraph Core', () => {
     let patchCalls = 0
     deps.llm.patch = async () => `patch-${++patchCalls}`
 
-    const graph = compileHealGraph(deps)
+    const graph = compileHealGraph(redBase(deps))
     const finalState = await graph.invoke({
       runId: 'run-2',
       repository,
@@ -115,7 +116,7 @@ describe('Agent System LangGraph Core', () => {
       output: 'still red',
     })
 
-    const graph = compileHealGraph(deps)
+    const graph = compileHealGraph(redBase(deps))
     const finalState = await graph.invoke({
       runId: 'run-3',
       repository,
@@ -138,7 +139,7 @@ describe('Agent System LangGraph Core', () => {
     }
     deps.sandbox.runValidation = async () => ({ verdict: 'fail', commands: [], output: 'red' })
 
-    const graph = compileHealGraph(deps)
+    const graph = compileHealGraph(redBase(deps))
     const finalState = await graph.invoke({ runId: 'run-4', repository, baseSha: 'abc' })
 
     assert.strictEqual(logCalls, 1)
@@ -154,7 +155,7 @@ describe('Agent System LangGraph Core', () => {
       return { verdict: 'pass', commands: [], output: '' }
     }
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-5',
       repository,
       baseSha: 'abc',
@@ -179,7 +180,7 @@ describe('Agent System LangGraph Core', () => {
       output: 'all clean',
     })
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-not-reproduced',
       repository,
       baseSha: 'abc',
@@ -242,7 +243,11 @@ describe('Agent System LangGraph Core', () => {
     })
 
     await assert.rejects(
-      compileHealGraph(deps).invoke({ runId: 'run-base-install', repository, baseSha: 'abc' }),
+      compileHealGraph(redBase(deps)).invoke({
+        runId: 'run-base-install',
+        repository,
+        baseSha: 'abc',
+      }),
       (error: unknown) => {
         assert.ok(error instanceof SandboxUnavailableError)
         assert.match(error.message, /could not be installed in the sandbox on the unchanged code/)
@@ -261,7 +266,7 @@ describe('Agent System LangGraph Core', () => {
     const deps = createMockDeps()
     deps.sandbox.reproduce = async () => ({ verdict: 'error', commands: [], output: 'no docker' })
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-repro-error',
       repository,
       baseSha: 'abc',
@@ -280,7 +285,11 @@ describe('Agent System LangGraph Core', () => {
     })
 
     await assert.rejects(
-      compileHealGraph(deps).invoke({ runId: 'run-candidate-kept', repository, baseSha: 'abc' }),
+      compileHealGraph(redBase(deps)).invoke({
+        runId: 'run-candidate-kept',
+        repository,
+        baseSha: 'abc',
+      }),
       (error: unknown) => {
         assert.ok(error instanceof SandboxUnavailableError)
         assert.match(error.message, /could not be installed in the sandbox on the unchanged code/)
@@ -309,7 +318,7 @@ describe('Agent System LangGraph Core', () => {
       return { verdict: 'pass', commands: ['npm test'], output: 'ok' }
     }
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-carried',
       repository,
       baseSha: 'abc',
@@ -317,7 +326,8 @@ describe('Agent System LangGraph Core', () => {
     })
 
     assert.strictEqual(finalState.status, 'completed')
-    assert.deepStrictEqual(order, ['prepare', 'apply', 'validate'])
+    // The second apply puts it back after the old code was seen to fail.
+    assert.deepStrictEqual(order, ['prepare', 'apply', 'validate', 'apply'])
   })
 
   it('spots a failed deploy during retrieve and marks the run as cd', async () => {
@@ -339,7 +349,7 @@ describe('Agent System LangGraph Core', () => {
       } as SandboxProvider,
     }
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-cd-deploy',
       repository,
       baseSha: 'abc',
@@ -390,7 +400,7 @@ describe('Agent System LangGraph Core', () => {
       environment: 'production',
     })
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-unfixable',
       repository,
       baseSha: 'abc',
@@ -433,7 +443,7 @@ describe('Agent System LangGraph Core', () => {
       installFailed: false,
     })
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-ci-test',
       repository,
       baseSha: 'abc',
@@ -490,7 +500,7 @@ describe('Agent System LangGraph Core', () => {
       autoMerge: async () => true,
     }
 
-    const finalState = await compileHealGraph(deps).invoke({
+    const finalState = await compileHealGraph(redBase(deps)).invoke({
       runId: 'run-cd-build',
       repository,
       baseSha: 'abc',
@@ -565,6 +575,11 @@ describe('SecureGitClient Tool Boundary', () => {
       baseSha: 'abc',
       commands: ['npm test'],
       verdict: 'pass',
+    })
+    await recorder.causeFinding({
+      attemptNumber: 1,
+      candidateHash: 'hash',
+      finding: { cause: 'source_change', reason: 'proven', testFiles: [], durationMs: 0 },
     })
     await recorder.prPublication({
       prNumber: 7,
@@ -811,6 +826,7 @@ describe('SecureGitClient Tool Boundary', () => {
       prUrl: null,
       unverifiedCandidate: false,
       securityOracleStatus: null,
+      cause: null,
       ...overrides,
     }
   }
@@ -866,7 +882,7 @@ describe('Approval mode at the merge', () => {
 
   it('merges when the owner is in auto mode', async () => {
     const { deps: d, merged } = deps(async () => true)
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-a',
       repository,
       baseSha: 'abc',
@@ -883,7 +899,7 @@ describe('Approval mode at the merge', () => {
       bodies.push(body)
       return { number: 7, url: 'https://github.com/test/repo/pull/7' }
     }
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-cd-merge',
       repository,
       baseSha: 'abc',
@@ -909,7 +925,7 @@ describe('Approval mode at the merge', () => {
 
   it('leaves the PR open for review in manual mode', async () => {
     const { deps: d, merged } = deps(async () => false)
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-m',
       repository,
       baseSha: 'abc',
@@ -927,7 +943,7 @@ describe('Approval mode at the merge', () => {
   it('hands the PR to a person when the branch moved after the sandbox passed', async () => {
     const { deps: d, merged } = deps(async () => true)
     d.git.baseBranchHead = async () => 'newer-commit'
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-b',
       repository,
       baseSha: 'abc',
@@ -945,7 +961,7 @@ describe('Approval mode at the merge', () => {
   it('merges when the branch is where the sandbox left it', async () => {
     const { deps: d, merged } = deps(async () => true)
     d.git.baseBranchHead = async () => 'abc'
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-c',
       repository,
       baseSha: 'abc',
@@ -958,7 +974,7 @@ describe('Approval mode at the merge', () => {
     for (const head of [async () => null, async () => Promise.reject(new Error('GitHub 500'))]) {
       const { deps: d, merged } = deps(async () => true)
       d.git.baseBranchHead = head
-      const finalState = await compileHealGraph(d).invoke({
+      const finalState = await compileHealGraph(redBase(d)).invoke({
         runId: 'run-c',
         repository,
         baseSha: 'abc',
@@ -990,7 +1006,7 @@ describe('Approval mode at the merge', () => {
       candidateHash: 'hash',
       headSha: HEAD_SHA,
     })
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-landed',
       repository,
       baseSha: 'abc',
@@ -1002,7 +1018,7 @@ describe('Approval mode at the merge', () => {
 
   it('merges when no mode is wired in, as before', async () => {
     const { deps: d, merged } = deps()
-    const finalState = await compileHealGraph(d).invoke({
+    const finalState = await compileHealGraph(redBase(d)).invoke({
       runId: 'run-d',
       repository,
       baseSha: 'abc',
@@ -1033,7 +1049,7 @@ describe('Approval mode at the merge', () => {
 
   it('writes a PR description with a summary, the changed files and the Made with Sanjeevani line', async () => {
     const { deps: d, bodies } = deps(async () => true)
-    await compileHealGraph(d).invoke({
+    await compileHealGraph(redBase(d)).invoke({
       runId: 'run-b',
       repository,
       baseSha: '4767a01c0ffee',

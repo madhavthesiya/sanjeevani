@@ -25,6 +25,7 @@ import {
   type GraphStepDependencies,
 } from '../../server/worker/index.ts'
 import { type FinishedStatus, type HealRun } from '../../server/worker/runs.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -72,7 +73,7 @@ function deps(overrides: Partial<GraphStepDependencies> = {}): GraphStepDependen
     }),
     markRunning: async () => true,
     markFinished: async () => {},
-    createTools: () => ({ git, sandbox, recorder: createMemoryRecorder() }),
+    createTools: () => redBase({ git, sandbox, recorder: createMemoryRecorder() }),
     ...overrides,
   }
 }
@@ -252,11 +253,12 @@ describe('worker', () => {
       recordAttemptFailure: async (_runId, attempt, reason) => {
         noted.push(`${attempt}: ${reason}`)
       },
-      createTools: () => ({
-        git: retryingGit,
-        sandbox,
-        recorder: createMemoryRecorder(),
-      }),
+      createTools: () =>
+        redBase({
+          git: retryingGit,
+          sandbox,
+          recorder: createMemoryRecorder(),
+        }),
       repairOptions: { chatModel: client, model: 'gpt-6' },
     })
 
@@ -301,7 +303,7 @@ describe('worker', () => {
       markFinished: async (_runId, status) => {
         finished.push(status)
       },
-      createTools: () => ({ git, sandbox: scriptedSandbox, recorder }),
+      createTools: () => redBase({ git, sandbox: scriptedSandbox, recorder }),
       repairOptions: { chatModel: client, model: 'gpt-6' },
       checkpointer,
     })
@@ -476,7 +478,7 @@ describe('worker', () => {
       },
       deps({
         repairOptions: { chatModel: client, model: 'gpt-6' },
-        createTools: () => ({ git, sandbox: down, recorder: createMemoryRecorder() }),
+        createTools: () => redBase({ git, sandbox: down, recorder: createMemoryRecorder() }),
         deferRun: async (_runId, deferral) => {
           deferred.push(deferral)
           return true
@@ -597,7 +599,7 @@ describe('worker', () => {
       },
       deps({
         repairOptions: { chatModel: first.client, model: 'gpt-6' },
-        createTools: () => ({ git, sandbox: down, recorder: createMemoryRecorder() }),
+        createTools: () => redBase({ git, sandbox: down, recorder: createMemoryRecorder() }),
         deferRun: async () => true,
       }),
     )
@@ -616,16 +618,17 @@ describe('worker', () => {
       { logger: { info: () => {} }, job: { attempts: 1, max_attempts: 3 } },
       deps({
         repairOptions: { chatModel: second.client, model: 'gpt-6' },
-        createTools: () => ({
-          git,
-          sandbox: {
-            runValidation: async (input: { attemptNumber: number }) => {
-              tested.push(input.attemptNumber)
-              return { verdict: 'pass' as const, commands: ['test'], output: '' }
+        createTools: () =>
+          redBase({
+            git,
+            sandbox: {
+              runValidation: async (input: { attemptNumber: number }) => {
+                tested.push(input.attemptNumber)
+                return { verdict: 'pass' as const, commands: ['test'], output: '' }
+              },
             },
-          },
-          recorder,
-        }),
+            recorder,
+          }),
         markFinished: async (_runId, status) => void finished.push(status),
       }),
     )

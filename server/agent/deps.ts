@@ -160,6 +160,13 @@ export interface SandboxProvider {
    */
   reproduce?(focus?: readonly string[]): Promise<SandboxOutcome | null>
   /**
+   * Runs the check that reproduced the failure, once, on the workspace as it is: the focused
+   * tests and failed steps when those showed it, the whole validation when they did not. Never
+   * records a pass to sandbox_results. Absent: a fix's cause is never proven, so it never merges
+   * on its own (see cause.ts).
+   */
+  probe?(): Promise<SandboxOutcome>
+  /**
    * The failed CI checks (commands, blocked reasons, and deploy classification) loaded for this run.
    */
   failedChecks?(): Promise<FailedChecks>

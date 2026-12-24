@@ -19,6 +19,7 @@ import {
 import { createMemoryRecorder } from '../../server/agent/recorder.ts'
 import { SecureGitClient } from '../../server/agent/tools.ts'
 import { ScriptedDeepModel, call, finalRepair } from '../helpers/deep-model.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const GOOD =
   'diff --git a/src/sum.ts b/src/sum.ts\n--- a/src/sum.ts\n+++ b/src/sum.ts\n@@ -1 +1 @@\n-export const sum = (a, b) => a - b\n+export const sum = (a, b) => a + b\n'
@@ -375,10 +376,10 @@ describe('Deep Agents publication gates', () => {
     const f = fixture()
     const model = new ScriptedDeepModel([call('try_patch', { patch: GOOD }), finalRepair(GOOD)])
     const checkpointer = new MemorySaver()
-    const graph = compileDeepHealGraph(
-      { ...f, runId: 'run-deep' },
-      { chatModel: model, checkpointer },
-    )
+    const graph = compileDeepHealGraph(redBase({ ...f, runId: 'run-deep' }), {
+      chatModel: model,
+      checkpointer,
+    })
     const state = await graph.invoke(initial, { configurable: { thread_id: 'run-deep' } })
     assert.equal(state.status, 'completed')
     assert.equal(f.journal.focus.length, 2)

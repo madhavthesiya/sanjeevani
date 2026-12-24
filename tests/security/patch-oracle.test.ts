@@ -71,6 +71,7 @@ function createMockState(overrides: Partial<AgentState> = {}): AgentState {
     prUrl: null,
     unverifiedCandidate: false,
     securityOracleStatus: null,
+    cause: null,
     ...overrides,
   }
 }

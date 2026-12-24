@@ -1019,6 +1019,65 @@ describe('sandbox checks inside a repair', () => {
     }
   })
 
+  it('repeats the focused tests that reproduced the failure, and only those', async () => {
+    const dir = await checkout('vitest run')
+    try {
+      const { seen, provider } = reproducer(
+        dir,
+        async () => ({ ...NO_FAILED_CHECKS, commands: [testStep] }),
+        focused,
+      )
+      await provider.reproduce?.(focus)
+      seen.length = 0
+      assert.equal((await provider.probe?.())?.verdict, 'fail')
+      assert.deepEqual(
+        seen.filter((command) => command !== 'npm ci'),
+        [focused],
+      )
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('repeats the whole suite when the focused tests never failed here', async () => {
+    const dir = await checkout('vitest run')
+    try {
+      const { seen, provider } = reproducer(
+        dir,
+        async () => ({ ...NO_FAILED_CHECKS, commands: [testStep] }),
+        'npm test',
+      )
+      await provider.reproduce?.(focus)
+      seen.length = 0
+      assert.equal((await provider.probe?.())?.verdict, 'fail')
+      assert.deepEqual(
+        seen.filter((command) => command !== 'npm ci'),
+        ['npm test'],
+      )
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('counts an install that fails as the failure only where CI failed to install', async () => {
+    for (const [installFailed, verdict] of [
+      [false, 'error'],
+      [true, 'fail'],
+    ] as const) {
+      const dir = await checkout('vitest run')
+      try {
+        const { provider } = reproducer(
+          dir,
+          async () => ({ ...NO_FAILED_CHECKS, commands: [testStep], installFailed }),
+          'npm ci',
+        )
+        assert.equal((await provider.probe?.())?.verdict, verdict)
+      } finally {
+        await fs.rm(dir, { recursive: true, force: true })
+      }
+    }
+  })
+
   it('returns null from reproduce when no focused command and no failed checks exist', async () => {
     const dir = await checkout('make test')
     try {

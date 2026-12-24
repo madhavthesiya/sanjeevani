@@ -6,6 +6,7 @@ import { createMemoryRecorder } from '../../server/agent/recorder.ts'
 import { graphStep, type GraphStepDependencies } from '../../server/worker/index.ts'
 import { type HealRun, type WorkerLeaseContext } from '../../server/worker/runs.ts'
 import { ScriptedDeepModel, finalRepair } from '../helpers/deep-model.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const RUN_ID = '00000000-0000-0000-0000-0000000000aa'
 
@@ -380,28 +381,38 @@ describe('a restarted heal whose sandbox passed before a pull request existed', 
         markFinished: async (_runId, status) => {
           finished.push(status)
         },
-        createTools: () => ({
-          git,
-          sandbox: {
-            runValidation: async () => {
-              calls.push('sandbox')
-              return {
-                verdict: 'pass' as const,
-                commands: ['node --test'],
-                exitCode: 0,
-                output: 'ok',
-              }
+        createTools: () =>
+          redBase({
+            git,
+            sandbox: {
+              runValidation: async () => {
+                calls.push('sandbox')
+                return {
+                  verdict: 'pass' as const,
+                  commands: ['node --test'],
+                  exitCode: 0,
+                  output: 'ok',
+                }
+              },
             },
-          },
-          recorder,
-        }),
+            recorder,
+          }),
         repairOptions: { chatModel: model, model: 'gpt-4o' },
       },
     )
 
     assert.equal(model.seen.length, 0)
     assert.equal(applied, normalizePatch(PASSING_PATCH))
-    assert.deepEqual(calls, ['applyPatch', 'sandbox', 'commit', 'push', 'openPr', 'mergePr'])
+    // Applied once to test it, and again after the check that the old code is still red.
+    assert.deepEqual(calls, [
+      'applyPatch',
+      'sandbox',
+      'applyPatch',
+      'commit',
+      'push',
+      'openPr',
+      'mergePr',
+    ])
     assert.equal(recorder.sandboxes[0]?.verdict, 'pass')
     assert.equal(recorder.publications.length, 1)
     assert.equal(

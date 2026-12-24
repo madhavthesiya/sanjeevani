@@ -164,6 +164,12 @@ export function createDockerSandboxProvider(options: SandboxRunnerOptions): Dock
    */
   let installs: boolean | null = null
 
+  /**
+   * How `reproduce` saw the failure, which `probe` repeats. Null until it has: a check that was
+   * never seen to fail here says nothing by passing, so the whole validation runs instead.
+   */
+  let reproducedFast: { readonly focus: readonly string[] } | null = null
+
   let failedChecks: Promise<FailedChecks> | null = null
   const loadChecks = () =>
     (failedChecks ??= options.failedChecks?.() ?? Promise.resolve(NO_FAILED_CHECKS))
@@ -314,7 +320,10 @@ export function createDockerSandboxProvider(options: SandboxRunnerOptions): Dock
       if (install.failed) return onBase(install.failed)
 
       const quick = await fastChecks(install.durationMs, focus)
-      if (quick && quick.verdict !== 'pass') return quick
+      if (quick && quick.verdict !== 'pass') {
+        if (quick.verdict !== 'error') reproducedFast = { focus }
+        return quick
+      }
       if (failed.commands.length === 0) return null
 
       const skippedTestStep = withoutTestCommand(failed.commands).length < failed.commands.length
@@ -333,6 +342,20 @@ export function createDockerSandboxProvider(options: SandboxRunnerOptions): Dock
         ...(suite.exitCode === null ? {} : { exitCode: suite.exitCode }),
         durationMs: spent + suite.durationMs,
       }
+    },
+
+    async probe() {
+      const install = await installCandidate()
+      if (install.failed) {
+        // An install that fails is the failure itself only where CI failed in its install step.
+        // Anywhere else it is the sandbox's trouble, and must not count as a failing check.
+        const isTheFailure = (await loadChecks()).installFailed
+        return isTheFailure ? install.failed : { ...install.failed, verdict: 'error' }
+      }
+      const quick = reproducedFast
+        ? await fastChecks(install.durationMs, reproducedFast.focus)
+        : null
+      return quick ?? runTests(install.durationMs)
     },
 
     async failedChecks() {

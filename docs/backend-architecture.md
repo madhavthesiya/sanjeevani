@@ -356,15 +356,24 @@ Correcting a test's expected value, renaming a test and adding tests are
 allowed. The refusal goes back to the model as the reason for the next
 attempt, and the attempt counts like a diff that did not apply.
 
-Not covered yet, so a diff can still hide a failure through:
+The rules read the diff, so they cannot see everything. What they miss in a test file (an
+early `return`, a weakened assertion, options spread over several lines) is caught by the
+[cause check](#cause-check). Not covered by either yet:
 
-- test options spread over several lines (`it('x', {` then `skip: true` below)
-- an early `return` or a condition inside a test body, or a weakened assertion
 - coverage thresholds outside `package.json`'s `jest`/`nyc`/`c8` keys
 - lint or type settings in `pyproject.toml` (`[tool.ruff]`, `[tool.mypy]`),
   `setup.cfg` or `package.json`'s `eslintConfig`
 - Go build tags or test-name changes that a runner's filter no longer matches
 - a CI job that reads an environment variable or file the diff controls
+
+### Cause check
+
+A passing sandbox says the build is green with the candidate, not why. Before a CI repair
+may merge, `causeNode` (`server/agent/cause.ts`) takes parts of the candidate away and looks
+at what the tests do: without it the failure must come back three times out of three, with
+only its non-test files the original tests must pass, and with all of it the failure must be
+gone three times out of three. Anything else still opens the pull request, with a warning at
+the top, and waits for a person. Design, measurements and limits: [cause-check.md](cause-check.md).
 
 ### GitHub API
 
@@ -375,6 +384,8 @@ runs, and **`merge_pull_request`** for this run only.
 
 - latest `sandbox_results.verdict` is `pass`, read back from the table, not
   from graph state
+- for a CI repair, that same row's `cause` is `source_change`; a row with no
+  finding is not merged
 - the run's `pr_publications` row is set and matches the PR being merged
 - the PR head is `refs/heads/sanjeevani/{run_id}` on the bound repo
 - the PR head commit is `pr_publications.head_sha`, the commit pushed after the
@@ -502,7 +513,7 @@ stateDiagram-v2
   [*] --> queued
   queued --> running
   running --> succeeded: sandbox passed and this run's PR merged
-  running --> awaiting_hitl: manual mode, PR open for review
+  running --> awaiting_hitl: manual mode, or the cause of the pass is not proven
   awaiting_hitl --> succeeded: someone merged the PR
   awaiting_hitl --> aborted: the PR was closed
   running --> failed
@@ -528,8 +539,10 @@ flowchart TD
   plan --> patch[Commit locally]
   patch --> sandbox[Sandbox]
   sandbox --> diagnose: fail retries left
-  sandbox --> openPr[Push sanjeevani/run_id and open PR]
+  sandbox --> cause[Cause check]
+  cause --> openPr[Push sanjeevani/run_id and open PR]
   openPr --> mergePr[Merge that PR]
+  openPr --> review[Wait for a person]
 ```
 
 `diagnose_attempts` is capped on the run.
@@ -591,6 +604,7 @@ erDiagram
     uuid id PK
     uuid run_id FK
     text verdict
+    text cause
     text artifact_key
   }
   hitl_decisions {
@@ -672,6 +686,7 @@ Host clones, strips remotes and credentials, then starts the container.
 | git / API 403              | fail the run; do not retry from the sandbox    |
 | Actions timeout            | treat as fail evidence; sandbox still required |
 | Merge without sandbox pass | denied; run stays unmerged                     |
+| Pass not caused by the fix | PR opened with a warning; a person decides     |
 | Merge of a different PR    | denied; fail the run                           |
 | Merged PR we did not open  | Store delivery; CLI shows it; no heal          |
 | Bad webhook HMAC           | 401; no `webhook_deliveries` row               |

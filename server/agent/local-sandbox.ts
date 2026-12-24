@@ -93,6 +93,11 @@ export function createLocalSandboxProvider(
       return (await detecting.reproduce?.(focus ?? [])) ?? null
     },
 
+    async probe() {
+      if (!detecting.probe) throw new Error('This sandbox cannot repeat a check')
+      return detecting.probe()
+    },
+
     async failedChecks() {
       return (await detecting.failedChecks?.()) ?? NO_FAILED_CHECKS
     },

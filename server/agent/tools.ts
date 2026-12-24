@@ -229,6 +229,16 @@ export class SecureGitClient {
         )
       }
 
+      // Only a CI repair merges by itself. Conflict repairs have no failing test to repeat.
+      if ((this.kind ?? 'ci') === 'ci') {
+        const cause = await this.recorder.latestCause()
+        if (cause !== 'source_change') {
+          throw new ToolDeniedError(
+            `Cannot merge PR ${prNumber}. The code change is not proven to be what fixed the build (${cause ?? 'not checked'}).`,
+          )
+        }
+      }
+
       await this.git.mergePr(prNumber, headSha)
     })
   }

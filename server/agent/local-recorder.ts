@@ -1,5 +1,8 @@
 import { LOCAL_RUNNER_EVENT_TYPES } from '@sanjeevani/contract'
+import { type Cause } from './cause.ts'
 import {
+  causeOf,
+  type CauseRecord,
   type PatchAttemptRecord,
   type PrPublicationRecord,
   type RunRecorder,
@@ -36,6 +39,7 @@ export class LocalRunRecorder implements RunRecorder {
   private readonly tools: ToolInvocationRecord[] = []
   private readonly patches: PatchAttemptRecord[] = []
   private readonly sandboxes: SandboxResultRecord[] = []
+  private readonly causes: CauseRecord[] = []
   private readonly publications: PrPublicationRecord[] = []
 
   private syncQueue: { eventType: string; payload: Record<string, unknown> }[] = []
@@ -91,12 +95,20 @@ export class LocalRunRecorder implements RunRecorder {
     this.sandboxes.push(record)
   }
 
+  async causeFinding(record: CauseRecord): Promise<void> {
+    this.causes.push(record)
+  }
+
   async prPublication(record: PrPublicationRecord): Promise<void> {
     this.publications.push(record)
   }
 
   async latestSandboxVerdict(): Promise<SandboxVerdict | null> {
     return this.sandboxes.at(-1)?.verdict ?? null
+  }
+
+  async latestCause(): Promise<Cause | null> {
+    return causeOf(this.sandboxes.at(-1), this.causes)
   }
 
   async publishedPrNumber(): Promise<number | null> {

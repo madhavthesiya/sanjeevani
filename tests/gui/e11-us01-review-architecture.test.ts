@@ -130,6 +130,34 @@ function baseDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
 }
 
 describe('GUI Unit: E11 US-01 Repair Review Information Architecture', () => {
+  it('warns that a green candidate was not shown to be the fix, and only then', () => {
+    const packetFor = (...causes: string[]) =>
+      buildReviewPacket(
+        baseDetail({
+          auditEvents: causes.map((cause, index) => ({
+            id: `ev-${index}`,
+            runId: 'run-e11-01',
+            eventType: 'run.cause_checked',
+            payload: { cause, reason: `Because ${cause}.` },
+            actorUserId: null,
+            createdAt: '2026-11-30T10:02:20.000Z',
+          })),
+        }),
+        null,
+      ).limitations.filter((item) => item.id.startsWith('cause-'))
+
+    expect(packetFor()).toEqual([])
+    expect(packetFor('flaky', 'source_change')).toEqual([])
+    expect(packetFor('source_change', 'test_change')).toEqual([
+      {
+        id: 'cause-test_change',
+        severity: 'critical',
+        label: 'Passes because its tests changed',
+        detail: 'Because test_change.',
+      },
+    ])
+  })
+
   it('assembles all nine canonical reviewer facets with honest provenance and autoMerge disabled', () => {
     const packet = buildReviewPacket(baseDetail(), { owner: 'vaishcodescape', name: 'sanjeevani' })
 

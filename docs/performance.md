@@ -34,6 +34,9 @@ notifications, and parallel candidate patches are later.
   those tests for vitest, jest, mocha, `node --test` and pytest. A retry (and
   every `try_patch` of the fixer) runs that first; only when it passes does
   the full suite run, and only the full suite can say `pass`.
+- The [cause check](cause-check.md) repeats the check that reproduced the failure six times after
+  a pass, not the full suite, and stops at the first run that settles it. It starts no new run
+  after ten minutes. Its time is in the `run.cause_checked` audit event.
 - Mint an installation token once per installation and reuse it from worker
   memory until shortly before it expires. A heal made five mints; the GitHub
   sync made one per repository per minute.

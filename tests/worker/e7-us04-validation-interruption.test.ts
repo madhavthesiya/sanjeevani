@@ -6,6 +6,7 @@ import { createMemoryRecorder } from '../../server/agent/recorder.ts'
 import { SecureGitClient, ToolDeniedError } from '../../server/agent/tools.ts'
 import { createTestFaultInjector } from '../../server/shared/fault-injection.ts'
 import { initialState, MAX_HEAL_DEFERRALS } from '../../server/worker/index.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const REPO = { owner: 'octo', name: 'repo', installationId: '1', defaultBranch: 'main' }
 const SHA_A = 'a'.repeat(40)
@@ -79,15 +80,17 @@ describe('E7 US-04 — Validation Interruption', () => {
       }),
     }
 
-    const graph = compileHealGraph({
-      git,
-      sandbox,
-      recorder,
-      faultInjector: injector,
-      repair: {
-        repair: async () => ({ diagnosis: 'd', plan: 'p', patch: VALID_PATCH }),
-      },
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git,
+        sandbox,
+        recorder,
+        faultInjector: injector,
+        repair: {
+          repair: async () => ({ diagnosis: 'd', plan: 'p', patch: VALID_PATCH }),
+        },
+      }),
+    )
 
     await assert.rejects(
       () =>
@@ -145,23 +148,25 @@ describe('E7 US-04 — Validation Interruption', () => {
       },
     }
 
-    const graph = compileHealGraph({
-      git: baseGit(() => {
-        pushCalled += 1
-      }),
-      sandbox,
-      recorder,
-      faultInjector: injector,
-      repair: {
-        repair: async ({ previousAttempt }) => ({
-          diagnosis: 'd',
-          plan: 'p',
-          patch: previousAttempt
-            ? VALID_PATCH.replace('+  return true', '+  return Boolean(true)')
-            : VALID_PATCH,
+    const graph = compileHealGraph(
+      redBase({
+        git: baseGit(() => {
+          pushCalled += 1
         }),
-      },
-    })
+        sandbox,
+        recorder,
+        faultInjector: injector,
+        repair: {
+          repair: async ({ previousAttempt }) => ({
+            diagnosis: 'd',
+            plan: 'p',
+            patch: previousAttempt
+              ? VALID_PATCH.replace('+  return true', '+  return Boolean(true)')
+              : VALID_PATCH,
+          }),
+        },
+      }),
+    )
 
     const out = await graph.invoke({
       runId: 'run-val-retry',
@@ -211,15 +216,17 @@ describe('E7 US-04 — Validation Interruption', () => {
       },
     }
 
-    const graph = compileHealGraph({
-      git: baseGit(),
-      sandbox,
-      recorder,
-      faultInjector: injector,
-      repair: {
-        repair: async () => ({ diagnosis: 'd', plan: 'p', patch: VALID_PATCH }),
-      },
-    })
+    const graph = compileHealGraph(
+      redBase({
+        git: baseGit(),
+        sandbox,
+        recorder,
+        faultInjector: injector,
+        repair: {
+          repair: async () => ({ diagnosis: 'd', plan: 'p', patch: VALID_PATCH }),
+        },
+      }),
+    )
 
     await assert.rejects(
       () =>
