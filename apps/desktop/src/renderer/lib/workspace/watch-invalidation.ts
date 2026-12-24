@@ -1,6 +1,6 @@
 // Which of a folder's reads a batch of disk changes makes stale. Pure and free of runtime
 // imports, so node:test loads it as it is.
-import type { WorkspaceFilesChange } from '@adamant/desktop-contract'
+import type { WorkspaceFilesChange } from '@sanjeevani/desktop-contract'
 
 export interface StaleReads {
   /** Read the whole folder again: too much changed to name. */

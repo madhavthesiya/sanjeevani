@@ -82,7 +82,7 @@ if (!app.requestSingleInstanceLock()) {
       control = await startAgentControl(desktopControlActions())
     } catch (error) {
       console.error(
-        'Adamant tools for the agent CLI did not start',
+        'Sanjeevani tools for the agent CLI did not start',
         error instanceof Error ? error.message : error,
       )
     }
@@ -100,7 +100,7 @@ if (!app.requestSingleInstanceLock()) {
     let webHost: WebHostBridge | null = null
     try {
       webHost = await startWebHostBridge(host)
-      if (webHost) console.info(`[adamant] web host bridge on 127.0.0.1:${webHost.port}`)
+      if (webHost) console.info(`[sanjeevani] web host bridge on 127.0.0.1:${webHost.port}`)
     } catch (error) {
       console.error('Web host bridge did not start', error instanceof Error ? error.message : error)
     }

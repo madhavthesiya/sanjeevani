@@ -80,7 +80,7 @@ const NOT_WEB = [
   'devtools://devtools/bundled/inspector.html',
   'view-source:https://example.com',
   'vscode://file/tmp/x',
-  'adamant://anything',
+  'sanjeevani://anything',
   'mailto:someone@example.com',
   'ms-msdt:/id',
   'not a url',

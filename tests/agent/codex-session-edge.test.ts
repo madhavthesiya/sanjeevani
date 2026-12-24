@@ -19,14 +19,14 @@ const settings = (cwd: string, overrides: Partial<SessionSettings> = {}): Sessio
   ...overrides,
 })
 async function setup(mode = 'normal', requestTimeoutMs = 1000) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'adamant-codex-edge-'))
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-codex-edge-'))
   const harness = new CodexSessionHarness({
     executable: process.execPath,
     args: ['--experimental-strip-types', fixture],
     env: {
       ...process.env,
-      ADAMANT_CODEX_EDGE_MODE: mode,
-      ADAMANT_CODEX_EDGE_CWD: directory,
+      SANJEEVANI_CODEX_EDGE_MODE: mode,
+      SANJEEVANI_CODEX_EDGE_CWD: directory,
     },
     requestTimeoutMs,
   })

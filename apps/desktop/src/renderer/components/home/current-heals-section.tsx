@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { X } from 'lucide-react'
-import { type RunStatus } from '@adamant/desktop-contract'
+import { type RunStatus } from '@sanjeevani/desktop-contract'
 import { HEAL_STATUS_LABEL, healTone } from '@/components/heals/heal-status'
 import {
   APPROVAL_TONE,
@@ -171,7 +171,7 @@ function CurrentHealsEmpty(props: {
     <div className="flex flex-col items-center gap-1.5 px-4 py-9 text-center">
       <p className="text-ui-sm font-medium">No heals yet</p>
       <p className="max-w-xl text-ui-xs leading-relaxed text-pretty text-muted-foreground">
-        Adamant starts one when a watched repository's CI turns red.
+        Sanjeevani starts one when a watched repository's CI turns red.
       </p>
     </div>
   )

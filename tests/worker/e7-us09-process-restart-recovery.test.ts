@@ -81,7 +81,7 @@ describe('E7 US-09 — Process Restart with Pending, Publishing, and Abandoned J
                 owner: 'octo',
                 name: 'repo',
                 prNumber: 55,
-                headRef: `adamant/${runId}`,
+                headRef: `sanjeevani/${runId}`,
                 headSha: HEAD_SHA,
                 candidateHash: 'c'.repeat(64),
                 baseSha: BASE_SHA,
@@ -93,7 +93,7 @@ describe('E7 US-09 — Process Restart with Pending, Publishing, and Abandoned J
             return {
               state: 'closed',
               merged: true,
-              headRef: 'adamant/run-pub-merged',
+              headRef: 'sanjeevani/run-pub-merged',
               headSha: HEAD_SHA,
               headRepoFullName: 'octo/repo',
             }
@@ -102,7 +102,7 @@ describe('E7 US-09 — Process Restart with Pending, Publishing, and Abandoned J
             return {
               state: 'open',
               merged: false,
-              headRef: 'adamant/run-pub-open',
+              headRef: 'sanjeevani/run-pub-open',
               headSha: HEAD_SHA,
               headRepoFullName: 'octo/repo',
             }

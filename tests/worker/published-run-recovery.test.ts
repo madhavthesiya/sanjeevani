@@ -253,7 +253,7 @@ describe('a restarted heal whose pull request is already open', () => {
 
     assert.deepEqual(finished, ['awaiting_hitl'])
     assert.equal(model.seen.length, 0)
-    assert.equal(lookedUp, `adamant/${RUN_ID}`)
+    assert.equal(lookedUp, `sanjeevani/${RUN_ID}`)
     assert.deepEqual(calls, [])
     assert.equal(recorder.publications.length, 0)
     const review = recorder.audits.find((event) => event.eventType === 'run.awaiting_review')

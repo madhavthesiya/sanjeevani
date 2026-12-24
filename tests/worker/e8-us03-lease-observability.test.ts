@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { LeaseObservabilityEntrySchema } from '@adamant/contract'
+import { LeaseObservabilityEntrySchema } from '@sanjeevani/contract'
 import { redactTelemetryText } from '../../server/shared/redact.ts'
 import {
   buildCanonicalTimeline,

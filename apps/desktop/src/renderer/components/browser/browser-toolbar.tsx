@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ExternalLink, RotateCw, X } from 'lucide-react'
-import { externalUrl, type BrowserTab, type BrowserTabCommand } from '@adamant/desktop-contract'
+import { externalUrl, type BrowserTab, type BrowserTabCommand } from '@sanjeevani/desktop-contract'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'

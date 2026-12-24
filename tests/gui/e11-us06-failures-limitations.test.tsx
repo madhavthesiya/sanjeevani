@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { HealSurface } from '@/components/heals/heal-surface'
 import { HealSandboxPane } from '@/components/heals/panes/sandbox-pane'
 import { buildReviewPacket } from '@/lib/heals/review-packet'
@@ -25,7 +25,7 @@ describe('GUI: E11 US-06 Failure and Limitation Presentation', () => {
         id: 'run-report-only-1',
         repositoryId: 'repo-1',
         sourceSha: 'cafe000011112222',
-        targetBranch: 'adamant/run-report-only-1',
+        targetBranch: 'sanjeevani/run-report-only-1',
         status: 'report_only',
         kind: 'ci',
         version: 1,
@@ -81,7 +81,7 @@ describe('GUI: E11 US-06 Failure and Limitation Presentation', () => {
           {
             id: 'repo-1',
             owner: 'vaishcodescape',
-            name: 'adamant',
+            name: 'sanjeevani',
             defaultBranch: 'main',
           },
         ]),
@@ -103,7 +103,7 @@ describe('GUI: E11 US-06 Failure and Limitation Presentation', () => {
         id: 'run-failed-1',
         repositoryId: 'repo-1',
         sourceSha: 'deadbeef99998888',
-        targetBranch: 'adamant/run-failed-1',
+        targetBranch: 'sanjeevani/run-failed-1',
         status: 'failed',
         kind: 'security',
         version: 2,

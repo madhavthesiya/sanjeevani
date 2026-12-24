@@ -30,7 +30,7 @@ function createMockRun(status: 'awaiting_hitl' | 'publishing' = 'awaiting_hitl')
     sandboxVerdict: 'pass' as const,
     attempts: 1,
     prNumber: 42,
-    prUrl: 'https://github.com/vaishcodescape/adamant/pull/42',
+    prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/42',
   }
 }
 
@@ -123,14 +123,14 @@ function startWorkflowMockApi(): Promise<{
         res.end(
           JSON.stringify({
             repositories: [
-              { id: 'repo-1', owner: 'vaishcodescape', name: 'adamant', defaultBranch: 'main' },
+              { id: 'repo-1', owner: 'vaishcodescape', name: 'sanjeevani', defaultBranch: 'main' },
             ],
           }),
         )
         return
       }
       if (path === '/github/install') {
-        res.end(JSON.stringify({ url: 'https://github.com/apps/adamant-ci/installations/new' }))
+        res.end(JSON.stringify({ url: 'https://github.com/apps/sanjeevani-ci/installations/new' }))
         return
       }
       if (path === '/runs' && method === 'GET') {
@@ -150,7 +150,7 @@ function startWorkflowMockApi(): Promise<{
             ],
             prPublication: {
               number: 42,
-              url: 'https://github.com/vaishcodescape/adamant/pull/42',
+              url: 'https://github.com/vaishcodescape/sanjeevani/pull/42',
               headSha: SOURCE_SHA,
               body: 'Draft repair PR',
             },
@@ -204,7 +204,7 @@ function startWorkflowMockApi(): Promise<{
 
 test.describe('Electron Desktop App End-to-End User Flows', () => {
   test('signs in, dismisses onboarding, navigates History -> Heal HITL approval, updates Settings, and signs out', async () => {
-    const userDataDir = mkdtempSync(join(tmpdir(), 'adamant-e2e-flows-'))
+    const userDataDir = mkdtempSync(join(tmpdir(), 'sanjeevani-e2e-flows-'))
     const { server, url: apiUrl, recorded } = await startWorkflowMockApi()
 
     const executablePath =
@@ -227,7 +227,7 @@ test.describe('Electron Desktop App End-to-End User Flows', () => {
         args: ['.', `--user-data-dir=${userDataDir}`],
         env: {
           ...cleanEnv,
-          ADAMANT_API_URL: apiUrl,
+          SANJEEVANI_API_URL: apiUrl,
           ELECTRON_ENABLE_LOGGING: '1',
         },
         timeout: 45_000,
@@ -261,7 +261,7 @@ test.describe('Electron Desktop App End-to-End User Flows', () => {
       await page.getByTestId('history-button').click()
       await expect(page.getByTestId('history-surface')).toBeVisible()
       await page
-        .getByRole('button', { name: /vaishcodescape\/adamant/i })
+        .getByRole('button', { name: /vaishcodescape\/sanjeevani/i })
         .first()
         .click()
 

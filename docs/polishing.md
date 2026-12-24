@@ -1,4 +1,4 @@
-# Adamant polishing workflow
+# Sanjeevani polishing workflow
 
 Use this runbook to turn a working build into a dependable desktop product. Run one bounded
 cycle at a time. Improve existing behavior; route new capabilities into separate feature work.
@@ -163,7 +163,7 @@ These are inspection seeds, not a completed product audit (2026-11-12):
 
 ## Ready-to-use agent instruction
 
-> Run one Adamant polishing cycle using docs/polishing.md. Start with the first-cycle seeds
+> Run one Sanjeevani polishing cycle using docs/polishing.md. Start with the first-cycle seeds
 > and the launch → repository → heal-details journey. Inspect the current branch and preserve
 > unrelated work. Reproduce and rank findings before editing, then fix the highest-impact
 > coherent batch within existing feature scope. Use disposable fixtures for provider, queue,

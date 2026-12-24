@@ -1,5 +1,5 @@
 import { type BaseChatModel } from '@langchain/core/language_models/chat_models'
-import { type HealEffort, type HealModelOption, type HealProvider } from '@adamant/contract'
+import { type HealEffort, type HealModelOption, type HealProvider } from '@sanjeevani/contract'
 import {
   type CliInvocation,
   type CliInvocationInput,
@@ -11,7 +11,7 @@ import { type EventReader } from './cli-events.ts'
 import { type CliUsage } from './usage-ledger.ts'
 
 /**
- * Everything Adamant knows about one coding agent, in one place: how its CLI is run headless and
+ * Everything Sanjeevani knows about one coding agent, in one place: how its CLI is run headless and
  * read back, how it is signed in, which models it offers, and its model API when it has one.
  * The harnesses (heal repair, workspace tasks, the provider catalog) are written once against
  * this; `registry.ts` holds one adapter per provider id, so a provider added to the contract is

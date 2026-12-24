@@ -1,5 +1,5 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts).
-import type { DesktopNotification } from '@adamant/desktop-contract'
+import type { DesktopNotification } from '@sanjeevani/desktop-contract'
 
 /**
  * What a notification request from the renderer may carry. Kept free of Electron so the checks

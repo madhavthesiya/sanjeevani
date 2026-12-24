@@ -1,6 +1,6 @@
 import { type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { type ProviderId } from '@adamant/desktop-contract'
+import { type ProviderId } from '@sanjeevani/desktop-contract'
 import { ReasoningBarsGlyph } from '@/components/home/pickers/reasoning-bars-glyph'
 import { ToolbarPillButton } from '@/components/home/toolbar/toolbar-buttons'
 import { ProviderIcon } from '@/components/providers/provider-icon'

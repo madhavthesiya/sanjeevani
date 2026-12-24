@@ -69,7 +69,7 @@ describe('parseTrayState', () => {
 describe('trayMenuItems', () => {
   it('lays a signed-in menu out in order: open, the recent list, actions, identity, quit', () => {
     assert.deepEqual(labels(trayMenuItems(parseTrayState(signedIn))), [
-      'Open Adamant',
+      'Open Sanjeevani',
       'New Heal',
       '---',
       'repo · sha1  ·  Running',
@@ -87,7 +87,7 @@ describe('trayMenuItems', () => {
       'octocat (octo@example.com)',
       'Sign Out',
       '---',
-      'Quit Adamant',
+      'Quit Sanjeevani',
     ])
   })
 
@@ -114,7 +114,7 @@ describe('trayMenuItems', () => {
   it('offers Sign In to a signed-out window, and nothing that needs the signed-in app', () => {
     const items = trayMenuItems(EMPTY_TRAY_STATE)
     assert.deepEqual(labels(items), [
-      'Open Adamant',
+      'Open Sanjeevani',
       'New Heal',
       '---',
       'Settings…',
@@ -122,7 +122,7 @@ describe('trayMenuItems', () => {
       '---',
       'Sign In',
       '---',
-      'Quit Adamant',
+      'Quit Sanjeevani',
     ])
     assert.equal(find(items, 'New Heal').enabled, false)
     assert.equal(find(items, 'Settings…').enabled, false)
@@ -140,16 +140,16 @@ describe('trayMenuItems', () => {
 
 describe('trayTooltip', () => {
   it('leads with what needs the person, then with work in flight', () => {
-    assert.equal(trayTooltip(parseTrayState(signedIn)), 'Adamant: 2 heals need you')
+    assert.equal(trayTooltip(parseTrayState(signedIn)), 'Sanjeevani: 2 heals need you')
     assert.equal(
       trayTooltip(parseTrayState({ ...signedIn, needsYouCount: 1 })),
-      'Adamant: 1 heal needs you',
+      'Sanjeevani: 1 heal needs you',
     )
     assert.equal(
       trayTooltip(parseTrayState({ ...signedIn, needsYouCount: 0, indicator: 'working' })),
-      'Adamant: working',
+      'Sanjeevani: working',
     )
-    assert.equal(trayTooltip(EMPTY_TRAY_STATE), 'Adamant')
+    assert.equal(trayTooltip(EMPTY_TRAY_STATE), 'Sanjeevani')
   })
 })
 

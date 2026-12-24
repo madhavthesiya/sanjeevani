@@ -3,7 +3,7 @@
 import {
   type CreateRunRequest,
   type ActivityMessage,
-  type AdamantApi,
+  type SanjeevaniApi,
   type EscalateRunRequest,
   type HitlDecisionRequest,
   type HitlDecisionResult,
@@ -13,7 +13,7 @@ import {
   type RunListQuery,
   type RunSummary,
   type UserSettings,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { type RunDetail } from '@/types/workbench'
 
 export interface DataClient {
@@ -36,10 +36,10 @@ export interface DataClient {
   subscribeActivity(callback: (message: ActivityMessage, at: string) => void): () => void
 }
 
-/** `window.adamant` with the methods this build expects, or null outside Electron. */
-export function desktopBridge(): AdamantApi | null {
-  const bridge = (window as { adamant?: Partial<AdamantApi> }).adamant
-  return typeof bridge?.getAuthStatus === 'function' ? (bridge as AdamantApi) : null
+/** `window.sanjeevani` with the methods this build expects, or null outside Electron. */
+export function desktopBridge(): SanjeevaniApi | null {
+  const bridge = (window as { sanjeevani?: Partial<SanjeevaniApi> }).sanjeevani
+  return typeof bridge?.getAuthStatus === 'function' ? (bridge as SanjeevaniApi) : null
 }
 
 /** Electron puts "Error invoking remote method 'x': Error: " before every message. */
@@ -54,7 +54,7 @@ function unwrap<T>(promise: Promise<T>): Promise<T> {
   })
 }
 
-export function createLiveClient(bridge: AdamantApi): DataClient {
+export function createLiveClient(bridge: SanjeevaniApi): DataClient {
   return {
     listRuns: () => unwrap(bridge.listRuns()),
     listRunsPage: (query) => unwrap(bridge.listRunsPage(query)),

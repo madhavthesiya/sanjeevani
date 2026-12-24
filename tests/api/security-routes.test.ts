@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { VulnerabilityRepairSchema } from '@adamant/contract'
+import { VulnerabilityRepairSchema } from '@sanjeevani/contract'
 import { createSecurityRoute, type SecurityRepository } from '../../server/api/routes/security.ts'
 import { type Db } from '../../server/db/client.ts'
 import { type WebhookStore } from '../../server/api/services/webhookStore.ts'

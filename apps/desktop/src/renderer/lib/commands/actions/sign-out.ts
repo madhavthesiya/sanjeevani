@@ -1,6 +1,6 @@
-// Adamant's sign-out, shared by the keybinding action and the palette. The session token stays
+// Sanjeevani's sign-out, shared by the keybinding action and the palette. The session token stays
 // in main; this only asks main to drop it and clears the renderer's view of who is signed in.
-import { type AuthStatus } from '@adamant/desktop-contract'
+import { type AuthStatus } from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 import { queryClient } from '@/lib/query-client'
 import { accountQueryRoots, queryKeys } from '@/lib/query-keys'

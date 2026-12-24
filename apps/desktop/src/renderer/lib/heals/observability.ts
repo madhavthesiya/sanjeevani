@@ -1,4 +1,4 @@
-import { type RunObservabilitySummary } from '@adamant/desktop-contract'
+import { type RunObservabilitySummary } from '@sanjeevani/desktop-contract'
 
 export interface ObservabilityDigest {
   readonly correlationId: string | null

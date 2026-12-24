@@ -29,7 +29,7 @@ const BASE_SHA = 'ba5e'.repeat(10)
 const workspaces: string[] = []
 
 async function tempDir() {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-git-test-'))
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-git-test-'))
   workspaces.push(dir)
   return dir
 }
@@ -120,7 +120,7 @@ describe('git subprocess environment', () => {
     assert.equal(win.filename, 'askpass.cmd')
     assert.equal(win.body.includes('#!/bin/sh'), false)
     assert.equal(win.body.includes('ghs_'), false)
-    assert.match(win.body, /ADAMANT_GIT_TOKEN/)
+    assert.match(win.body, /SANJEEVANI_GIT_TOKEN/)
     assert.equal(askpassScript('linux').filename, 'askpass.sh')
   })
 })
@@ -138,9 +138,9 @@ describe('git allowlist', () => {
       ['checkout', '--detach', 'abc'],
       ['apply', '--index', '-'],
       ['commit', '--message', 'fix'],
-      ['push', 'origin', 'HEAD:refs/heads/adamant/run-1'],
+      ['push', 'origin', 'HEAD:refs/heads/sanjeevani/run-1'],
       ['clean', '-fd'],
-      ['worktree', 'add', '--detach', '/tmp/adamant-wt', 'abc'],
+      ['worktree', 'add', '--detach', '/tmp/sanjeevani-wt', 'abc'],
       ['worktree', 'prune'],
     ]) {
       assert.doesNotThrow(() => assertAllowed(args))
@@ -163,7 +163,7 @@ describe('git allowlist', () => {
     assert.throws(() => assertAllowed(['push', '--force-with-lease', 'origin', 'main']), /denied/)
     // A leading `+` forces whatever the source side is, not only a full refname.
     assert.throws(
-      () => assertAllowed(['push', 'origin', '+HEAD:refs/heads/adamant/run-1']),
+      () => assertAllowed(['push', 'origin', '+HEAD:refs/heads/sanjeevani/run-1']),
       /Force pushing is denied/,
     )
     assert.throws(() => assertAllowed(['push', 'origin', '+main']), /Force pushing is denied/)
@@ -195,17 +195,17 @@ describe('GitWorkspace', () => {
     )
   })
 
-  it('pushes only to refs/heads/adamant/{run_id}', async () => {
+  it('pushes only to refs/heads/sanjeevani/{run_id}', async () => {
     const { calls, exec } = recordingExec({ stdout: `${SHA}\n` })
     const ws = await workspace(exec, 'run-abc')
 
-    const pushed = await ws.push('adamant/run-abc')
+    const pushed = await ws.push('sanjeevani/run-abc')
 
     assert.deepEqual(calls.at(-1)?.args, [
       'push',
       '--quiet',
       'origin',
-      'HEAD:refs/heads/adamant/run-abc',
+      'HEAD:refs/heads/sanjeevani/run-abc',
     ])
     // The commit the merge is later pinned to, read from the HEAD that was pushed.
     assert.deepEqual(calls.at(-2)?.args, ['rev-parse', '--verify', 'HEAD'])
@@ -216,7 +216,7 @@ describe('GitWorkspace', () => {
     const { calls, exec } = recordingExec({ stdout: 'not-a-sha\n' })
     const ws = await workspace(exec, 'run-abc')
 
-    await assert.rejects(ws.push('adamant/run-abc'), /Expected a full commit SHA/)
+    await assert.rejects(ws.push('sanjeevani/run-abc'), /Expected a full commit SHA/)
     assert.equal(
       calls.some((call) => call.args[0] === 'push'),
       false,
@@ -257,9 +257,9 @@ describe('GitWorkspace', () => {
     const unauthenticated = calls.find((call) => call.args[0] === 'init')
     const authenticated = calls.find((call) => call.args[0] === 'fetch')
 
-    assert.equal(unauthenticated?.env.ADAMANT_GIT_TOKEN, undefined)
+    assert.equal(unauthenticated?.env.SANJEEVANI_GIT_TOKEN, undefined)
     assert.equal(unauthenticated?.env.GIT_ASKPASS, undefined)
-    assert.equal(authenticated?.env.ADAMANT_GIT_TOKEN, 'ghs_installationtokenvalue')
+    assert.equal(authenticated?.env.SANJEEVANI_GIT_TOKEN, 'ghs_installationtokenvalue')
     assert.match(String(authenticated?.env.GIT_ASKPASS), /askpass\.(sh|cmd)$/)
     assert.equal(authenticated?.env.GIT_TERMINAL_PROMPT, '0')
 
@@ -361,9 +361,9 @@ describe('GitWorkspace', () => {
     await ws.fetchSha(SHA)
     const fetch = calls.find((call) => call.args[0] === 'fetch' && call.args.includes('origin'))
     const added = calls.find((call) => call.args[0] === 'worktree' && call.args[1] === 'add')
-    assert.equal(fetch?.env.ADAMANT_GIT_TOKEN, token)
+    assert.equal(fetch?.env.SANJEEVANI_GIT_TOKEN, token)
     assert.equal(added?.args[1], 'add')
-    assert.equal(added?.env.ADAMANT_GIT_TOKEN, undefined)
+    assert.equal(added?.env.SANJEEVANI_GIT_TOKEN, undefined)
     for (const call of calls) {
       assert.equal(call.args.join(' ').includes(token), false)
     }
@@ -811,16 +811,16 @@ describe('GitWorkspace tools for the heal agent, against real git', () => {
   it('keeps the sandbox venv whole across the reset between candidates', async () => {
     const { dir, ws } = await pythonRepo()
     for (const part of ['bin', 'lib/python3.12', 'include']) {
-      await fs.mkdir(path.join(dir, '.adamant-venv', part), { recursive: true })
+      await fs.mkdir(path.join(dir, '.sanjeevani-venv', part), { recursive: true })
     }
-    await fs.writeFile(path.join(dir, '.adamant-venv/bin/python'), '#!/bin/sh\n')
+    await fs.writeFile(path.join(dir, '.sanjeevani-venv/bin/python'), '#!/bin/sh\n')
     await fs.writeFile(path.join(dir, 'stray.txt'), 'written by a test run\n')
 
     await ws.applyPatch(fix)
     await ws.resetToBase()
 
-    await fs.access(path.join(dir, '.adamant-venv/bin/python'))
-    await fs.access(path.join(dir, '.adamant-venv/include'))
+    await fs.access(path.join(dir, '.sanjeevani-venv/bin/python'))
+    await fs.access(path.join(dir, '.sanjeevani-venv/include'))
     await assert.rejects(fs.access(path.join(dir, 'stray.txt')))
     assert.equal(
       await fs.readFile(path.join(dir, 'src/pricing.py'), 'utf8'),
@@ -830,8 +830,8 @@ describe('GitWorkspace tools for the heal agent, against real git', () => {
 
   it('never commits the sandbox venv with a candidate', async () => {
     const { dir, ws, env } = await pythonRepo()
-    await fs.mkdir(path.join(dir, '.adamant-venv/bin'), { recursive: true })
-    await fs.writeFile(path.join(dir, '.adamant-venv/bin/python'), '#!/bin/sh\n')
+    await fs.mkdir(path.join(dir, '.sanjeevani-venv/bin'), { recursive: true })
+    await fs.writeFile(path.join(dir, '.sanjeevani-venv/bin/python'), '#!/bin/sh\n')
     await ws.applyPatch(fix)
     await ws.commitCandidate('fix: add')
     const shown = await execGit(['show', '--name-only', '--format=', 'HEAD'], { cwd: dir, env })

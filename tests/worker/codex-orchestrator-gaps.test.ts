@@ -18,8 +18,8 @@ const exec = promisify(execFile)
 async function initTempRepo(prefix: string): Promise<{ dir: string; sha: string }> {
   const dir = await mkdtemp(path.join(tmpdir(), prefix))
   await exec('git', ['init'], { cwd: dir })
-  await exec('git', ['config', 'user.email', 'test@adamant.local'], { cwd: dir })
-  await exec('git', ['config', 'user.name', 'Adamant Test'], { cwd: dir })
+  await exec('git', ['config', 'user.email', 'test@sanjeevani.local'], { cwd: dir })
+  await exec('git', ['config', 'user.name', 'Sanjeevani Test'], { cwd: dir })
   await writeFile(
     path.join(dir, 'src.ts'),
     'export const token = "ghp_secretValue12345678901234567890"\n',
@@ -32,7 +32,7 @@ async function initTempRepo(prefix: string): Promise<{ dir: string; sha: string 
 
 describe('server/orchestrator repository and LocalWorkbench white-box coverage', () => {
   it('searches tracked files, redacts secrets, handles missing grep matches, and blocks mutations', async () => {
-    const { dir, sha } = await initTempRepo('adamant-wb-repo-')
+    const { dir, sha } = await initTempRepo('sanjeevani-wb-repo-')
     const ac = new AbortController()
     try {
       const wb = new LocalWorkbench(dir, sha, ac.signal)
@@ -66,7 +66,7 @@ describe('server/orchestrator repository and LocalWorkbench white-box coverage',
   })
 
   it('rejects repositoryHead when a directory has no HEAD commit', async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), 'adamant-empty-repo-'))
+    const dir = await mkdtemp(path.join(tmpdir(), 'sanjeevani-empty-repo-'))
     try {
       await exec('git', ['init'], { cwd: dir })
       await assert.rejects(() => repositoryHead(dir))
@@ -84,7 +84,7 @@ describe('server/orchestrator settings white-box coverage', () => {
   })
 
   it('loads localHostSettings, creates and reuses persistent host-id, and validates paths/DB', async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), 'adamant-host-settings-'))
+    const dir = await mkdtemp(path.join(tmpdir(), 'sanjeevani-host-settings-'))
     try {
       await assert.rejects(
         () => localHostSettings({ DATABASE_URL: 'postgres://localhost/db' }, 'relative/dir'),
@@ -94,10 +94,10 @@ describe('server/orchestrator settings white-box coverage', () => {
 
       const first = await localHostSettings(
         {
-          NEON_DATABASE_URL: 'postgres://user:pass@localhost:5432/adamant',
-          ADAMANT_LOCAL_MAX_AGENTS: '2',
-          ADAMANT_LOCAL_TASK_TIMEOUT_MS: '60000',
-          ADAMANT_USER_ID: '11111111-1111-4111-8111-111111111111',
+          NEON_DATABASE_URL: 'postgres://user:pass@localhost:5432/sanjeevani',
+          SANJEEVANI_LOCAL_MAX_AGENTS: '2',
+          SANJEEVANI_LOCAL_TASK_TIMEOUT_MS: '60000',
+          SANJEEVANI_USER_ID: '11111111-1111-4111-8111-111111111111',
         },
         dir,
       )
@@ -107,7 +107,7 @@ describe('server/orchestrator settings white-box coverage', () => {
       assert.equal(first.workspaceRoot, path.join(dir, 'worktrees'))
 
       const second = await localHostSettings(
-        { DATABASE_URL: 'postgres://user:pass@localhost:5432/adamant' },
+        { DATABASE_URL: 'postgres://user:pass@localhost:5432/sanjeevani' },
         dir,
       )
       assert.equal(second.hostId, first.hostId)

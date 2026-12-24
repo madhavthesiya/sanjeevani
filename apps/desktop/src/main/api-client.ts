@@ -38,7 +38,7 @@ import {
   type RunListQuery,
   type RunSummary,
   type UserSettings,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   codeForStatus,
   publicMessage,
@@ -79,11 +79,11 @@ class ApiError extends PublicError {
 let apiUrlError = false
 const apiUrl = (() => {
   try {
-    return resolveApiUrl(process.env.ADAMANT_API_URL)
+    return resolveApiUrl(process.env.SANJEEVANI_API_URL)
   } catch (error) {
     apiUrlError = true
     console.error(
-      '[api] ADAMANT_API_URL is not usable:',
+      '[api] SANJEEVANI_API_URL is not usable:',
       error instanceof Error ? error.message : error,
     )
     return 'invalid'
@@ -97,7 +97,7 @@ function logUnreachable(error: unknown): void {
   if (Date.now() - unreachableLoggedAt < UNREACHABLE_LOG_INTERVAL_MS) return
   unreachableLoggedAt = Date.now()
   console.warn(
-    `[api] ${apiUrl} did not answer (${error instanceof Error ? error.message : String(error)}). In development, \`pnpm dev\` starts it; ADAMANT_API_URL points the app elsewhere.`,
+    `[api] ${apiUrl} did not answer (${error instanceof Error ? error.message : String(error)}). In development, \`pnpm dev\` starts it; SANJEEVANI_API_URL points the app elsewhere.`,
   )
 }
 

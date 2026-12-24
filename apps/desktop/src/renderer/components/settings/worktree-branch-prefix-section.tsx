@@ -188,8 +188,9 @@ export function WorktreeBranchPrefixSection(): ReactNode {
         <div className="flex flex-col gap-1">
           <p>
             New branches start like{' '}
-            <span className="font-medium text-foreground">{previewBranch}</span>. Adamant's own heal
-            branches are always <span className="font-medium text-foreground">adamant/</span>
+            <span className="font-medium text-foreground">{previewBranch}</span>. Sanjeevani's own
+            heal branches are always{' '}
+            <span className="font-medium text-foreground">sanjeevani/</span>
             followed by the run id, so this prefix can never collide with them
           </p>
           {error !== null ? (

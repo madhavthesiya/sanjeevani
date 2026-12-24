@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { HealSandboxPane } from '@/components/heals/panes/sandbox-pane'
 import { buildReviewPacket } from '@/lib/heals/review-packet'
 import { renderWithProviders } from './test-utils'
@@ -12,7 +12,7 @@ describe('GUI: E11 US-04 Validation Detail Presentation', () => {
         id: 'run-val-1',
         repositoryId: 'repo-1',
         sourceSha: 'abc1234567890',
-        targetBranch: 'adamant/run-val-1',
+        targetBranch: 'sanjeevani/run-val-1',
         status: 'failed',
         kind: 'ci',
         version: 2,
@@ -59,7 +59,7 @@ describe('GUI: E11 US-04 Validation Detail Presentation', () => {
           failureSummary: 'FAIL src/parser.test.ts > rejects malformed URI',
         },
         gitPublication: {
-          branch: 'adamant/run-val-1',
+          branch: 'sanjeevani/run-val-1',
           patchApplied: false,
           commitCreated: false,
           pushedHeadSha: null,
@@ -75,7 +75,7 @@ describe('GUI: E11 US-04 Validation Detail Presentation', () => {
       },
     }
 
-    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'adamant' })
+    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'sanjeevani' })
     renderWithProviders(
       <HealSandboxPane
         results={detail.sandboxResults}

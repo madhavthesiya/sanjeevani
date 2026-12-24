@@ -1648,14 +1648,14 @@ describe('US-08 Phase 1: Fenced Lease Semantics & State Machine', () => {
 })
 
 // ---------------------------------------------------------------------------
-// Live Postgres Integration Tests (when ADAMANT_TEST_DATABASE_URL is provided)
+// Live Postgres Integration Tests (when SANJEEVANI_TEST_DATABASE_URL is provided)
 // ---------------------------------------------------------------------------
 
-const liveDbUrl = process.env.ADAMANT_TEST_DATABASE_URL
+const liveDbUrl = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 describe(
   'US-08 Phase 1 Live Postgres Verification',
-  { skip: liveDbUrl ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: liveDbUrl ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []

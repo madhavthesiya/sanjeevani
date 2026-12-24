@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { FAILURE_CATEGORIES, FailureClassificationSchema } from '@adamant/contract'
+import { FAILURE_CATEGORIES, FailureClassificationSchema } from '@sanjeevani/contract'
 import { classifyRunFailure } from '../../server/api/services/run-observability.ts'
 
 describe('E8 US-07 — Failure Classification Taxonomy & Uncertainty', () => {

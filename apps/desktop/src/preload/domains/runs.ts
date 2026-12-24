@@ -1,7 +1,7 @@
 import { ipcRenderer } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type ApiRunDetail,
   type EscalateRunRequest,
   type HitlDecisionRequest,
@@ -11,10 +11,10 @@ import {
   type RunListPage,
   type RunListQuery,
   type RunSummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const runsApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'listRuns'
   | 'listRunsPage'
   | 'getRun'

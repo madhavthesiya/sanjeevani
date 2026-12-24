@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { ExternalLink, Rocket, Workflow } from 'lucide-react'
-import { externalUrl } from '@adamant/desktop-contract'
+import { externalUrl } from '@sanjeevani/desktop-contract'
 import { HealStageGlyph } from '@/components/heals/heal-glyphs'
 import { HEAL_TONE_CLASS, type HealTone } from '@/components/heals/heal-status'
 import { StartTruncatedText } from '@/components/ui/start-truncated-text'

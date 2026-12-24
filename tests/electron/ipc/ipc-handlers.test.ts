@@ -14,7 +14,7 @@ import {
   resetElectronMock,
 } from '../../helpers/electron-mock.ts'
 
-const tempDir = mkdtempSync(join(tmpdir(), 'adamant-ipc-test-'))
+const tempDir = mkdtempSync(join(tmpdir(), 'sanjeevani-ipc-test-'))
 resetElectronMock({ userDataDir: tempDir })
 installElectronMock()
 
@@ -74,7 +74,7 @@ describe('desktop main IPC handle wrapper and all 16 domain handlers', () => {
   it('scrubs internal errors via handle() while preserving scrubbed PublicError messages', async () => {
     const win = new FakeBrowserWindow()
     handle('test:internal-error', () => {
-      throw new Error('PG password postgres://admin:secret@db.internal:5432/adamant leaked')
+      throw new Error('PG password postgres://admin:secret@db.internal:5432/sanjeevani leaked')
     })
     handle('test:empty-error', () => {
       throw new Error('')
@@ -114,20 +114,20 @@ describe('desktop main IPC handle wrapper and all 16 domain handlers', () => {
       IpcChannel.GetAppInfo,
       win.webContents,
     )
-    assert.equal(info.name, 'Adamant')
+    assert.equal(info.name, 'Sanjeevani')
     assert.equal(info.version, '0.1.0-test')
 
     await invokeMainHandler(
       IpcChannel.SetLocalSettings,
       win.webContents,
-      'adamant:settings',
+      'sanjeevani:settings',
       '{"mode":"dark"}',
     )
     const settings = await invokeMainHandler<Record<string, string>>(
       IpcChannel.GetLocalSettings,
       win.webContents,
     )
-    assert.equal(settings['adamant:settings'], '{"mode":"dark"}')
+    assert.equal(settings['sanjeevani:settings'], '{"mode":"dark"}')
 
     const usage = await invokeMainHandler<{ processCount: number }>(
       IpcChannel.GetResourceUsage,

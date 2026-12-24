@@ -19,11 +19,11 @@ const settings = (cwd: string): SessionSettings => ({
   approvals: 'ask',
 })
 async function setup(mode = 'normal', overrides: Partial<SessionSettings> = {}) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'adamant-session-'))
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-session-'))
   const harness = new CodexSessionHarness({
     executable: process.execPath,
     args: ['--experimental-strip-types', fixture],
-    env: { ...process.env, ADAMANT_CODEX_FIXTURE_MODE: mode },
+    env: { ...process.env, SANJEEVANI_CODEX_FIXTURE_MODE: mode },
     // The timeout fixture never answers the turn. The same budget covers process
     // startup, so it has to outlast a busy machine or initialize fails first.
     requestTimeoutMs: mode === 'timeout' ? 10_000 : 30_000,
@@ -51,14 +51,14 @@ test(
   'starts a Codex session through a Windows CLI shim',
   { skip: process.platform !== 'win32' },
   async () => {
-    const directory = await mkdtemp(path.join(os.tmpdir(), 'adamant codex shim-'))
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani codex shim-'))
     const shim = path.join(directory, 'codex.cmd')
     let session: HarnessSession | undefined
     try {
       await writeFile(shim, `@echo off\r\nnode "${fixture}" %*\r\n`)
       session = await new CodexSessionHarness({
         args: [],
-        env: { ...process.env, ADAMANT_CODEX_CLI: shim },
+        env: { ...process.env, SANJEEVANI_CODEX_CLI: shim },
       }).openSession(settings(directory))
       assert.equal(session.ref.nativeSessionId, 'native-session')
     } finally {

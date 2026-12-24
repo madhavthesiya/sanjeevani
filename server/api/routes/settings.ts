@@ -1,4 +1,4 @@
-import { UserSettingsSchema } from '@adamant/contract'
+import { UserSettingsSchema } from '@sanjeevani/contract'
 import { Hono, type MiddlewareHandler } from 'hono'
 import { createAuthMiddleware, type AuthVariables } from '../middleware/auth.ts'
 import { type SettingsStore } from '../services/settingsStore.ts'

@@ -44,9 +44,9 @@ export const DEFAULT_CODE_FONT_SIZE = 12
 
 // Default worktree branch prefix, shared with the General panel so its
 // reset-to-default affordance and the store's initial state stay a single
-// source of truth. Adamant's own heal agent pushes `adamant/{run_id}`, so local
+// source of truth. Sanjeevani's own heal agent pushes `sanjeevani/{run_id}`, so local
 // worktrees take a prefix that can never collide with it.
-export const DEFAULT_WORKTREE_BRANCH_PREFIX = 'adamant-local/'
+export const DEFAULT_WORKTREE_BRANCH_PREFIX = 'sanjeevani-local/'
 
 export interface SettingsState {
   theme: ThemeMode

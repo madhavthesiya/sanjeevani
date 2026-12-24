@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { GitPublicationTelemetrySchema } from '@adamant/contract'
+import { GitPublicationTelemetrySchema } from '@sanjeevani/contract'
 import { extractGitPublicationTelemetry } from '../../server/api/services/run-observability.ts'
 
 describe('E8 US-06 — Git & Publication Telemetry', () => {
@@ -13,7 +13,7 @@ describe('E8 US-06 — Git & Publication Telemetry', () => {
           id: 'g1',
           eventType: 'git.operation',
           createdAt: '2026-11-30T18:00:00.000Z',
-          payload: { operation: 'checkout', branch: 'adamant/run-42' },
+          payload: { operation: 'checkout', branch: 'sanjeevani/run-42' },
         },
         {
           id: 'g2',
@@ -36,19 +36,19 @@ describe('E8 US-06 — Git & Publication Telemetry', () => {
           createdAt: '2026-11-30T18:00:06.000Z',
           payload: {
             prNumber: 191,
-            prUrl: 'https://github.com/vaishcodescape/adamant/pull/191',
+            prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/191',
           },
         },
       ],
     })
 
-    assert.equal(telemetry.branch, 'adamant/run-42')
+    assert.equal(telemetry.branch, 'sanjeevani/run-42')
     assert.equal(telemetry.patchApplied, true)
     assert.equal(telemetry.commitCreated, true)
     assert.equal(telemetry.pushedHeadSha, 'abcdef1234567890abcdef1234567890abcdef12')
     assert.equal(telemetry.remoteReconciled, true)
     assert.equal(telemetry.prNumber, 191)
-    assert.equal(telemetry.prUrl, 'https://github.com/vaishcodescape/adamant/pull/191')
+    assert.equal(telemetry.prUrl, 'https://github.com/vaishcodescape/sanjeevani/pull/191')
     assert.deepEqual(telemetry.failures, [])
     assert.ok(telemetry.operations.includes('pr.opened(#191)'))
     GitPublicationTelemetrySchema.parse(telemetry)

@@ -129,10 +129,10 @@ describe('Deep Agents repair', () => {
       settings: { provider: 'codex' },
       find: () => null,
       env: {
-        ADAMANT_CODEX_ACCESS_TOKEN: token,
-        ADAMANT_CODEX_ACCOUNT_ID: account,
+        SANJEEVANI_CODEX_ACCESS_TOKEN: token,
+        SANJEEVANI_CODEX_ACCOUNT_ID: account,
         // Not this machine's ~/.codex: a model chosen in its config.toml replaced the default.
-        CODEX_HOME: path.join(os.tmpdir(), 'adamant-test-no-codex-home'),
+        CODEX_HOME: path.join(os.tmpdir(), 'sanjeevani-test-no-codex-home'),
       },
     })
     await assert.rejects(repair.repair(input), /scripted stop/)

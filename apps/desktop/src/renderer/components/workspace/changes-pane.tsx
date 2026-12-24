@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { RefreshCw, SquareTerminal, X } from 'lucide-react'
-import { type DiffScope } from '@adamant/desktop-contract'
+import { type DiffScope } from '@sanjeevani/desktop-contract'
 import { useTabBodySelected } from '@/components/epic-canvas/canvas/tab-body-selected-context'
 import { type WorkspaceActions } from '@/components/workspace/use-workspace-actions'
 import {

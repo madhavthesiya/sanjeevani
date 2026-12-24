@@ -1,5 +1,5 @@
 /**
- * What an error may say to the person using Adamant. A message reaches them only when it was
+ * What an error may say to the person using Sanjeevani. A message reaches them only when it was
  * written for them (`PublicError`) or after `scrubEndpoints` has taken out everything that names
  * our infrastructure: server addresses, ports, API routes, connection strings and, from the
  * server, the machine's own paths. The full error always goes to the log instead.
@@ -8,22 +8,23 @@
 export const PUBLIC_ERROR_MESSAGES = {
   internal: 'Something went wrong on our side. Try again in a moment.',
   invalid: 'That is not valid. Check it and try again.',
-  unreachable: "Adamant can't reach its server right now. Check your connection and try again.",
-  misconfigured: "Adamant's server address is not set up correctly. Reinstall or update Adamant.",
+  unreachable: "Sanjeevani can't reach its server right now. Check your connection and try again.",
+  misconfigured:
+    "Sanjeevani's server address is not set up correctly. Reinstall or update Sanjeevani.",
   bad_response:
-    "Adamant's server sent a reply this version can't read. Update Adamant and try again.",
+    "Sanjeevani's server sent a reply this version can't read. Update Sanjeevani and try again.",
   timeout: 'The request took too long. Try again.',
   unauthorized: 'Your session ended. Sign in again.',
   forbidden: "You don't have access to that.",
   not_found: 'That could not be found. It may have been removed.',
   conflict: 'That changed while you were working on it. Refresh and try again.',
   rate_limited: 'Too many requests. Wait a moment and try again.',
-  unavailable: "Adamant's server is busy or down for a moment. Try again shortly.",
+  unavailable: "Sanjeevani's server is busy or down for a moment. Try again shortly.",
 } as const
 
 export type PublicErrorCode = keyof typeof PUBLIC_ERROR_MESSAGES
 
-/** An error whose message was written for the person using Adamant, so it is shown as it is. */
+/** An error whose message was written for the person using Sanjeevani, so it is shown as it is. */
 export class PublicError extends Error {
   readonly code: PublicErrorCode
   readonly status: number | null

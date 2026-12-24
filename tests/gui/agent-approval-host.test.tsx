@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
-import { type AgentApprovalRequest } from '@adamant/desktop-contract'
+import { type AgentApprovalRequest } from '@sanjeevani/desktop-contract'
 import { AgentApprovalHost } from '@/components/workspace/agent-approval-host'
 import { installMockBridge } from './test-utils'
 

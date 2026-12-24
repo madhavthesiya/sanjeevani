@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-export const CORRELATION_ID_HEADER = 'x-adamant-correlation-id'
+export const CORRELATION_ID_HEADER = 'x-sanjeevani-correlation-id'
 export const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,64}$/
 
 const SECRET_PREFIX_PATTERN = /^(gh[pousr]_|github_pat_|sk-|bearer)/i

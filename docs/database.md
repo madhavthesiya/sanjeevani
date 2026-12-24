@@ -35,7 +35,7 @@ Run state lives in `runs`. Queue state lives in graphile-worker's own schema. Do
 - Columns for GitHub installation tokens, OAuth access tokens, or raw `Authorization`
   secrets. Installation tokens live only in worker memory; store only `sessions.token_hash`,
   never the bearer or a GitHub user token.
-- Failure fingerprints, monthly budgets, `.adamant.yml`, or review-memory
+- Failure fingerprints, monthly budgets, `.sanjeevani.yml`, or review-memory
   tables. Those are later.
 - Soft-delete. We do not delete runs.
 - A second database for the agent. API, worker, and checkpointer share one `DATABASE_URL`.
@@ -44,13 +44,13 @@ Run state lives in `runs`. Queue state lives in graphile-worker's own schema. Do
 
 ## Package layout
 
-Schema, API, worker, agent, and sandbox share one package, `@adamant/server`
+Schema, API, worker, agent, and sandbox share one package, `@sanjeevani/server`
 (`server/package.json`). `server/db` is a directory in that package. It must
 not import `hono` or `server/agent`. `server/api` must not import
 `server/agent` either.
 
 ```
-server/                      @adamant/server
+server/                      @sanjeevani/server
   package.json
   tsconfig.json
   api/                       Hono
@@ -76,7 +76,7 @@ server/                      @adamant/server
 
 `server` is the backend package in `pnpm-workspace.yaml`.
 
-Scripts on `@adamant/server`:
+Scripts on `@sanjeevani/server`:
 
 | Script        | Command                                                         |
 | ------------- | --------------------------------------------------------------- |
@@ -87,7 +87,7 @@ Scripts on `@adamant/server`:
 `server/db/drizzle.config.ts` points at `db/schema/index.ts` and `db/drizzle`,
 resolved from `server/`. It reads `process.env.DATABASE_URL` and fails if the
 URL is missing. Run the scripts from the repo root with
-`pnpm --filter @adamant/server db:migrate`.
+`pnpm --filter @sanjeevani/server db:migrate`.
 
 ---
 
@@ -100,27 +100,27 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: adamant
-      POSTGRES_PASSWORD: adamant
-      POSTGRES_DB: adamant
+      POSTGRES_USER: sanjeevani
+      POSTGRES_PASSWORD: sanjeevani
+      POSTGRES_DB: sanjeevani
     ports:
       - '5432:5432'
     volumes:
-      - adamant-pg:/var/lib/postgresql/data
+      - sanjeevani-pg:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U adamant -d adamant']
+      test: ['CMD-SHELL', 'pg_isready -U sanjeevani -d sanjeevani']
       interval: 2s
       timeout: 5s
       retries: 10
 
 volumes:
-  adamant-pg:
+  sanjeevani-pg:
 ```
 
 Env (`.env` is gitignored; commit `.env.example` at the repo root):
 
 ```
-DATABASE_URL=postgres://adamant:adamant@localhost:5432/adamant
+DATABASE_URL=postgres://sanjeevani:sanjeevani@localhost:5432/sanjeevani
 ```
 
 Do not give the API its own env file for secrets the worker also needs. One root
@@ -128,17 +128,17 @@ Do not give the API its own env file for secrets the worker also needs. One root
 
 ```bash
 pg_isready -d "$DATABASE_URL"
-pnpm --filter @adamant/server db:migrate
+pnpm --filter @sanjeevani/server db:migrate
 ```
 
-Done when `psql "$DATABASE_URL" -c '\dt'` lists the Adamant tables below.
+Done when `psql "$DATABASE_URL" -c '\dt'` lists the Sanjeevani tables below.
 
 ---
 
 ## Enums
 
 Use Drizzle `pgEnum` so the database rejects illegal values. R10 copies these strings into
-`@adamant/contract` zod enums — do not invent a second set.
+`@sanjeevani/contract` zod enums — do not invent a second set.
 
 ### `run_status`
 
@@ -216,7 +216,7 @@ installed the App (`github_installations.installed_by_github_id`); with none of 
 
 ### `user_identities`
 
-Links one Adamant user to a GitHub or Google account without storing provider access or refresh
+Links one Sanjeevani user to a GitHub or Google account without storing provider access or refresh
 tokens. The pair `(provider, provider_user_id)` is unique, so concurrent callbacks cannot attach
 one provider account twice. A provider email links a sign-in to an existing user only when that
 provider reports it verified **and** a different provider's identity on that user also holds it;
@@ -327,20 +327,20 @@ Index: `repo_bindings_installation_id_idx` on `installation_id`.
 
 ### `runs`
 
-| Column              | Type         | Constraints                                                     |
-| ------------------- | ------------ | --------------------------------------------------------------- |
-| `id`                | uuid         | PK                                                              |
-| `actor_user_id`     | uuid         | not null, FK → `users.id` restrict (seed user until OAuth)      |
-| `repo_binding_id`   | uuid         | not null, FK → `repo_bindings.id` restrict                      |
-| `status`            | `run_status` | not null, default `queued`                                      |
-| `version`           | integer      | not null, default `0`                                           |
-| `diagnose_attempts` | integer      | not null, default `0`                                           |
-| `base_sha`          | text         | not null (failing commit)                                       |
-| `agent_branch`      | text         | not null, `adamant/{run_id}` — adapter sets this, not the model |
-| `pr_number`         | integer      | nullable until a PR exists                                      |
-| `idempotency_key`   | text         | unique, not null                                                |
-| `created_at`        | timestamptz  | not null, default now() **(exec)**                              |
-| `updated_at`        | timestamptz  | not null, default now() **(exec)**                              |
+| Column              | Type         | Constraints                                                        |
+| ------------------- | ------------ | ------------------------------------------------------------------ |
+| `id`                | uuid         | PK                                                                 |
+| `actor_user_id`     | uuid         | not null, FK → `users.id` restrict (seed user until OAuth)         |
+| `repo_binding_id`   | uuid         | not null, FK → `repo_bindings.id` restrict                         |
+| `status`            | `run_status` | not null, default `queued`                                         |
+| `version`           | integer      | not null, default `0`                                              |
+| `diagnose_attempts` | integer      | not null, default `0`                                              |
+| `base_sha`          | text         | not null (failing commit)                                          |
+| `agent_branch`      | text         | not null, `sanjeevani/{run_id}` — adapter sets this, not the model |
+| `pr_number`         | integer      | nullable until a PR exists                                         |
+| `idempotency_key`   | text         | unique, not null                                                   |
+| `created_at`        | timestamptz  | not null, default now() **(exec)**                                 |
+| `updated_at`        | timestamptz  | not null, default now() **(exec)**                                 |
 
 `idempotency_key` is `workflow_run:{head_sha}` or the client `Idempotency-Key`.
 
@@ -418,7 +418,7 @@ One row per run, written when the worker opens the run's PR.
 | `created_at`       | timestamptz | not null, default now()                              |
 
 `head_sha` and `body` are null on rows written before they were recorded. A run whose
-`head_sha` is null is not merged by Adamant. `GET /runs/:id` redacts `body` again and cuts it at
+`head_sha` is null is not merged by Sanjeevani. `GET /runs/:id` redacts `body` again and cuts it at
 20 000 characters.
 
 ### `hitl_decisions`
@@ -548,8 +548,8 @@ Implement these next to the writes, with tests. Do not encode them as triggers i
 2. `opening_pr` and `merge_pull_request` only if the latest
    `sandbox_results.verdict` is `pass`.
 3. HITL `UPDATE` (later) must include `version` (409 on mismatch).
-4. `agent_branch` is always `adamant/{run_id}`.
-5. Merge only this run's PR (`runs.pr_number`, head `adamant/{run_id}`), and only
+4. `agent_branch` is always `sanjeevani/{run_id}`.
+5. Merge only this run's PR (`runs.pr_number`, head `sanjeevani/{run_id}`), and only
    while its head commit is `pr_publications.head_sha`, the commit pushed after the
    sandbox passed. `merged` is written after that API call succeeds.
    `pull_request.closed` may confirm; it must not merge again.
@@ -571,13 +571,13 @@ Implement these next to the writes, with tests. Do not encode them as triggers i
 
 ## First PRs
 
-1. Compose + `server/db` in `@adamant/server` + tables (no `jobs`). Migrate
+1. Compose + `server/db` in `@sanjeevani/server` + tables (no `jobs`). Migrate
    twice on a throwaway volume.
 2. `server/worker` + graphile-worker; a no-op `graph_step` claims a job.
 3. Seed one user + installation + eval `repo_bindings`. `POST /runs` and
    webhooks use that user as `actor_user_id`.
 
-`pnpm typecheck` must pass on `@adamant/server`.
+`pnpm typecheck` must pass on `@sanjeevani/server`.
 A Postgres CI job can wait.
 
 ## Checklist

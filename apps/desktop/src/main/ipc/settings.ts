@@ -1,5 +1,5 @@
 import { handle } from './handle'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import * as api from '../api-client'
 
 export function registerSettingsIpc(): void {

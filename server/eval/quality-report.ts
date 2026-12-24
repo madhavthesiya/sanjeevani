@@ -145,7 +145,7 @@ export async function runCompleteQualitySuite(
       liveLlmEvaluation: {
         status: 'not_measured',
         solveRate: null,
-        note: 'Offline evaluation uses deterministic scripted candidate patches to test Adamant verification gates, held-out oracles, policy controls, and budgets. Live LLM repair rate is not measured.',
+        note: 'Offline evaluation uses deterministic scripted candidate patches to test Sanjeevani verification gates, held-out oracles, policy controls, and budgets. Live LLM repair rate is not measured.',
       },
     },
     datasetSummary,
@@ -180,7 +180,7 @@ export function shouldFailStrictQualityGate(report: QualitySuiteEvaluationReport
 
 export function formatQualityEvaluationMarkdown(report: QualitySuiteEvaluationReport): string {
   const lines: string[] = [
-    '# Adamant E9 Repair Quality & Adversarial Evaluation Report',
+    '# Sanjeevani E9 Repair Quality & Adversarial Evaluation Report',
     '',
     `- **Generated:** ${report.generatedAt}`,
     `- **Environment:** Node ${report.environment.nodeVersion} (${report.environment.platform}/${report.environment.arch})`,

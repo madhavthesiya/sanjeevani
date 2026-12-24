@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { History, WifiOff } from 'lucide-react'
-import { type RunListQuery, type RunStatus } from '@adamant/desktop-contract'
+import { type RunListQuery, type RunStatus } from '@sanjeevani/desktop-contract'
 import { useOnlineStatus } from '@/hooks/api/use-activity'
 import { useRepositoriesQuery, useRunsPageQuery } from '@/hooks/api/use-runs'
 import { HealKindBadge, HealStatusBadge } from '@/components/heals/heal-status-badge'

@@ -155,7 +155,7 @@ describe('E10 US-11 — Cross-boundary security regression harness', () => {
     app.route('/runs', createRunsRoute(rStore, auth))
     const created = await app.request('/runs', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 't1', 'idempotency-key': 'reg-1' },
+      headers: { SANJEEVANI_SESSION: 't1', 'idempotency-key': 'reg-1' },
       body: JSON.stringify({
         repositoryId: '00000000-0000-4000-8000-0000000000a1',
         sourceSha: 'a'.repeat(40),
@@ -164,7 +164,7 @@ describe('E10 US-11 — Cross-boundary security regression harness', () => {
     assert.equal(created.status, 202)
     const { run } = (await created.json()) as { run: { id: string } }
     assert.equal(
-      (await app.request(`/runs/${run.id}`, { headers: { ADAMANT_SESSION: 't2' } })).status,
+      (await app.request(`/runs/${run.id}`, { headers: { SANJEEVANI_SESSION: 't2' } })).status,
       404,
     )
   })

@@ -19,13 +19,13 @@ const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 
 async function fixture() {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'adamant-local-deep-'))
+  const root = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-local-deep-'))
   const repositoryPath = path.join(root, 'repository')
   const workspaceRoot = path.join(root, 'workspaces')
   await mkdir(repositoryPath)
   git(repositoryPath, 'init', '-q')
   git(repositoryPath, 'config', 'user.email', 'test@example.com')
-  git(repositoryPath, 'config', 'user.name', 'Adamant Test')
+  git(repositoryPath, 'config', 'user.name', 'Sanjeevani Test')
   await writeFile(path.join(repositoryPath, 'README.md'), `Repository evidence\n${SECRET}\n`)
   await writeFile(path.join(repositoryPath, '.env'), `API_KEY=${SECRET}\n`)
   git(repositoryPath, 'add', '.')
@@ -100,7 +100,7 @@ describe('local Deep Agents harness', () => {
       assert.equal(defaultTaskHarnesses(f.workspaceRoot, {}, noCli).has('openrouter'), true)
       const harness = defaultTaskHarnesses(
         f.workspaceRoot,
-        { OPENROUTER_API_KEY: apiKey, ADAMANT_OPENROUTER_MODEL: 'other/incorrect-default' },
+        { OPENROUTER_API_KEY: apiKey, SANJEEVANI_OPENROUTER_MODEL: 'other/incorrect-default' },
         noCli,
       ).get('openrouter')
       assert.ok(harness)

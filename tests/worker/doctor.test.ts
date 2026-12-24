@@ -13,14 +13,16 @@ const healthy = {
 describe('GitHub App webhook doctor', () => {
   it('finds nothing wrong when the App sends signed events to the forwarded channel', () => {
     assert.deepStrictEqual(
-      webhookProblems(healthy, { ADAMANT_WEBHOOK_PROXY_URL: 'https://smee.io/AppChannelExample' }),
+      webhookProblems(healthy, {
+        SANJEEVANI_WEBHOOK_PROXY_URL: 'https://smee.io/AppChannelExample',
+      }),
       [],
     )
   })
 
   it('names both channels when the App sends somewhere this machine does not forward', () => {
     const [problem] = webhookProblems(healthy, {
-      ADAMANT_WEBHOOK_PROXY_URL: 'https://smee.io/LocalChannelExample',
+      SANJEEVANI_WEBHOOK_PROXY_URL: 'https://smee.io/LocalChannelExample',
     })
     assert.match(problem ?? '', /sends webhooks to https:\/\/smee.io\/AppChannelExample/)
     assert.match(problem ?? '', /forwards https:\/\/smee.io\/LocalChannelExample/)
@@ -29,7 +31,7 @@ describe('GitHub App webhook doctor', () => {
   it('reads a quoted .env value the way the launcher does', () => {
     assert.deepStrictEqual(
       webhookProblems(healthy, {
-        ADAMANT_WEBHOOK_PROXY_URL: '"https://smee.io/AppChannelExample"',
+        SANJEEVANI_WEBHOOK_PROXY_URL: '"https://smee.io/AppChannelExample"',
       }),
       [],
     )

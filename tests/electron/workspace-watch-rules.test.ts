@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import type { DirectoryEntry } from '@adamant/desktop-contract'
+import type { DirectoryEntry } from '@sanjeevani/desktop-contract'
 import { withUnlistedDirectories } from '../../apps/desktop/src/main/workspace-file-rules.mts'
 import {
   ChangeBatch,
@@ -29,7 +29,7 @@ describe('classifyChange', () => {
     assert.deepEqual(classifyChange('web/node_modules/x', false), { kind: 'ignore' })
     assert.deepEqual(classifyChange('src/.DS_Store', false), { kind: 'ignore' })
     assert.deepEqual(
-      classifyChange('src/.app.ts.adamant-0b4c2c1e-6a5b-4a3e-9d1f-1c2b3a4d5e6f.tmp', false),
+      classifyChange('src/.app.ts.sanjeevani-0b4c2c1e-6a5b-4a3e-9d1f-1c2b3a4d5e6f.tmp', false),
       { kind: 'ignore' },
     )
   })

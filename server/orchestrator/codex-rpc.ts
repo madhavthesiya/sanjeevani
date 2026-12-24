@@ -90,7 +90,7 @@ export class CodexRpcProcess {
 
   async initialize() {
     await this.request('initialize', {
-      clientInfo: { name: 'adamant', title: 'Adamant', version: '0.1.0' },
+      clientInfo: { name: 'sanjeevani', title: 'Sanjeevani', version: '0.1.0' },
       capabilities: { experimentalApi: false },
     })
     this.write({ method: 'initialized', params: {} })

@@ -29,7 +29,7 @@ describe('E10 US-10 — Abuse, rate, retry, payload & cancellation limits', () =
     for (let i = 0; i < 10; i++) {
       const res = await app.request('/runs', {
         method: 'POST',
-        headers: { ADAMANT_SESSION: 'tok', 'idempotency-key': `burst-${i}` },
+        headers: { SANJEEVANI_SESSION: 'tok', 'idempotency-key': `burst-${i}` },
         body: JSON.stringify({ repositoryId: REPO_ID, sourceSha: 'a'.repeat(40) }),
       })
       assert.equal(res.status, 202)
@@ -40,7 +40,7 @@ describe('E10 US-10 — Abuse, rate, retry, payload & cancellation limits', () =
     // 11th run start in the same burst fails closed with 429 + Retry-After + no-store.
     const throttledStart = await app.request('/runs', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 'tok', 'idempotency-key': 'burst-over' },
+      headers: { SANJEEVANI_SESSION: 'tok', 'idempotency-key': 'burst-over' },
       body: JSON.stringify({ repositoryId: REPO_ID, sourceSha: 'a'.repeat(40) }),
     })
     assert.equal(throttledStart.status, 429)
@@ -50,7 +50,7 @@ describe('E10 US-10 — Abuse, rate, retry, payload & cancellation limits', () =
     // Cancellation (/stop) MUST always remain available even when run-start quota is exhausted.
     const stopRes = await app.request(`/runs/${lastRunId}/stop`, {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 'tok' },
+      headers: { SANJEEVANI_SESSION: 'tok' },
       body: JSON.stringify({ reason: 'emergency abort during flood' }),
     })
     assert.equal(stopRes.status, 200)
@@ -60,7 +60,7 @@ describe('E10 US-10 — Abuse, rate, retry, payload & cancellation limits', () =
     // Oversized run creation payload (> 16 KB) from a non-throttled user is rejected unread (413).
     const oversizedRes = await app.request('/runs', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 'tok2', 'idempotency-key': 'huge' },
+      headers: { SANJEEVANI_SESSION: 'tok2', 'idempotency-key': 'huge' },
       body: JSON.stringify({
         repositoryId: REPO_ID,
         sourceSha: 'a'.repeat(40),
@@ -73,13 +73,13 @@ describe('E10 US-10 — Abuse, rate, retry, payload & cancellation limits', () =
     for (let i = 0; i < 10; i++) {
       const res = await app.request(`/runs/${lastRunId}/resume`, {
         method: 'POST',
-        headers: { ADAMANT_SESSION: 'tok' },
+        headers: { SANJEEVANI_SESSION: 'tok' },
       })
       assert.equal(res.status, 200)
     }
     const throttledResume = await app.request(`/runs/${lastRunId}/resume`, {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 'tok' },
+      headers: { SANJEEVANI_SESSION: 'tok' },
     })
     assert.equal(throttledResume.status, 429)
   })
@@ -105,13 +105,13 @@ describe('E10 US-10 — Abuse, rate, retry, payload & cancellation limits', () =
     for (let i = 0; i < 6; i++) {
       const res = await app.request(`/repositories/${REPO_ID}/vulnerabilities/scan`, {
         method: 'POST',
-        headers: { ADAMANT_SESSION: 'tok' },
+        headers: { SANJEEVANI_SESSION: 'tok' },
       })
       assert.equal(res.status, 202)
     }
     const throttled = await app.request(`/repositories/${REPO_ID}/vulnerabilities/scan`, {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 'tok' },
+      headers: { SANJEEVANI_SESSION: 'tok' },
     })
     assert.equal(throttled.status, 429)
     assert.equal(scans, 6)

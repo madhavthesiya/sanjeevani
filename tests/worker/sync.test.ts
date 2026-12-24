@@ -1,5 +1,5 @@
 import { describe, it } from 'node:test'
-import { type ConflictRepair } from '@adamant/contract'
+import { type ConflictRepair } from '@sanjeevani/contract'
 import * as assert from 'node:assert'
 import { createMemoryWebhookStore } from '../../server/api/services/webhookStore.ts'
 import { createWebhookService } from '../../server/api/services/webhookService.ts'
@@ -81,7 +81,7 @@ function fakeGithub(fake: Fake): SyncGitHub & { headCalls: string[] } {
       return {
         state: pr?.state ?? 'open',
         merged: pr?.merged ?? false,
-        headRef: pr?.headRef ?? 'adamant/test',
+        headRef: pr?.headRef ?? 'sanjeevani/test',
         headSha: pr?.headSha ?? RED,
         headRepoFullName: 'vaishcodescape/test-repo-swe',
         mergeable: null,
@@ -194,7 +194,7 @@ describe('GitHub sync', () => {
       { headSha: GREEN, runs: [failed({ conclusion: null })] },
       { headSha: GREEN, runs: [] },
       { headSha: GREEN, runs: [failed({ headBranch: 'feature' })] },
-      { headSha: GREEN, runs: [failed({ headBranch: 'adamant/run-1' })] },
+      { headSha: GREEN, runs: [failed({ headBranch: 'sanjeevani/run-1' })] },
       { headSha: GREEN, runs: [failed({ headRepositoryId: 5 })] },
       { headSha: GREEN, runs: [failed({ conclusion: 'cancelled' })] },
     ]
@@ -286,7 +286,7 @@ describe('GitHub sync', () => {
     const github = fakeGithub({
       heads: { 'vaishcodescape/test-repo-swe': null },
       prs: {
-        1: { state: 'closed', merged: true, headSha: RED, headRef: 'adamant/merged' },
+        1: { state: 'closed', merged: true, headSha: RED, headRef: 'sanjeevani/merged' },
         2: { state: 'closed', merged: false },
         3: { state: 'open', merged: false },
       },
@@ -315,7 +315,7 @@ describe('GitHub sync', () => {
       heads: { 'vaishcodescape/test-repo-swe': null },
       prs: {
         10: new Error('GitHub GET failed: 502'),
-        11: { state: 'closed', merged: true, headSha: RED, headRef: 'adamant/merged' },
+        11: { state: 'closed', merged: true, headSha: RED, headRef: 'sanjeevani/merged' },
       },
     })
     const report = await syncGithub(github, store, ids)

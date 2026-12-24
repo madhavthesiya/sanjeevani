@@ -2,7 +2,7 @@ import {
   AGENT_ATTACHMENT_MAX_BYTES,
   AGENT_ATTACHMENT_MAX_COUNT,
   type AgentAttachment,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const ATTACHMENTS_FULL = `A prompt takes up to ${String(AGENT_ATTACHMENT_MAX_COUNT)} files. Remove one first.`
 

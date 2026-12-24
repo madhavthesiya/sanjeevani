@@ -1,14 +1,14 @@
 import { ipcRenderer } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type Workspace,
   type Worktree,
   type WorktreeListing,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const workspacesApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'listWorkspaces'
   | 'addWorkspace'
   | 'removeWorkspace'

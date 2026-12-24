@@ -26,7 +26,7 @@ export function HomeHero(): ReactNode {
         {greeting}
         {username === null ? null : `, ${username}`}
       </h1>
-      <p className="text-ui text-muted-foreground sm:text-title-sm">What should Adamant fix?</p>
+      <p className="text-ui text-muted-foreground sm:text-title-sm">What should Sanjeevani fix?</p>
     </div>
   )
 }

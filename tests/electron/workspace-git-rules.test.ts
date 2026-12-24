@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, describe, it } from 'node:test'
-import type { GitHunk } from '@adamant/desktop-contract'
+import type { GitHunk } from '@sanjeevani/desktop-contract'
 import {
   BRANCH_FORMAT,
   commitMessageProblem,
@@ -134,7 +134,7 @@ describe('describeWriteFailure', () => {
 // The real thing: what the panel stages through `git apply --cached` must be what git accepts,
 // and must move only the chosen hunk.
 describe('hunk staging against git', () => {
-  const repo = mkdtempSync(join(tmpdir(), 'adamant-git-'))
+  const repo = mkdtempSync(join(tmpdir(), 'sanjeevani-git-'))
   const git = (...args: string[]): string =>
     execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...args], {
       cwd: repo,

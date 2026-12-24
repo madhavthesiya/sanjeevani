@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, it } from 'node:test'
-import { RunDetailSchema, RunSummarySchema, type RunSummary } from '@adamant/contract'
+import { RunDetailSchema, RunSummarySchema, type RunSummary } from '@sanjeevani/contract'
 import { createServerApp, type ServerOptions, shutdownGracefully } from '../../server/api/server.ts'
 import { createActivityService } from '../../server/api/services/activityService.ts'
 import { type RunApiStore } from '../../server/api/services/runStore.ts'
@@ -16,7 +16,7 @@ const store = {
       id: 'run-1',
       repositoryId: input.repositoryId,
       sourceSha: input.sourceSha,
-      targetBranch: 'adamant/run-1',
+      targetBranch: 'sanjeevani/run-1',
       status: 'queued',
       kind: 'ci',
       version: 1,
@@ -65,7 +65,7 @@ describe('composed API', () => {
       headers: {
         'content-type': 'application/json',
         'idempotency-key': 'key-1',
-        ADAMANT_SESSION: session,
+        SANJEEVANI_SESSION: session,
       },
     })
     assert.equal(created.status, 202)
@@ -73,7 +73,7 @@ describe('composed API', () => {
     assert.equal(body.run.status, 'queued')
 
     const activity = await app.request('/activity', {
-      headers: { ADAMANT_SESSION: session },
+      headers: { SANJEEVANI_SESSION: session },
     })
     assert.equal(activity.status, 200)
   })
@@ -101,7 +101,7 @@ describe('composed API', () => {
     assert.equal(blockedForgedSandboxPass.status, 401)
 
     const allowed = await app.request('/sandbox-results', {
-      headers: { ADAMANT_SESSION: session },
+      headers: { SANJEEVANI_SESSION: session },
     })
     assert.equal(allowed.status, 200)
   })
@@ -123,7 +123,7 @@ describe('composed API', () => {
     assert.deepEqual(Object.keys(createdBody), ['run'])
     const run = RunSummarySchema.parse(createdBody.run)
     assert.equal(run.status, 'queued')
-    assert.equal(run.targetBranch, `adamant/${run.id}`)
+    assert.equal(run.targetBranch, `sanjeevani/${run.id}`)
 
     const replayed = await app.request('/runs', { method: 'POST', headers, body })
     assert.equal(replayed.status, 200)
@@ -144,7 +144,7 @@ describe('composed API', () => {
       [['run.queued', seedUserId]],
     )
 
-    // `adamant watch` sees the run start.
+    // `sanjeevani watch` sees the run start.
     const history = await activityService.getHistory()
     assert.ok(
       history.some((event) => event.type === 'audit:run.queued' && event.payload.runId === run.id),

@@ -30,7 +30,7 @@ describe('slash commands in the composer', () => {
       kind: 'skill' as const,
       source: 'project' as const,
     },
-    // Shadowed by Adamant's own /plan.
+    // Shadowed by Sanjeevani's own /plan.
     {
       name: 'plan',
       description: 'x',
@@ -48,7 +48,7 @@ describe('slash commands in the composer', () => {
     assert.equal(slashQuery('/a/b', 4), null)
   })
 
-  it('lists Adamant’s commands first and hides a skill that shares a name with one', () => {
+  it('lists Sanjeevani’s commands first and hides a skill that shares a name with one', () => {
     const items = slashMenuItems(catalog)
     assert.deepEqual(
       items.map((item: { origin: string; name: string }) => `${item.origin}:${item.name}`),

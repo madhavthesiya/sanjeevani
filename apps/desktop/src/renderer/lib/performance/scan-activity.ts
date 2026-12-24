@@ -1,5 +1,5 @@
 // No React and no DOM, so node:test loads it as it is. The contract import is types only.
-import { type LocalWorkflowSnapshot } from '@adamant/desktop-contract'
+import { type LocalWorkflowSnapshot } from '@sanjeevani/desktop-contract'
 
 /** One tool call an agent made, as the orchestrator recorded it. */
 export interface AgentStep {

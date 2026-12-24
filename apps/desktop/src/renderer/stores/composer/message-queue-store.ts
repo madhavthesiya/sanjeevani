@@ -3,7 +3,7 @@ import {
   type AgentAttachment,
   type AgentMode,
   type AgentPromptRequest,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 /** The chat key for Home's prompt; a workspace's chat is keyed by its workspace key. */
 export const HOME_CHAT_KEY = 'home'

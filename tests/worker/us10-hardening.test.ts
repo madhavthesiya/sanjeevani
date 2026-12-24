@@ -5,7 +5,7 @@ import {
   type CodeVulnerabilityRepair,
   type ConflictRepair,
   type VulnerabilityRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { type GitProvider, type SandboxProvider } from '../../server/agent/deps.ts'
 import { createMemoryRecorder } from '../../server/agent/recorder.ts'
 import { RunStoppedError } from '../../server/agent/public-errors.ts'
@@ -79,14 +79,14 @@ describe('E6-AUD-01 — Escalation & Lease Fencing in Publishing Guard', () => {
 
     // Legitimate active worker can findPr before escalation
     assert.ok(guarded.findPr)
-    assert.equal(await guarded.findPr('adamant/run-1'), null)
+    assert.equal(await guarded.findPr('sanjeevani/run-1'), null)
     assert.deepEqual(calls, ['findPr'])
 
     // Escalation occurs before push without waiting for heartbeat interval
     currentStatus = 'awaiting_hitl'
-    await assert.rejects(() => guarded.push('adamant/run-1'), FencedWorkerError)
+    await assert.rejects(() => guarded.push('sanjeevani/run-1'), FencedWorkerError)
     await assert.rejects(
-      () => guarded.openPr('adamant/run-1', 'main', 'Fix', 'Body'),
+      () => guarded.openPr('sanjeevani/run-1', 'main', 'Fix', 'Body'),
       FencedWorkerError,
     )
     await assert.rejects(() => guarded.mergePr(12, BASE_SHA), FencedWorkerError)
@@ -102,7 +102,7 @@ describe('E6-AUD-01 — Escalation & Lease Fencing in Publishing Guard', () => {
         throw new Error('should not reach lease assertion when stopped')
       },
     )
-    await assert.rejects(() => guarded.push('adamant/run-1'), RunStoppedError)
+    await assert.rejects(() => guarded.push('sanjeevani/run-1'), RunStoppedError)
     assert.deepEqual(calls, [])
   })
 
@@ -227,7 +227,7 @@ describe('E6-AUD-01 — Escalation & Lease Fencing in Publishing Guard', () => {
         throw new MissingWorkerLeaseError(RUN_ID)
       },
     )
-    await assert.rejects(() => guarded.push('adamant/run-1'), MissingWorkerLeaseError)
+    await assert.rejects(() => guarded.push('sanjeevani/run-1'), MissingWorkerLeaseError)
   })
 })
 

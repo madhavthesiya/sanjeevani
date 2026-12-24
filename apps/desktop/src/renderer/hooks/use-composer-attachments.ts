@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { toast } from 'sonner'
-import { type AgentAttachment } from '@adamant/desktop-contract'
+import { type AgentAttachment } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import {
   ATTACHMENTS_FULL,

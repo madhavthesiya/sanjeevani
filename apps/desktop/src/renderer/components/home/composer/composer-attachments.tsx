@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { FileText, Paperclip, X } from 'lucide-react'
-import { type AgentAttachment } from '@adamant/desktop-contract'
+import { type AgentAttachment } from '@sanjeevani/desktop-contract'
 import { ToolbarPillButton } from '@/components/home/toolbar/toolbar-buttons'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper'

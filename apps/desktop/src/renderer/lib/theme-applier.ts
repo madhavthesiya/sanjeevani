@@ -91,9 +91,9 @@ function applyFromState(): void {
     root.style.setProperty(`--${token}`, color)
   }
   root.style.setProperty(
-    '--adamant-font-prompt',
+    '--sanjeevani-font-prompt',
     library.promptFontFamily === null
-      ? 'var(--adamant-font-ui)'
+      ? 'var(--sanjeevani-font-ui)'
       : buildFontFamilyValue(library.promptFontFamily, DEFAULT_UI_FONT_STACK),
   )
   root.style.setProperty('--prompt-font-size', `${library.promptFontSize}px`)

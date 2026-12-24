@@ -47,7 +47,7 @@ export interface SandboxExecutionOptions {
   /** Safe environment variables (filtered for secrets) */
   env?: Record<string, string>
   /**
-   * Absolute host directory mounted at `/adamant-cache` for package
+   * Absolute host directory mounted at `/sanjeevani-cache` for package
    * manager caches.
    */
   cacheDir?: string

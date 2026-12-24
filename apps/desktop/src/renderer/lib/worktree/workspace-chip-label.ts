@@ -1,4 +1,4 @@
-import { type Workspace, type Worktree } from '@adamant/desktop-contract'
+import { type Workspace, type Worktree } from '@sanjeevani/desktop-contract'
 import { worktreeBranchLabel } from '@/lib/worktree/worktree-tier'
 
 export interface WorkspaceChipLabel {

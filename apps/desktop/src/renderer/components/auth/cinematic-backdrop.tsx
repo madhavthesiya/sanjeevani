@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { AdamantMark } from '@/components/brand/adamant-mark'
+import { SanjeevaniMark } from '@/components/brand/sanjeevani-mark'
 import { cn } from '@/lib/utils'
 import {
   STATUS_ANIMATION_PULSE_CADENCE_MS,
@@ -57,7 +57,7 @@ export function PhotoBloom() {
         />
       </div>
       {/* The mark itself, very large and very faint, so the light has an edge to catch. */}
-      <AdamantMark className="absolute top-1/2 left-1/2 h-[96svh] w-auto -translate-x-1/2 -translate-y-[44%] text-white/[0.035]" />
+      <SanjeevaniMark className="absolute top-1/2 left-1/2 h-[96svh] w-auto -translate-x-1/2 -translate-y-[44%] text-white/[0.035]" />
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.86)_36%,rgba(0,0,0,0.66)_55%,rgba(0,0,0,0.18)_82%,rgba(0,0,0,0.38)_100%)]" />
     </div>
   )
@@ -67,7 +67,7 @@ interface BrandMarkProps {
   readonly className: string
 }
 
-/** Adamant's mark on the brand surface. White by construction: it only sits on the dark ground. */
+/** Sanjeevani's mark on the brand surface. White by construction: it only sits on the dark ground. */
 export function BrandMark(props: BrandMarkProps) {
-  return <AdamantMark className={props.className} />
+  return <SanjeevaniMark className={props.className} />
 }

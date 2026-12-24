@@ -11,7 +11,7 @@ function required(name: string): string {
 const databaseUrl = required('DATABASE_URL')
 const pool = new Pool({ connectionString: databaseUrl, max: 5 })
 attachDatabasePool(pool)
-const realtimeSecret = process.env.ADAMANT_REALTIME_SECRET ?? process.env.NEON_REALTIME_SECRET
+const realtimeSecret = process.env.SANJEEVANI_REALTIME_SECRET ?? process.env.NEON_REALTIME_SECRET
 
 export default createNeonApp({
   pool,

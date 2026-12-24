@@ -72,7 +72,7 @@ describe('Acceptance Testing (UAT End-to-End Workflows)', () => {
     const poisoned = await app.request('/runs', {
       headers: {
         authorization: 'Bearer wrong-tok',
-        cookie: 'adamant_session=valid-tok',
+        cookie: 'sanjeevani_session=valid-tok',
       },
     })
     assert.equal(poisoned.status, 401)

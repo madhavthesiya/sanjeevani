@@ -8,7 +8,7 @@ import {
   INSTALL_CONFIRMATION_NEEDS_DATABASE,
   type GithubInstallationStatus,
   type GithubRepository,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { Hono, type MiddlewareHandler } from 'hono'
 import { createAuthMiddleware, type AuthVariables } from '../middleware/auth.ts'
 
@@ -97,7 +97,7 @@ export function createGithubInstallRoute(
     const found = await options.findRepository(owner, name, c.get('userId'))
     if (!found) {
       await options.requestSync?.().catch(() => {})
-      return c.json({ error: 'Adamant is not installed on this repository.' }, 404)
+      return c.json({ error: 'Sanjeevani is not installed on this repository.' }, 404)
     }
 
     const body = GithubInstallationStatusSchema.safeParse({
@@ -105,7 +105,8 @@ export function createGithubInstallRoute(
       name: found.name,
       defaultBranch: found.defaultBranch,
     })
-    if (!body.success) return c.json({ error: 'Adamant is not installed on this repository.' }, 404)
+    if (!body.success)
+      return c.json({ error: 'Sanjeevani is not installed on this repository.' }, 404)
     return c.json(body.data)
   })
 

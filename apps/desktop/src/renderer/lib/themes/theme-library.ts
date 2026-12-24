@@ -42,7 +42,7 @@ export function exportThemes(themes: ThemeDefinition[]): void {
   const anchor = document.createElement('a')
   anchor.href = url
   const only = themes.length === 1 ? themes[0] : undefined
-  const name = only?.name ?? 'adamant-themes'
+  const name = only?.name ?? 'sanjeevani-themes'
   anchor.download = `${name.replace(/[^a-zA-Z0-9_-]/g, '-')}.json`
   anchor.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)

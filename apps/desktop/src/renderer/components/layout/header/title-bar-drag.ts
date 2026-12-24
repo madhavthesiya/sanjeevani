@@ -1,10 +1,10 @@
 import { type CSSProperties } from 'react'
 
-// Frameless-desktop detection: the preload exposes `window.adamant`, which a
+// Frameless-desktop detection: the preload exposes `window.sanjeevani`, which a
 // plain browser never sees.
 export function isFramelessDesktop(): boolean {
   if (typeof window === 'undefined') return false
-  return (window as { adamant?: unknown }).adamant !== undefined
+  return (window as { sanjeevani?: unknown }).sanjeevani !== undefined
 }
 
 // `-webkit-app-region` isn't in the standard CSSProperties typings.

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { type ProviderId, type SlashCommand } from '@adamant/desktop-contract'
+import { type ProviderId, type SlashCommand } from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 import { queryKeys } from '@/lib/query-keys'
 

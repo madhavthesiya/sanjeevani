@@ -1,6 +1,6 @@
 import { BrowserWindow, nativeTheme } from 'electron'
 import { handle } from './handle'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import { saveChromeColors } from '../local-settings-file'
 import { chromeColors } from '../local-settings.mjs'
 

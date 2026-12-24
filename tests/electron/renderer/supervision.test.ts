@@ -15,7 +15,7 @@ const baseDetail = (status: ApiRunDetail['run']['status'], withPr = false): ApiR
     id: 'run-12345678',
     repositoryId: 'repo-1',
     sourceSha: 'a'.repeat(40),
-    targetBranch: 'adamant/run-12345678',
+    targetBranch: 'sanjeevani/run-12345678',
     status,
     kind: 'ci',
     version: 3,
@@ -140,7 +140,7 @@ describe('US-10 supervision UI logic', () => {
 
   it('distinguishes optimistic version conflicts and unconfirmed disconnect errors without claiming success', () => {
     const disconnect = supervision.describeControlError(
-      new Error("Adamant can't reach its server right now."),
+      new Error("Sanjeevani can't reach its server right now."),
     )
     assert.match(disconnect, /NOT retried automatically/i)
 

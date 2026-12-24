@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { type RunStatus } from '@adamant/desktop-contract'
+import { type RunStatus } from '@sanjeevani/desktop-contract'
 import { useHealDirectoryStore, type HealEntry } from '@/stores/heals/heal-directory-store'
 import { basePersistOptions, localSettingsStorage, persistKey, STORE_KEYS } from '@/lib/persist'
 import {

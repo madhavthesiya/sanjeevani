@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
-  type AdamantApi,
+  type SanjeevaniApi,
   type CreateWorktreeRequest,
   type Workspace,
   type Worktree,
   type WorktreeListing,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { mutationKeys, queryKeys } from '@/lib/query-keys'
 import { filesQueryKeys } from '@/lib/query-keys/files'
@@ -18,7 +18,7 @@ export function workspacesAvailable(): boolean {
 }
 
 // `async` so a missing bridge rejects the mutation instead of throwing out of `mutationFn`.
-async function requireBridge(): Promise<AdamantApi> {
+async function requireBridge(): Promise<SanjeevaniApi> {
   const bridge = desktopBridge()
   if (bridge === null) throw new Error('Folders and worktrees are available in the desktop app.')
   return bridge
@@ -118,7 +118,7 @@ export function useWorktreeCreateMutation() {
   })
 }
 
-/** Removes a worktree Adamant created. Main refuses one with uncommitted changes. */
+/** Removes a worktree Sanjeevani created. Main refuses one with uncommitted changes. */
 export function useWorktreeRemoveMutation() {
   const queryClient = useQueryClient()
   return useMutation<void, Error, string>({

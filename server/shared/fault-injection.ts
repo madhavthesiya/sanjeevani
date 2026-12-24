@@ -133,11 +133,11 @@ export class FaultRuleValidationError extends Error {
 export function isFaultInjectionTestEnvironment(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): boolean {
-  if (env.NODE_ENV === 'production' && env.ADAMANT_ALLOW_FAULT_INJECTION !== '1') {
+  if (env.NODE_ENV === 'production' && env.SANJEEVANI_ALLOW_FAULT_INJECTION !== '1') {
     return false
   }
   return (
-    env.ADAMANT_ALLOW_FAULT_INJECTION === '1' ||
+    env.SANJEEVANI_ALLOW_FAULT_INJECTION === '1' ||
     env.NODE_ENV === 'test' ||
     env.NODE_TEST_CONTEXT !== undefined ||
     env.VITEST !== undefined
@@ -220,7 +220,7 @@ export interface CreateFaultInjectorOptions {
 
 /**
  * Constructs a deterministic, strictly bounded, test-only fault injector.
- * Refuses activation outside test environments unless ADAMANT_ALLOW_FAULT_INJECTION === '1'.
+ * Refuses activation outside test environments unless SANJEEVANI_ALLOW_FAULT_INJECTION === '1'.
  */
 export function createTestFaultInjector(
   rules: readonly FaultRule[],

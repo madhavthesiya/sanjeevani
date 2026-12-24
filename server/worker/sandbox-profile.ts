@@ -25,18 +25,18 @@ const exists = (target: string) =>
   )
 
 /**
- * The sandbox commands for this checkout. ADAMANT_SANDBOX_* describe an npm project,
+ * The sandbox commands for this checkout. SANJEEVANI_SANDBOX_* describe an npm project,
  * and running `npm ci` against a pnpm repository, or `npm test` against a Python one,
  * fails every candidate however right the fix is. So the checkout decides, and a
  * value someone configured away from the default stays theirs.
- * ADAMANT_SANDBOX_PROFILE=fixed turns detection off.
+ * SANJEEVANI_SANDBOX_PROFILE=fixed turns detection off.
  */
 export async function detectSandboxSettings(
   workspacePath: string,
   requested: SandboxSettings,
   env = process.env,
 ): Promise<SandboxSettings> {
-  if (env.ADAMANT_SANDBOX_PROFILE === 'fixed') return requested
+  if (env.SANJEEVANI_SANDBOX_PROFILE === 'fixed') return requested
   const workflows = await workflowTexts(workspacePath)
   const configured = requested.workdir
     ? requested
@@ -79,8 +79,8 @@ export async function detectSandboxSettings(
   }
 }
 
-const VENV = '.adamant-venv'
-const TOOLS = '.adamant-tools'
+const VENV = '.sanjeevani-venv'
+const TOOLS = '.sanjeevani-tools'
 /**
  * What the sandbox keeps in the worktree between candidates. The run's git excludes
  * it (GitWorkspace.init): `clean -fd` between candidates otherwise deletes only the

@@ -5,7 +5,7 @@ import {
   type HealEffort,
   type HealModelSettings,
   type HealProvider,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { type BaseChatModel } from '@langchain/core/language_models/chat_models'
 import { BaseCallbackHandler } from '@langchain/core/callbacks/base'
 import { AIMessage, ToolMessage } from '@langchain/core/messages'
@@ -67,7 +67,7 @@ export const ALLOWED_DEEP_TOOLS = [
   'repair_result',
 ] as const
 
-const INSTRUCTIONS = `You are Adamant's CI and CD repair engineer. Investigate the parsed failure, fix its cause,
+const INSTRUCTIONS = `You are Sanjeevani's CI and CD repair engineer. Investigate the parsed failure, fix its cause,
 and return a minimal unified diff with an evidence-based diagnosis and plan.
 A CI failure is a failed test or check. A CD failure is a failed deploy, release, or publish.
 For a CD failure, fix the application code or the broken build step the sandbox can re-run.
@@ -182,7 +182,7 @@ export function createDeepRepair(
       accounting.raiseError = true
       const boundary = (readOnly: boolean) =>
         createMiddleware({
-          name: 'AdamantBoundary',
+          name: 'SanjeevaniBoundary',
           async wrapModelCall(request, handler) {
             const allowed = new Set<string>(
               ALLOWED_DEEP_TOOLS.filter(
@@ -299,7 +299,7 @@ export function createDeepRepair(
             ? `${INSTRUCTIONS}\n\nThis is a security vulnerability repair (CWE-22 path traversal). Fix the source-code vulnerability by ensuring all user-controlled paths are strictly validated using path.resolve() and path.relative(). Ensure lexical containment prevents directory traversal while preserving normal access to legitimate resources. Do not modify test files, package manifests, or CI workflows.`
             : INSTRUCTIONS
       const agent = createDeepAgent({
-        name: 'Adamant repair',
+        name: 'Sanjeevani repair',
         model,
         systemPrompt,
         // No host filesystem, shell, persistent memory, or credential-bearing state.
@@ -356,7 +356,7 @@ export function createDeepRepair(
                 ...(options.signal ? { signal: options.signal } : {}),
               },
             ),
-          { name: 'adamant-repair', tracingEnabled: false },
+          { name: 'sanjeevani-repair', tracingEnabled: false },
         )
         const result = await invoke()
         const parsed = Repair.safeParse(result.structuredResponse)

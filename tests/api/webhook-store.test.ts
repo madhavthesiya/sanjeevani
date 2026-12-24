@@ -185,7 +185,7 @@ describe('createMemoryWebhookStore', () => {
     const store = createMemoryWebhookStore()
     store.publishedHeads.set('run-z', {
       headSha: 'abc',
-      headRef: 'adamant/run-z',
+      headRef: 'sanjeevani/run-z',
       headRepoFullName: 'acme/eval',
       owner: 'acme',
       name: 'eval',
@@ -193,7 +193,7 @@ describe('createMemoryWebhookStore', () => {
 
     const settled = await store.markRunSucceeded('run-z', {
       headSha: 'abc',
-      headRef: 'adamant/run-z',
+      headRef: 'sanjeevani/run-z',
       headRepoFullName: 'acme/eval',
     })
 
@@ -206,7 +206,7 @@ describe('createMemoryWebhookStore', () => {
     store.runStatuses.set('run-z', 'failed')
     store.publishedHeads.set('run-z', {
       headSha: 'abc',
-      headRef: 'adamant/run-z',
+      headRef: 'sanjeevani/run-z',
       headRepoFullName: 'acme/eval',
       owner: 'acme',
       name: 'eval',
@@ -214,7 +214,7 @@ describe('createMemoryWebhookStore', () => {
 
     const settled = await store.markRunSucceeded('run-z', {
       headSha: 'other',
-      headRef: 'adamant/run-z',
+      headRef: 'sanjeevani/run-z',
       headRepoFullName: 'acme/eval',
     })
 

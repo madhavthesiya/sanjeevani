@@ -27,7 +27,7 @@ export function githubAvatarUrl(login: string, size: number): string | null {
 }
 
 /**
- * The GitHub login stored on an Adamant account. Sign-in keeps it as `github_<login>`
+ * The GitHub login stored on an Sanjeevani account. Sign-in keeps it as `github_<login>`
  * so it cannot collide with a Google account; that key is not itself a login, and
  * GitHub would not serve a picture for it.
  */

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { type RunStatus } from '@adamant/desktop-contract'
+import { type RunStatus } from '@sanjeevani/desktop-contract'
 import { basePersistOptions, localSettingsStorage, persistKey, STORE_KEYS } from '@/lib/persist'
 
 // Enough for every heal the Home list shows; an older id is a heal the API no longer lists.

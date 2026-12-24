@@ -28,7 +28,7 @@ interface Session {
 }
 
 const MIC_REFUSED =
-  "Adamant can't use the microphone. Allow it in your system's privacy settings and try again."
+  "Sanjeevani can't use the microphone. Allow it in your system's privacy settings and try again."
 
 function microphoneError(error: unknown): string {
   if (error instanceof DOMException) {

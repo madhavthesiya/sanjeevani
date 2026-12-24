@@ -126,7 +126,7 @@ export class FakeBrowserWindow {
   private minimized = false
   private destroyed = false
   private contentViews: unknown[] = []
-  title = 'Adamant'
+  title = 'Sanjeevani'
 
   constructor(_options?: unknown) {
     this.id = FakeBrowserWindow.nextId++
@@ -312,7 +312,7 @@ export function createFakeUtilityProcess(): FakeChildUtilityProcess {
   return proc
 }
 
-const DEFAULT_USER_DATA = mkdtempSync(join(tmpdir(), 'adamant-electron-mock-'))
+const DEFAULT_USER_DATA = mkdtempSync(join(tmpdir(), 'sanjeevani-electron-mock-'))
 
 function makeInitialState(): ElectronMockState {
   mkdirSync(DEFAULT_USER_DATA, { recursive: true })
@@ -340,8 +340,8 @@ function makeInitialState(): ElectronMockState {
   }
 }
 
-const GLOBAL_STATE_KEY = '__adamantElectronMockState'
-const GLOBAL_HOOK_KEY = '__adamantElectronHooksRegistered'
+const GLOBAL_STATE_KEY = '__sanjeevaniElectronMockState'
+const GLOBAL_HOOK_KEY = '__sanjeevaniElectronHooksRegistered'
 
 export function getElectronMockState(): ElectronMockState {
   const g = globalThis as Record<string, unknown>
@@ -370,7 +370,7 @@ export function buildElectronExports() {
 
   return {
     app: {
-      getName: () => 'Adamant',
+      getName: () => 'Sanjeevani',
       getVersion: () => '0.1.0-test',
       get isPackaged() {
         return state().isPackaged
@@ -573,7 +573,7 @@ const CONTRACT_ENTRY = pathToFileURL(
 
 export function installElectronMock(): void {
   const g = globalThis as Record<string, unknown>
-  g.__adamantElectronExports = buildElectronExports()
+  g.__sanjeevaniElectronExports = buildElectronExports()
   if (g[GLOBAL_HOOK_KEY]) return
   g[GLOBAL_HOOK_KEY] = true
 
@@ -582,10 +582,10 @@ export function installElectronMock(): void {
       if (specifier === 'electron') {
         return { url: 'mock:electron', shortCircuit: true, format: 'module' }
       }
-      if (specifier === '@adamant/desktop-contract') {
+      if (specifier === '@sanjeevani/desktop-contract') {
         return { url: DESKTOP_CONTRACT_ENTRY, shortCircuit: true, format: 'module-typescript' }
       }
-      if (specifier === '@adamant/contract') {
+      if (specifier === '@sanjeevani/contract') {
         return { url: CONTRACT_ENTRY, shortCircuit: true, format: 'module-typescript' }
       }
       if (
@@ -619,7 +619,7 @@ export function installElectronMock(): void {
         const exportsObj = buildElectronExports()
         const names = Object.keys(exportsObj)
         const lines = [
-          'const e = globalThis.__adamantElectronExports;',
+          'const e = globalThis.__sanjeevaniElectronExports;',
           ...names.map((n) => `export const ${n} = e.${n};`),
           'export default e;',
         ]
@@ -645,7 +645,7 @@ export function installElectronMock(): void {
               ).toString('utf8')
         if (text.includes('__dirname') || text.includes('__filename')) {
           const prefix =
-            "import { dirname as __adamantDir } from 'node:path'; import { fileURLToPath as __adamantFile } from 'node:url'; const __filename: string = __adamantFile(import.meta.url); const __dirname: string = __adamantDir(__filename); "
+            "import { dirname as __sanjeevaniDir } from 'node:path'; import { fileURLToPath as __sanjeevaniFile } from 'node:url'; const __filename: string = __sanjeevaniFile(import.meta.url); const __dirname: string = __sanjeevaniDir(__filename); "
           return { ...res, source: prefix + text }
         }
       }

@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { type ApiUser } from '@adamant/desktop-contract'
+import { type ApiUser } from '@sanjeevani/desktop-contract'
 import { PersonAvatar } from '@/components/auth/person-avatar'
 import { healTone } from '@/components/heals/heal-status'
 import { Badge } from '@/components/ui/badge'
@@ -23,9 +23,9 @@ export const API_REACH_FILL: Readonly<Record<ApiReach, string>> = {
 }
 
 export const API_REACH_LABEL: Readonly<Record<ApiReach, string>> = {
-  ok: 'Connected to Adamant',
-  down: 'Adamant is offline',
-  unknown: 'Checking the connection to Adamant',
+  ok: 'Connected to Sanjeevani',
+  down: 'Sanjeevani is offline',
+  unknown: 'Checking the connection to Sanjeevani',
 }
 
 /**

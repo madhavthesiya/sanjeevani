@@ -14,7 +14,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { describe, it } from 'node:test'
-import { type RunSummary } from '@adamant/contract'
+import { type RunSummary } from '@sanjeevani/contract'
 import { createAuthMiddleware } from '../../server/api/middleware/auth.ts'
 import { createRunsRoute } from '../../server/api/routes/runs.ts'
 import {
@@ -41,7 +41,7 @@ function routeFor(store: ReturnType<typeof createMemoryRunApiStore>) {
 }
 
 const headers = {
-  ADAMANT_SESSION: session,
+  SANJEEVANI_SESSION: session,
   'content-type': 'application/json',
 }
 

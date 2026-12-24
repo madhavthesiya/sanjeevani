@@ -9,7 +9,7 @@ import {
   SquareTerminal,
   Trash2,
 } from 'lucide-react'
-import { type ChangeStatus, type ChangedFile, type DiffScope } from '@adamant/desktop-contract'
+import { type ChangeStatus, type ChangedFile, type DiffScope } from '@sanjeevani/desktop-contract'
 import { GitCommitBox } from '@/components/workspace/git-commit-box'
 import { type WorkspaceActions } from '@/components/workspace/use-workspace-actions'
 import { PANEL_NOTE_CLASS } from '@/components/workspace/workspace-empty'

@@ -1,11 +1,11 @@
 import { useMutation } from '@tanstack/react-query'
-import { LOCAL_SETTINGS_KEYS } from '@adamant/desktop-contract'
+import { LOCAL_SETTINGS_KEYS } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { localSettingsStorage } from '@/lib/persist'
 
 /**
  * Removes every saved store from main's settings file, then reloads the window so each store
- * starts from its defaults. Nothing on the Adamant API or on GitHub is touched, and the sign-in
+ * starts from its defaults. Nothing on the Sanjeevani API or on GitHub is touched, and the sign-in
  * (which main holds) stays.
  *
  * Each key is removed through the storage first: a change still waiting to be written is

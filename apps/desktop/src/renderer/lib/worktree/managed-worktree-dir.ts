@@ -1,7 +1,7 @@
 // The folder main will create for a new worktree, restated from `managedWorktreeDir` in
 // apps/desktop/src/main/git-worktrees.mts so the form can show it before asking. Main computes the
 // real one and checks it; tests/electron/renderer/worktree-rules.test.ts holds the two together.
-import { type Workspace } from '@adamant/desktop-contract'
+import { type Workspace } from '@sanjeevani/desktop-contract'
 
 const NAME_PART = /^[A-Za-z0-9._-]+$/
 const MAX_DIR_NAME_LENGTH = 200

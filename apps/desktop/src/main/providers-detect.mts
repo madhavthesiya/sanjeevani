@@ -1,4 +1,4 @@
-import type { DetectedProvider, ProviderId } from '@adamant/desktop-contract'
+import type { DetectedProvider, ProviderId } from '@sanjeevani/desktop-contract'
 import { PROVIDER_BINARIES } from '../../../../packages/contract/src/providers.ts'
 import {
   cliSearchDirs,

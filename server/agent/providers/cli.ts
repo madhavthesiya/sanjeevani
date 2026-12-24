@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { accessSync, constants, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { type HealEffort, type HealProvider } from '@adamant/contract'
+import { type HealEffort, type HealProvider } from '@sanjeevani/contract'
 import { CONTROL_TOKEN_ENV } from './control-env.ts'
 import { cliHome, cliSearchDirs, isProviderBinary, resolveProviderBinary } from './cli-search.ts'
 import {
@@ -24,7 +24,7 @@ function executable(path: string): boolean {
   )
 }
 
-/** The provider's CLI on this machine, or null. `ADAMANT_<PROVIDER>_CLI` names one explicitly. */
+/** The provider's CLI on this machine, or null. `SANJEEVANI_<PROVIDER>_CLI` names one explicitly. */
 export function findCli(
   provider: HealProvider,
   env: NodeJS.ProcessEnv = process.env,
@@ -32,7 +32,7 @@ export function findCli(
   platform: string = process.platform,
 ): string | null {
   if (provider === 'openrouter') return null
-  const configured = env[`ADAMANT_${provider.toUpperCase()}_CLI`]?.trim()
+  const configured = env[`SANJEEVANI_${provider.toUpperCase()}_CLI`]?.trim()
   if (configured) return exists(configured) ? configured : null
   return resolveProviderBinary(
     provider,

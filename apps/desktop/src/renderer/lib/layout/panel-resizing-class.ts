@@ -1,6 +1,6 @@
 /**
  * Global "a panel resize drag is in progress" signal, expressed as the
- * `adamant-panel-resizing` class on `<html>`. Before the class is added,
+ * `sanjeevani-panel-resizing` class on `<html>`. Before the class is added,
  * registered transcript surfaces imperatively snapshot their currently
  * visible rows. Descendant selectors keep those marked rows live, freeze only
  * unmarked/off-screen rows, and suppress transient resize chrome without any
@@ -10,7 +10,7 @@
  */
 import { appLogger } from '@/lib/logger'
 
-export const PANEL_RESIZING_CLASS_NAME = 'adamant-panel-resizing'
+export const PANEL_RESIZING_CLASS_NAME = 'sanjeevani-panel-resizing'
 
 let stopPanelResizeInteraction: (() => void) | null = null
 

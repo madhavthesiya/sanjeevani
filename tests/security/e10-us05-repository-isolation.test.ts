@@ -7,7 +7,7 @@ import { createMemoryWebhookStore } from '../../server/api/services/webhookStore
 
 describe('E10 US-05 — Repository isolation across mirrors, worktrees, webhooks & run state', () => {
   it('prevents bare mirror directory collisions between similarly named owner/repo pairs and blocks traversal', () => {
-    const root = '/var/adamant/mirrors'
+    const root = '/var/sanjeevani/mirrors'
     const a = mirrorDirectory(root, 'foo-bar', 'baz')
     const b = mirrorDirectory(root, 'foo', 'bar-baz')
     assert.notEqual(a, b, 'Hyphen-ambiguous repositories must never share a bare mirror on disk')

@@ -22,7 +22,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react'
-import { type DirectoryListing } from '@adamant/desktop-contract'
+import { type DirectoryListing } from '@sanjeevani/desktop-contract'
 import { useCopyText } from '@/components/auth/use-copy-text'
 import {
   ExplorerDialogs,
@@ -198,7 +198,7 @@ export function FilesPanelActions(props: { readonly folderPath: string }): React
 }
 
 // What a dragged tree row carries: its path, under a type no other drag uses.
-const DRAG_TYPE = 'application/x-adamant-path'
+const DRAG_TYPE = 'application/x-sanjeevani-path'
 
 /** Moves a dragged entry into `directory` ('' is the top), keeping its name. */
 function dropInto(operations: ExplorerOperations, event: DragEvent, directory: string): void {

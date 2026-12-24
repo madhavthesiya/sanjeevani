@@ -18,7 +18,7 @@ const ok: CliRunner = async () => ({
 })
 
 async function inFolder<T>(run: (cwd: string) => Promise<T>): Promise<T> {
-  const cwd = await mkdtemp(path.join(tmpdir(), 'adamant-cli-run-'))
+  const cwd = await mkdtemp(path.join(tmpdir(), 'sanjeevani-cli-run-'))
   try {
     return await run(cwd)
   } finally {
@@ -136,7 +136,7 @@ describe('the usage ledger', () => {
           provider: 'cursor',
           binary: '/bin/cursor-agent',
           model: 'gpt-5',
-          env: { CURSOR_API_KEY: 'crsr_test', ADAMANT_USAGE_LEDGER: ledger },
+          env: { CURSOR_API_KEY: 'crsr_test', SANJEEVANI_USAGE_LEDGER: ledger },
           runner: streaming,
         })
         const [entry, ...rest] = (await readFile(ledger, 'utf8')).trim().split('\n')

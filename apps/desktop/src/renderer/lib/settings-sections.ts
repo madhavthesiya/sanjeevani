@@ -71,7 +71,7 @@ export const SETTINGS_SECTIONS: ReadonlyArray<SettingsSection> = [
   { id: 'app-diagnostics', label: 'Diagnostics', icon: Activity, group: 'app' },
   { id: 'account', label: 'Account', icon: UserRound, group: 'account' },
   { id: 'connection', label: 'Connection', icon: PlugZap, group: 'account' },
-  // Account, not Environment: which repositories Adamant may work on is decided by the GitHub
+  // Account, not Environment: which repositories Sanjeevani may work on is decided by the GitHub
   // App's installation, which the API knows about whichever computer asks.
   { id: 'repositories', label: 'Repositories', icon: FolderGit2, group: 'account' },
   { id: 'merge-mode', label: 'Merge mode', icon: GitMerge, group: 'account' },

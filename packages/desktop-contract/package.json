@@ -1,5 +1,5 @@
 {
-  "name": "@adamant/desktop-contract",
+  "name": "@sanjeevani/desktop-contract",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     }
   },
   "scripts": {
-    "build": "echo \"@adamant/desktop-contract is source-only; consumed by bundlers\"",
+    "build": "echo \"@sanjeevani/desktop-contract is source-only; consumed by bundlers\"",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   }
 }

@@ -16,7 +16,7 @@ describe('NFR Reliability & Chaos Recovery', () => {
     assert.equal(health.status, 200)
 
     const unavailable = await app.request('/github/install', {
-      headers: { ADAMANT_SESSION: 'ok' },
+      headers: { SANJEEVANI_SESSION: 'ok' },
     })
     assert.equal(unavailable.status, 503)
     const text = await unavailable.text()

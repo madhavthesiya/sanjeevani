@@ -1,6 +1,6 @@
 // What a browser tab may be asked to load, and what main says back about it. No Electron here:
 // the tests load this file directly, as they do harden.mts.
-import { externalUrl } from '@adamant/desktop-contract'
+import { externalUrl } from '@sanjeevani/desktop-contract'
 
 /** Longest address the renderer may send. A longer one is refused, not cut. */
 export const BROWSER_ADDRESS_MAX_LENGTH = 2048
@@ -110,7 +110,7 @@ const LOAD_FAILURES: ReadonlyMap<string, string> = new Map([
   ['ERR_TOO_MANY_REDIRECTS', 'The page redirected too many times.'],
   ['ERR_EMPTY_RESPONSE', 'The server sent nothing back.'],
   ['ERR_SSL_PROTOCOL_ERROR', 'A secure connection could not be made.'],
-  ['ERR_UNSAFE_REDIRECT', 'The page redirected somewhere Adamant does not open.'],
+  ['ERR_UNSAFE_REDIRECT', 'The page redirected somewhere Sanjeevani does not open.'],
 ])
 
 /**

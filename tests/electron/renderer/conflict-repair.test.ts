@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import type { ConflictResolution, RunStatus, RunSummary } from '@adamant/desktop-contract'
+import type { ConflictResolution, RunStatus, RunSummary } from '@sanjeevani/desktop-contract'
 import {
   conflictHealFor,
   conflictRepairOf,
@@ -137,9 +137,9 @@ describe('where a conflicting pull request stands', () => {
     assert.equal(conflictRepairOf(pr, [], { automatic: false }).stage, 'stopped')
   })
 
-  it('leaves drafts and Adamant branches to a person, as the worker does', () => {
+  it('leaves drafts and Sanjeevani branches to a person, as the worker does', () => {
     assert.equal(conflictRepairOf({ ...pr, draft: true }, [], { automatic: true }).stage, 'manual')
-    const repair = { ...pr, headBranch: 'adamant/conflict-12' }
+    const repair = { ...pr, headBranch: 'sanjeevani/conflict-12' }
     assert.equal(conflictRepairOf(repair, [], { automatic: true }).stage, 'manual')
   })
 

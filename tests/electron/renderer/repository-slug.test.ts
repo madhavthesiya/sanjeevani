@@ -8,9 +8,9 @@ const { parseRepositorySlug } = await import(`${SRC}/lib/github/repository-slug.
 
 describe('parseRepositorySlug', () => {
   it('reads owner/name', () => {
-    assert.deepEqual(parseRepositorySlug('vaishcodescape/adamant'), {
+    assert.deepEqual(parseRepositorySlug('vaishcodescape/sanjeevani'), {
       owner: 'vaishcodescape',
-      name: 'adamant',
+      name: 'sanjeevani',
     })
     assert.deepEqual(parseRepositorySlug('  octo-cat/dot.files_1  '), {
       owner: 'octo-cat',
@@ -19,21 +19,21 @@ describe('parseRepositorySlug', () => {
   })
 
   it('reads a pasted GitHub link, whatever follows the repository', () => {
-    const expected = { owner: 'vaishcodescape', name: 'adamant' }
-    assert.deepEqual(parseRepositorySlug('https://github.com/vaishcodescape/adamant'), expected)
+    const expected = { owner: 'vaishcodescape', name: 'sanjeevani' }
+    assert.deepEqual(parseRepositorySlug('https://github.com/vaishcodescape/sanjeevani'), expected)
     assert.deepEqual(
-      parseRepositorySlug('https://github.com/vaishcodescape/adamant/pull/97/files'),
+      parseRepositorySlug('https://github.com/vaishcodescape/sanjeevani/pull/97/files'),
       expected,
     )
-    assert.deepEqual(parseRepositorySlug('github.com/vaishcodescape/adamant.git'), expected)
-    assert.deepEqual(parseRepositorySlug('vaishcodescape/adamant.git'), expected)
+    assert.deepEqual(parseRepositorySlug('github.com/vaishcodescape/sanjeevani.git'), expected)
+    assert.deepEqual(parseRepositorySlug('vaishcodescape/sanjeevani.git'), expected)
   })
 
   it('answers null for anything that does not name one repository', () => {
     for (const text of [
       '',
       '   ',
-      'adamant',
+      'sanjeevani',
       'owner/',
       '/name',
       'a/b/c',

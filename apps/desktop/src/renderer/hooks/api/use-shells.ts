@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { type DetectedShell } from '@adamant/desktop-contract'
+import { type DetectedShell } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { shellQueryKeys } from '@/lib/query-keys/shell'
 

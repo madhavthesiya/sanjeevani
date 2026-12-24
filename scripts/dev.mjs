@@ -8,9 +8,9 @@
  * change.
  *
  * Electron talks to the hosted API by default, and the local server is left
- * out. ADAMANT_API_URL=http://localhost:8787 runs the API and the worker here
+ * out. SANJEEVANI_API_URL=http://localhost:8787 runs the API and the worker here
  * instead, unless an API already answers there (one started by hand, say). The
- * worker needs DATABASE_URL, and ADAMANT_DEV_WORKER=off keeps it from syncing
+ * worker needs DATABASE_URL, and SANJEEVANI_DEV_WORKER=off keeps it from syncing
  * GitHub and running heals.
  */
 import { spawn } from 'node:child_process'
@@ -32,11 +32,11 @@ const IGNORED_SOURCE = /(^|[\\/])(node_modules|dist|\.git)([\\/]|$)/
 const configFor = (dir) =>
   fileURLToPath(new URL(`../apps/desktop/vite.${dir}.config.mts`, import.meta.url))
 
-// The API Electron is handed: the hosted one (main's own default, DEFAULT_API_URL in
-// apps/desktop/src/main/api-url.mts) unless ADAMANT_API_URL names another, such as the local
-// server's http://localhost:8787, which the OAuth redirect URIs in .env.example point at.
-const HOSTED_API_URL = 'https://srv2150203.hstgr.cloud'
-const apiUrl = new URL(process.env.ADAMANT_API_URL || HOSTED_API_URL)
+// The API Electron is handed: the local server (main's own default, DEFAULT_API_URL in
+// apps/desktop/src/main/api-url.mts), which the OAuth redirect URIs in .env.example point at,
+// unless SANJEEVANI_API_URL names a hosted one.
+const DEFAULT_API_URL = 'http://localhost:8787'
+const apiUrl = new URL(process.env.SANJEEVANI_API_URL || DEFAULT_API_URL)
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
 const API_START_TIMEOUT_MS = 20_000
 
@@ -91,7 +91,10 @@ process.on('SIGTERM', () => void shutdown(0))
  */
 async function startServer() {
   if (!LOOPBACK_HOSTS.has(apiUrl.hostname)) {
-    log('api', `using ${apiUrl.origin}; set ADAMANT_API_URL=http://localhost:8787 to run it here`)
+    log(
+      'api',
+      `using ${apiUrl.origin}; set SANJEEVANI_API_URL=http://localhost:8787 to run it here`,
+    )
     return
   }
   if (await apiAnswers()) {
@@ -102,10 +105,10 @@ async function startServer() {
   // A second, not ten, for open streams to close when an edit restarts it: Electron reconnects.
   startService('api', 'api/index.ts', {
     PORT: apiUrl.port || '80',
-    ADAMANT_API_SHUTDOWN_TIMEOUT_MS: '1000',
+    SANJEEVANI_API_SHUTDOWN_TIMEOUT_MS: '1000',
   })
-  if (process.env.ADAMANT_DEV_WORKER === 'off') {
-    log('worker', 'off (ADAMANT_DEV_WORKER=off)')
+  if (process.env.SANJEEVANI_DEV_WORKER === 'off') {
+    log('worker', 'off (SANJEEVANI_DEV_WORKER=off)')
   } else if (!process.env.NEON_DATABASE_URL && !process.env.DATABASE_URL) {
     log('worker', 'not started: it needs NEON_DATABASE_URL')
   } else {
@@ -273,7 +276,7 @@ function startElectron() {
     stdio: 'inherit',
     env: {
       ...process.env,
-      ADAMANT_API_URL: apiUrl.origin,
+      SANJEEVANI_API_URL: apiUrl.origin,
       NODE_ENV: 'development',
       VITE_DEV_SERVER_URL: devServerUrl,
     },

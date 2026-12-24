@@ -5,7 +5,7 @@ import {
   type RunStatus,
   type RunSummary,
   type RunUsageSummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export interface AvailableRunControls {
   readonly canCancel: boolean

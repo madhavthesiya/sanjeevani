@@ -28,7 +28,7 @@ import {
   Square,
   Trash2,
 } from 'lucide-react'
-import { type ChangedFile, type DiffScope } from '@adamant/desktop-contract'
+import { type ChangedFile, type DiffScope } from '@sanjeevani/desktop-contract'
 import {
   STATUS_CLASS,
   STATUS_LETTER,
@@ -508,7 +508,7 @@ function QueuedModeBadge(props: { readonly message: QueuedMessage }): ReactNode 
   const Icon = option.icon
   const hint =
     props.message.mode === 'multi-task'
-      ? 'Adamant will propose a split into parallel tasks for you to confirm before any runs.'
+      ? 'Sanjeevani will propose a split into parallel tasks for you to confirm before any runs.'
       : option.description
   return (
     <TooltipWrapper label={hint} side="top" sideOffset={4} align="center">

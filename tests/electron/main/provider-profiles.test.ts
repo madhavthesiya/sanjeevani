@@ -12,7 +12,7 @@ import { installElectronMock, resetElectronMock } from '../../helpers/electron-m
 
 installElectronMock()
 
-const scratch = mkdtempSync(join(tmpdir(), 'adamant-providers-'))
+const scratch = mkdtempSync(join(tmpdir(), 'sanjeevani-providers-'))
 const userData = join(scratch, 'user-data')
 const codexHome = join(scratch, 'codex-home')
 const claudeHome = join(scratch, 'claude-home')
@@ -70,7 +70,7 @@ before(async () => {
         ],
       })
     }
-    // The Adamant API (account sync) is not part of these tests.
+    // The Sanjeevani API (account sync) is not part of these tests.
     throw new TypeError('offline in tests')
   })
   mock.method(console, 'warn', () => {})

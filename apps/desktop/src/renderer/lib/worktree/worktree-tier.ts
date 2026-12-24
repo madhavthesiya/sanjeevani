@@ -1,4 +1,4 @@
-import { type Worktree } from '@adamant/desktop-contract'
+import { type Worktree } from '@sanjeevani/desktop-contract'
 
 export type WorktreeTier =
   'checkout' | 'missing' | 'external' | 'locked' | 'unknown' | 'clean' | 'changes'
@@ -20,7 +20,7 @@ export function worktreeTier(worktree: Worktree): WorktreeTierView {
     return {
       tier: 'checkout',
       label: 'Checkout',
-      tooltip: 'The folder you added. Adamant never removes it.',
+      tooltip: 'The folder you added. Sanjeevani never removes it.',
     }
   }
   if (worktree.prunable) {
@@ -34,7 +34,7 @@ export function worktreeTier(worktree: Worktree): WorktreeTierView {
     return {
       tier: 'external',
       label: 'External',
-      tooltip: 'Created outside Adamant, so Adamant does not remove it.',
+      tooltip: 'Created outside Sanjeevani, so Sanjeevani does not remove it.',
     }
   }
   if (worktree.locked) {
@@ -89,7 +89,7 @@ export function worktreeBranchLabel(worktree: Pick<Worktree, 'branch' | 'head'>)
  */
 export function worktreeRemoveBlockedReason(worktree: Worktree): string | null {
   if (worktree.isMain) return 'The main checkout cannot be removed.'
-  if (!worktree.managed) return 'Adamant only removes worktrees it created.'
+  if (!worktree.managed) return 'Sanjeevani only removes worktrees it created.'
   if (worktree.locked) return 'That worktree is locked. Unlock it with git first.'
   if (worktree.prunable) return null
   if (worktree.dirtyCount === null) return 'Git could not check that worktree for changes.'

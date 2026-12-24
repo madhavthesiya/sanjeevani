@@ -16,7 +16,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { type AgentPromptTurn, type ProviderId } from '@adamant/desktop-contract'
+import { type AgentPromptTurn, type ProviderId } from '@sanjeevani/desktop-contract'
 import { AgentPlanCard } from '@/components/chat/agent-plan-card'
 import { MarkdownText } from '@/components/chat/markdown-text'
 import { PlanDocumentRow } from '@/components/chat/plan-document-row'

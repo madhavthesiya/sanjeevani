@@ -13,7 +13,7 @@ const TimestampSchema = z.string().datetime({ offset: true })
 
 /**
  * A branch name git and GitHub both accept that cannot be read as an option, a range or a
- * reflog entry. Adamant's own `adamant/` heal branches are not taken: a heal never repairs another.
+ * reflog entry. Sanjeevani's own `sanjeevani/` heal branches are not taken: a heal never repairs another.
  */
 export const BranchNameSchema = z
   .string()
@@ -27,8 +27,8 @@ export const BranchNameSchema = z
       !name.endsWith('/') &&
       !name.endsWith('.') &&
       !name.endsWith('.lock') &&
-      !name.startsWith('adamant/'),
-    { message: 'Not a branch Adamant can resolve' },
+      !name.startsWith('sanjeevani/'),
+    { message: 'Not a branch Sanjeevani can resolve' },
   )
 
 /** Resolve one pull request's conflicts, or merge `targetBranch` into `sourceBranch` with no PR. */
@@ -69,7 +69,7 @@ export const CONFLICT_REFUSAL_MESSAGES: Record<ConflictRefusalReason, string> = 
   not_open: 'That pull request is closed or merged.',
   cross_repository: 'Pull requests from forks are not resolved automatically.',
   unsupported:
-    "That pull request is on one of Adamant's own heal branches; resolve the original instead.",
+    "That pull request is on one of Sanjeevani's own heal branches; resolve the original instead.",
   no_conflict: 'There are no merge conflicts to resolve.',
   checking: 'GitHub is still checking that pull request for conflicts. Try again in a moment.',
   healing_off: 'Healing is turned off for this repository. Turn it on to resolve conflicts.',

@@ -1,7 +1,7 @@
 // What a page in a browser tab may do by itself. The page is hostile content: it gets the open
 // web and nothing of the app. Declared against slices of Electron's types, as harden.mts is, so
 // the policy can be exercised without an Electron runtime.
-import { externalUrl } from '@adamant/desktop-contract'
+import { externalUrl } from '@sanjeevani/desktop-contract'
 
 /**
  * How long after a click or a key press a page may still open a tab. Sign-in flows open theirs

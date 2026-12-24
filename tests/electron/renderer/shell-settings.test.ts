@@ -8,7 +8,7 @@ const { seedLocalSettings } = await import(`${SRC}/lib/persist/local-settings-st
 // Seeded with a saved file a person could have edited by hand, before the store reads it.
 seedLocalSettings(
   {
-    'adamant:settings': JSON.stringify({
+    'sanjeevani:settings': JSON.stringify({
       state: {
         terminalShell: 'fish',
         terminalShellArgs: ['-l', 7, 'two\nlines', '--init-file=x'],

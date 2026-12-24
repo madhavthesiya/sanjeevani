@@ -1,5 +1,5 @@
 // No React and no DOM, so node:test loads it as it is. The contract import is types only.
-import { type ApiRunDetail, type AuditEvent, type RunKind } from '@adamant/desktop-contract'
+import { type ApiRunDetail, type AuditEvent, type RunKind } from '@sanjeevani/desktop-contract'
 
 /**
  * The kind the heal surface shows. A deploy classification from either the open

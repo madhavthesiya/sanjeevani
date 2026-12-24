@@ -71,6 +71,6 @@ describe('writeDecision', () => {
 
 describe('temporarySiblingName', () => {
   it('is hidden and names the file it stands in for', () => {
-    assert.equal(temporarySiblingName('app.ts', 'n1'), '.app.ts.adamant-n1.tmp')
+    assert.equal(temporarySiblingName('app.ts', 'n1'), '.app.ts.sanjeevani-n1.tmp')
   })
 })

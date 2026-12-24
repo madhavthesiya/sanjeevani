@@ -46,7 +46,7 @@ export async function transcribeRecording(recording: unknown): Promise<string> {
       headers: {
         Authorization: `Bearer ${key}`,
         'Content-Type': 'application/json',
-        'X-Title': 'Adamant',
+        'X-Title': 'Sanjeevani',
       },
       body: JSON.stringify(transcriptionBody(wav)),
       signal: AbortSignal.timeout(TRANSCRIPTION_TIMEOUT_MS),

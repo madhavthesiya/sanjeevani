@@ -30,7 +30,7 @@ describe('database URL', () => {
 
   it('derives nothing from a URL that is not pooled or not a URL', () => {
     assert.equal(
-      directDatabaseUrl({ DATABASE_URL: 'postgres://adamant@localhost:5432/adamant' }),
+      directDatabaseUrl({ DATABASE_URL: 'postgres://sanjeevani@localhost:5432/sanjeevani' }),
       undefined,
     )
     assert.equal(directDatabaseUrl({ DATABASE_URL: 'not a url' }), undefined)

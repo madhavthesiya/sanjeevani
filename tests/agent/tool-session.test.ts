@@ -79,7 +79,7 @@ async function waitFor(file: string): Promise<string> {
 
 describe('tool session', () => {
   it('starts a registered tool, uses it, and closes it and the helpers it spawned', async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'adamant-tool-'))
+    const root = await mkdtemp(path.join(tmpdir(), 'sanjeevani-tool-'))
     const previous = process.env.DATABASE_URL
     process.env.DATABASE_URL = 'postgres://secret'
     try {
@@ -141,7 +141,7 @@ describe('tool session', () => {
   })
 
   it('closes a tool the caller left running, and a call that is aborted', async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'adamant-tool-abort-'))
+    const root = await mkdtemp(path.join(tmpdir(), 'sanjeevani-tool-abort-'))
     try {
       const held = path.join(root, 'held.mjs')
       const grand = path.join(root, 'grand.mjs')

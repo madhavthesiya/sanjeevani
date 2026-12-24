@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { type AgentAttachment } from '@adamant/desktop-contract'
+import { type AgentAttachment } from '@sanjeevani/desktop-contract'
 
 type Drafts = Readonly<Record<string, ReadonlyArray<AgentAttachment>>>
 

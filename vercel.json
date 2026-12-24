@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm --filter @adamant/desktop run build:web",
+  "buildCommand": "pnpm --filter @sanjeevani/desktop run build:web",
   "outputDirectory": "apps/desktop/dist/renderer",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

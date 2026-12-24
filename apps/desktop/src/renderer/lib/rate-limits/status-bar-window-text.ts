@@ -1,5 +1,5 @@
 /**
- * Whether a reading counts what is spent or what is left. Adamant's strip always says `used`,
+ * Whether a reading counts what is spent or what is left. Sanjeevani's strip always says `used`,
  * so the type lives beside the words that read it.
  */
 export type AmountMode = 'used' | 'remaining'

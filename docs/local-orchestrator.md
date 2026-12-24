@@ -1,6 +1,6 @@
 # Local repository orchestration
 
-Adamant's primary architecture is a local desktop host. Electron owns a long-lived
+Sanjeevani's primary architecture is a local desktop host. Electron owns a long-lived
 utility process that owns the custom TypeScript task scheduler and connects to
 PostgreSQL for durable state.
 Deep Agents is the first harness adapter. Closing a window leaves the host running.
@@ -16,7 +16,7 @@ The Hono API, Graphile worker and Docker validation adapter serve the hosted CI 
 | ------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | Ownership          | Electron utility process                                                       | Database and model calls survive renderer/window lifetime; crashes do not crash the UI.                                       |
 | Durable state      | PostgreSQL `orchestrator` schema                                               | A direct session holds an advisory lock for each host identity.                                                               |
-| Orchestration      | Custom TypeScript scheduler                                                    | Adamant owns dependencies, admission, retries, cancellation and messages independently of the model harness.                  |
+| Orchestration      | Custom TypeScript scheduler                                                    | Sanjeevani owns dependencies, admission, retries, cancellation and messages independently of the model harness.               |
 | Agent execution    | `AgentHarness.execute(TaskContext)`                                            | Deep Agents provides bounded reasoning/tool loops. Future CLI or SDK adapters implement this port.                            |
 | Parallelism        | Four active tasks globally; two per repository by default                      | Independent jobs overlap; slots count cancelled jobs until their execution settles. Per-repository registration accepts 1–16. |
 | Collaboration      | Dependency outputs and durable directed messages                               | A task can finish independently. No worker slot is held by a waiting dependency.                                              |
@@ -91,7 +91,7 @@ authorize a write.
 
 The host stores `orchestrator/host-id` and `orchestrator/worktrees/` under Electron's
 `app.getPath('userData')`. PostgreSQL stores workflow specifications, tasks, messages,
-events and results. Run `pnpm --filter @adamant/server db:migrate` when setting up
+events and results. Run `pnpm --filter @sanjeevani/server db:migrate` when setting up
 the database or updating the host to a version with schema changes.
 
 ## Integration surface
@@ -126,7 +126,7 @@ webhook and CLI contracts for users who intentionally run the legacy services.
 Run the same local host directly:
 
 ```bash
-pnpm --silent --filter @adamant/server start:local
+pnpm --silent --filter @sanjeevani/server start:local
 ```
 
 This process reads newline-delimited JSON requests from stdin and writes JSON
@@ -137,14 +137,14 @@ abort work, with a five-second process shutdown deadline.
 
 Environment settings:
 
-| Setting                         | Default                       | Meaning                                                                                   |
-| ------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
-| `NEON_DATABASE_URL`             | `DATABASE_URL`                | PostgreSQL connection string.                                                             |
-| `NEON_DATABASE_URL_UNPOOLED`    | Derived from the main URL     | Direct connection for the host's advisory lock.                                           |
-| `ADAMANT_LOCAL_STATE_DIR`       | `~/.adamant/local-host`       | Absolute directory containing `host-id` and task `worktrees`.                             |
-| `ADAMANT_LOCAL_MAX_AGENTS`      | `4`                           | Global active execution limit, 1–32.                                                      |
-| `ADAMANT_LOCAL_TASK_TIMEOUT_MS` | `300000`                      | Task deadline, 1 ms–1 hour.                                                               |
-| `OPENAI_MODEL`                  | Codex CLI model, else `gpt-6` | Deep Agents uses the Codex CLI login on this machine. The login stays in the CLI's store. |
+| Setting                            | Default                       | Meaning                                                                                   |
+| ---------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
+| `NEON_DATABASE_URL`                | `DATABASE_URL`                | PostgreSQL connection string.                                                             |
+| `NEON_DATABASE_URL_UNPOOLED`       | Derived from the main URL     | Direct connection for the host's advisory lock.                                           |
+| `SANJEEVANI_LOCAL_STATE_DIR`       | `~/.sanjeevani/local-host`    | Absolute directory containing `host-id` and task `worktrees`.                             |
+| `SANJEEVANI_LOCAL_MAX_AGENTS`      | `4`                           | Global active execution limit, 1–32.                                                      |
+| `SANJEEVANI_LOCAL_TASK_TIMEOUT_MS` | `300000`                      | Task deadline, 1 ms–1 hour.                                                               |
+| `OPENAI_MODEL`                     | Codex CLI model, else `gpt-6` | Deep Agents uses the Codex CLI login on this machine. The login stays in the CLI's store. |
 
 To resume the desktop's workflows headlessly, use the same database connection,
 set the state directory to Electron's `userData/orchestrator`, and stop the desktop
@@ -153,7 +153,7 @@ host first. The database lock prevents two processes from recovering the same ta
 ### Choose OpenRouter for a local workflow
 
 In Settings → Providers → OpenRouter, add an account and save its API key.
-Adamant checks the key without making a paid model call, encrypts it with the
+Sanjeevani checks the key without making a paid model call, encrypts it with the
 operating system, and keeps it on this computer. A usable stored account takes
 priority over OPENROUTER_API_KEY in the app's environment. Disable or remove
 stored accounts to return to the environment key.
@@ -167,7 +167,7 @@ fall back to another provider. The usage reading shows USD spend and remaining
 key credit, when the key has a spending limit.
 
 For a standalone local host, set OPENROUTER_API_KEY and optionally
-ADAMANT_OPENROUTER_MODEL, and set "harness": "openrouter" plus "model" on
+SANJEEVANI_OPENROUTER_MODEL, and set "harness": "openrouter" plus "model" on
 the task. A task's model wins over the environment default. Run the checked-in
 database migrations before starting the updated host; migration
 0022_openrouter_task_models adds the task model and effort columns.
@@ -211,7 +211,7 @@ operations use the same `HostRequest` validation as Electron. `shutdown` belongs
 the headless transport, which acknowledges after the host stops.
 
 For programmatic embedding, import `createLocalHost`, `repairWorkflow` and the
-harness contracts from `@adamant/server/orchestrator`. Trusted callers can provide
+harness contracts from `@sanjeevani/server/orchestrator`. Trusted callers can provide
 a harness registry, execution limits and task deadlines. Clients cannot register
 executable adapters through the transport. `stop()` is idempotent, aborts in-flight
 repository lookups and task calls, and closes the database connections after pending requests settle.
@@ -225,7 +225,7 @@ New requests are rejected as soon as shutdown starts.
    isolated Git snapshots, Deep Agents adapter and per-task usage/tool telemetry.
 3. **Desktop ownership, implemented:** utility process, typed IPC/preload,
    crash supervision, background window lifecycle and explicit quit handling.
-4. **Verification:** run the repository checks and set `ADAMANT_TEST_DATABASE_URL`
+4. **Verification:** run the repository checks and set `SANJEEVANI_TEST_DATABASE_URL`
    to a migrated scratch database to exercise PostgreSQL recovery and concurrency tests.
    Launch the built Electron app with a scratch database to check the utility-process startup.
 5. **Separate product scope:** repository/task UI, provider/account configuration,
@@ -242,18 +242,18 @@ scripted models cannot establish them.
 ## Sources and adaptation
 
 - [Traycer's public model](https://traycer.ai/about): shared Tasks, artifacts,
-  separate worktrees and agent messaging across hosts. Adamant adopts local task
+  separate worktrees and agent messaging across hosts. Sanjeevani adopts local task
   ownership, durable results and isolation; remote fleet synchronization is deferred.
 - [Para's public model](https://docs.paradev.com/superset-model): persistent workspace
-  processes, agent lifecycle and integration through branches. Adamant adopts host
+  processes, agent lifecycle and integration through branches. Sanjeevani adopts host
   ownership separate from its window; it does not claim to implement Para's terminals.
 - [Cursor's planner/worker experiment](https://cursor.com/blog/scaling-agents): clear
-  task roles rather than peer coordination through one shared mutable file. Adamant
+  task roles rather than peer coordination through one shared mutable file. Sanjeevani
   uses a bounded deterministic planner and dependency joins, rather than an unbounded
   recursive planner or shared writing branch.
 - [Deep Agents customization](https://docs.langchain.com/oss/javascript/deepagents/customization):
   custom tools, middleware and structured output. Deep Agents executes tasks inside
-  Adamant's durable orchestration layer; its internal LangGraph is not the desktop scheduler.
+  Sanjeevani's durable orchestration layer; its internal LangGraph is not the desktop scheduler.
 - [Electron utility processes](https://www.electronjs.org/docs/latest/api/utility-process):
   a child Node process with message ports, isolated from the renderer lifetime.
 

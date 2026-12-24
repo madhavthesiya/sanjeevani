@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { beforeEach, describe, it } from 'node:test'
-import type { PerformanceFinding } from '@adamant/desktop-contract'
+import type { PerformanceFinding } from '@sanjeevani/desktop-contract'
 import {
   checkFixPrompt,
   isCheckFixQueued,

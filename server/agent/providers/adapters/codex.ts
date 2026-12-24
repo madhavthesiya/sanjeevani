@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { type BaseChatModel } from '@langchain/core/language_models/chat_models'
 import { z } from 'zod'
-import { HealEffortSchema, HealModelIdSchema, type HealModelOption } from '@adamant/contract'
+import { HealEffortSchema, HealModelIdSchema, type HealModelOption } from '@sanjeevani/contract'
 import { type ModelContext, type ProviderAdapter } from '../adapter.ts'
 import { readLastMessageReply, resumeOf, trimmedModel, type CliMcpServer } from '../cli.ts'
 import { planOf, record, text, toolName, type CliEvent, type EventContext } from '../cli-events.ts'
@@ -70,7 +70,7 @@ const ModelsCache = z.object({
 /** The worker's configured models, then the ones the Codex CLI cached from its account. */
 async function readModels({ env }: ModelContext): Promise<HealModelOption[]> {
   const models = new Map<string, HealModelOption>()
-  const configured = [env.OPENAI_MODEL, ...(env.ADAMANT_HEAL_MODELS ?? '').split(',')]
+  const configured = [env.OPENAI_MODEL, ...(env.SANJEEVANI_HEAL_MODELS ?? '').split(',')]
   for (const candidate of configured) {
     const id = HealModelIdSchema.safeParse(candidate)
     if (id.success) models.set(id.data, { id: id.data, label: id.data, efforts: ALL_EFFORTS })

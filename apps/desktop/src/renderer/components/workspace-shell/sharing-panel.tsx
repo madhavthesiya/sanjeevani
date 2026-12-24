@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Check, Copy, Eye, Link as LinkIcon, User } from 'lucide-react'
-import { externalUrl } from '@adamant/desktop-contract'
+import { externalUrl } from '@sanjeevani/desktop-contract'
 import { useCopyText } from '@/components/auth/use-copy-text'
 import { Button } from '@/components/ui/button'
 
@@ -122,7 +122,7 @@ export function SharingPanel(props: SharingPanelProps): ReactNode {
       </div>
 
       <p className="px-2 pt-4 text-ui-xs text-pretty text-muted-foreground">
-        Adamant cannot invite people yet. To show someone this work, send them the link or the
+        Sanjeevani cannot invite people yet. To show someone this work, send them the link or the
         summary.
       </p>
     </div>

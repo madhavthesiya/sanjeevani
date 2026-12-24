@@ -1,5 +1,5 @@
 import { BrowserWindow, powerMonitor, powerSaveBlocker, type WebContents } from 'electron'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import { reconnectActivityStreams } from './api-client'
 import { createSleepBlocker } from './power-rules.mjs'
 

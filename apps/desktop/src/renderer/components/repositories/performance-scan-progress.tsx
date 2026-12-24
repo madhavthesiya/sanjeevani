@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Check, Minus, X } from 'lucide-react'
-import { type PerformanceScan } from '@adamant/desktop-contract'
+import { type PerformanceScan } from '@sanjeevani/desktop-contract'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Skeleton } from '@/components/ui/skeleton'
 import { WorkingShimmerText } from '@/components/ui/working-shimmer-text'

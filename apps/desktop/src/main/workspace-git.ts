@@ -2,7 +2,7 @@ import {
   type GitBranches,
   type GitCommitResult,
   type GitHunkRequest,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { isPlainRefName, relativePathSegments } from './workspace-file-rules.mjs'
 import {
   BRANCH_FORMAT,
@@ -45,7 +45,7 @@ export async function undoWorkspaceChanges(
   try {
     if (!(await hasCommits(root))) throw new Error('Make a first commit before undoing changes.')
     const status = await getWorkspaceStatus(folder)
-    const label = `Adamant Undo all ${randomUUID()}`
+    const label = `Sanjeevani Undo all ${randomUUID()}`
     await stashChanges(checked, status, label, async (args, input) => {
       const result = await writeGitOutput(root, args, input)
       if (!result.ok || result.exitCode !== 0) {

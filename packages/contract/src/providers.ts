@@ -1,5 +1,5 @@
 /**
- * The coding agents Adamant can run, defined once. Everything that needs to know a provider's
+ * The coding agents Sanjeevani can run, defined once. Everything that needs to know a provider's
  * name, binary or credentials reads it from here, so adding a provider starts with one entry and
  * the places that list providers (pickers, routing, detection, limits) follow.
  */

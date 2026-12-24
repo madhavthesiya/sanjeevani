@@ -345,7 +345,7 @@ export function createActivityService(options: ActivityServiceOptions = {}): Act
 }
 
 /** Channel the activity triggers in migration 0005 notify on every insert. */
-export const ACTIVITY_CHANNEL = 'adamant_activity'
+export const ACTIVITY_CHANNEL = 'sanjeevani_activity'
 const RELISTEN_DELAY_MS = 5_000
 
 /**

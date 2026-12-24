@@ -1,6 +1,6 @@
 import { Fragment, type ComponentPropsWithoutRef, type ReactNode, type Ref } from 'react'
 import { Cpu } from 'lucide-react'
-import { type ResourceUsage } from '@adamant/desktop-contract'
+import { type ResourceUsage } from '@sanjeevani/desktop-contract'
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper'
 import { RUNNING_LOW_TEXT_CLASS_NAME } from '@/lib/rate-limits/window-severity'
 import {

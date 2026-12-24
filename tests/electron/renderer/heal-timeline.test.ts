@@ -513,13 +513,13 @@ describe('historical heal error presentation', () => {
       'run.deploy_failed',
     ]) {
       const reason =
-        'GET /repos/acme/private failed at http://localhost:8787 from /srv/adamant/work/run-1; src/app.ts:42 is invalid'
+        'GET /repos/acme/private failed at http://localhost:8787 from /srv/sanjeevani/work/run-1; src/app.ts:42 is invalid'
       const event = ev(type, { reason, error: reason, lastFailure: reason }, 1)
       const shown =
         describeHealEvent(event) +
         ' ' +
         build(type === 'run.aborted' ? 'aborted' : 'failed', [event]).closing.text
-      assert.doesNotMatch(shown, /localhost|8787|\/repos\/|\/srv\/adamant|http:/)
+      assert.doesNotMatch(shown, /localhost|8787|\/repos\/|\/srv\/sanjeevani|http:/)
       assert.match(shown, /src\/app\.ts:42/)
     }
 
@@ -528,12 +528,12 @@ describe('historical heal error presentation', () => {
       {
         attempts: 2,
         lastFailure:
-          'Tests failed at http://localhost:8787 from /srv/adamant/work/run-1; src/app.ts:42 is invalid',
+          'Tests failed at http://localhost:8787 from /srv/sanjeevani/work/run-1; src/app.ts:42 is invalid',
       },
       2,
     )
     const closing = build('failed', [gaveUp]).closing.text
-    assert.doesNotMatch(closing, /localhost|8787|\/srv\/adamant|http:/)
+    assert.doesNotMatch(closing, /localhost|8787|\/srv\/sanjeevani|http:/)
     assert.match(closing, /src\/app\.ts:42/)
   })
 

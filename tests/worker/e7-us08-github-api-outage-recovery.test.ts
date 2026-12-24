@@ -50,10 +50,10 @@ describe('E7 US-08 — GitHub API Outage and Recovery', () => {
         return
       }
 
-      if (req.method === 'GET' && url.pathname === '/users/adamant%5Bbot%5D') {
+      if (req.method === 'GET' && url.pathname === '/users/sanjeevani%5Bbot%5D') {
         res
           .writeHead(200, { 'content-type': 'application/json' })
-          .end(JSON.stringify({ id: 555, login: 'adamant[bot]', type: 'Bot' }))
+          .end(JSON.stringify({ id: 555, login: 'sanjeevani[bot]', type: 'Bot' }))
         return
       }
 
@@ -70,7 +70,7 @@ describe('E7 US-08 — GitHub API Outage and Recovery', () => {
           html_url: 'https://github.com/octo/repo/pull/77',
           state: 'open',
           merged_at: null,
-          user: { id: 555, login: 'adamant[bot]', type: 'Bot' },
+          user: { id: 555, login: 'sanjeevani[bot]', type: 'Bot' },
           head: { ref: payload.head, sha: HEAD_SHA, repo: { full_name: 'octo/repo' } },
           base: { ref: payload.base, sha: BASE_SHA },
         }
@@ -156,12 +156,12 @@ describe('E7 US-08 — GitHub API Outage and Recovery', () => {
       installationId: '99',
       owner: 'octo',
       name: 'repo',
-      head: `adamant/${RUN_ID}`,
+      head: `sanjeevani/${RUN_ID}`,
       base: 'main',
       title: 'fix: math bug',
       body: 'evidence',
       candidateHeadSha: HEAD_SHA,
-      botLogin: 'adamant[bot]',
+      botLogin: 'sanjeevani[bot]',
     })
 
     assert.equal(postPullCount, 1)
@@ -178,7 +178,7 @@ describe('E7 US-08 — GitHub API Outage and Recovery', () => {
       owner: 'octo',
       name: 'repo',
       prNumber: 77,
-      headRef: `adamant/${RUN_ID}`,
+      headRef: `sanjeevani/${RUN_ID}`,
       headSha: HEAD_SHA,
       candidateHash: 'c'.repeat(64),
       baseSha: BASE_SHA,
@@ -208,7 +208,7 @@ describe('E7 US-08 — GitHub API Outage and Recovery', () => {
         pullRequestState: async () => ({
           state: remoteMergedA ? 'closed' : 'open',
           merged: remoteMergedA,
-          headRef: `adamant/${RUN_ID}`,
+          headRef: `sanjeevani/${RUN_ID}`,
           headSha: HEAD_SHA,
           headRepoFullName: 'octo/repo',
         }),
@@ -239,7 +239,7 @@ describe('E7 US-08 — GitHub API Outage and Recovery', () => {
             pullRequestState: async () => ({
               state: 'open',
               merged: false,
-              headRef: `adamant/${RUN_ID}`,
+              headRef: `sanjeevani/${RUN_ID}`,
               headSha: HEAD_SHA,
               headRepoFullName: 'octo/repo',
             }),

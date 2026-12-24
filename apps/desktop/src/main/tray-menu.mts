@@ -1,5 +1,5 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts).
-import type { TrayCommand, TrayHeal, TrayIndicator, TrayState } from '@adamant/desktop-contract'
+import type { TrayCommand, TrayHeal, TrayIndicator, TrayState } from '@sanjeevani/desktop-contract'
 
 /**
  * The menu-bar menu as plain data: a primary action, the recent items with
@@ -93,10 +93,10 @@ export function trayTooltip(state: TrayState): string {
   if (state.needsYouCount > 0) {
     const heals =
       state.needsYouCount === 1 ? '1 heal needs you' : `${state.needsYouCount} heals need you`
-    return `Adamant: ${heals}`
+    return `Sanjeevani: ${heals}`
   }
-  if (state.indicator === 'working') return 'Adamant: working'
-  return 'Adamant'
+  if (state.indicator === 'working') return 'Sanjeevani: working'
+  return 'Sanjeevani'
 }
 
 const item = (label: string, action: TrayAction | null, enabled = true): TrayMenuItem => ({
@@ -138,7 +138,7 @@ export function trayMenuItems(state: TrayState): TrayMenuItem[] {
   const signedIn = state.auth === 'signed-in'
   const heals = healItems(state)
   return [
-    item('Open Adamant', { kind: 'show' }),
+    item('Open Sanjeevani', { kind: 'show' }),
     // Starting a heal and the settings live in the signed-in window; before that there is only
     // the sign-in page to show.
     item('New Heal', { kind: 'command', command: { kind: 'new-heal' } }, signedIn),
@@ -158,7 +158,7 @@ export function trayMenuItems(state: TrayState): TrayMenuItem[] {
       state.auth !== 'signing-in',
     ),
     SEPARATOR,
-    item('Quit Adamant', { kind: 'quit' }),
+    item('Quit Sanjeevani', { kind: 'quit' }),
   ]
 }
 

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { type ProviderUsage } from '@adamant/desktop-contract'
+import { type ProviderUsage } from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 import { queryKeys } from '@/lib/query-keys'
 

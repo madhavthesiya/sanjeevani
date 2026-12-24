@@ -34,8 +34,8 @@ export function RepositoryFolderNote(props: {
           {!available
             ? 'Folders are available in the desktop app.'
             : openFolder.isPending
-              ? 'Looking for your clone. If there is none, Adamant clones it where you choose; a large repository takes a while.'
-              : 'Opens your clone if it is in one of your code folders. Otherwise Adamant asks where to put it, clones it with your GitHub account and opens it.'}
+              ? 'Looking for your clone. If there is none, Sanjeevani clones it where you choose; a large repository takes a while.'
+              : 'Opens your clone if it is in one of your code folders. Otherwise Sanjeevani asks where to put it, clones it with your GitHub account and opens it.'}
         </p>
         {openFolder.isError ? (
           <p role="alert" className="text-ui-xs text-destructive">

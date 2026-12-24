@@ -6,7 +6,7 @@ const run = {
   id: 'run-1',
   repositoryId: 'repo-1',
   sourceSha: 'a'.repeat(40),
-  targetBranch: 'adamant/run-1',
+  targetBranch: 'sanjeevani/run-1',
   status: 'awaiting_hitl',
   version: 3,
   createdAt: '2026-11-10T10:00:00.000Z',
@@ -22,7 +22,7 @@ const full = {
   ],
   prPublication: {
     number: 97,
-    url: 'https://github.com/vaishcodescape/adamant/pull/97',
+    url: 'https://github.com/vaishcodescape/sanjeevani/pull/97',
     headSha: 'b'.repeat(40),
     body: 'Fixes the token check.',
   },
@@ -44,7 +44,7 @@ describe('runDetail', () => {
       ],
     )
     assert.equal(detail.prPublication?.number, 97)
-    assert.equal(detail.prPublication?.url, 'https://github.com/vaishcodescape/adamant/pull/97')
+    assert.equal(detail.prPublication?.url, 'https://github.com/vaishcodescape/sanjeevani/pull/97')
     assert.deepEqual(detail.latestPatch?.files, [{ path: 'x', additions: 1, deletions: 0 }])
   })
 
@@ -93,9 +93,9 @@ describe('run summary pull request link', () => {
   it('passes on a GitHub pull request link and drops anything else', () => {
     const linked = runDetail({
       ...full,
-      run: { ...run, prNumber: 97, prUrl: 'https://github.com/vaishcodescape/adamant/pull/97' },
+      run: { ...run, prNumber: 97, prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/97' },
     })
-    assert.equal(linked.run.prUrl, 'https://github.com/vaishcodescape/adamant/pull/97')
+    assert.equal(linked.run.prUrl, 'https://github.com/vaishcodescape/sanjeevani/pull/97')
     assert.equal(linked.run.prNumber, 97)
     for (const prUrl of ['https://evil.example/pull/97', 'javascript:alert(1)']) {
       const dropped = runDetail({ ...full, run: { ...run, prNumber: 97, prUrl } })
@@ -251,7 +251,7 @@ describe('E8 US-09 observability summary validation', () => {
           failureSummary: '1 suite timed out',
         },
         gitPublication: {
-          branch: 'adamant/run-1',
+          branch: 'sanjeevani/run-1',
           patchApplied: true,
           commitCreated: true,
           pushedHeadSha: 'b'.repeat(40),

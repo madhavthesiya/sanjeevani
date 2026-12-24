@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef, useState, type ReactNode, type Ref } from 'react'
-import { type AgentMode } from '@adamant/desktop-contract'
+import { type AgentMode } from '@sanjeevani/desktop-contract'
 import { COMPOSER_EDITOR_CLASSNAME } from '@/components/home/composer/composer-editor-classnames'
 import { SlashCommandMenu } from '@/components/home/composer/slash-command-menu'
 import { Textarea } from '@/components/ui/textarea'

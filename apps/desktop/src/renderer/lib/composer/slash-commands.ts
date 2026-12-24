@@ -1,9 +1,9 @@
-import { type AgentMode, type SlashCommand } from '@adamant/desktop-contract'
+import { type AgentMode, type SlashCommand } from '@sanjeevani/desktop-contract'
 import { resortByNameTier, searchFuzzyMatches } from '@/lib/composer/fuzzy-ranking'
 
 /**
  * One row of the `/` menu: a skill or command from the CLIs' folders, which goes to the agent as
- * `/name …` and is written out by main, or one Adamant handles itself before sending.
+ * `/name …` and is written out by main, or one Sanjeevani handles itself before sending.
  */
 export type SlashMenuItem =
   | (SlashCommand & { readonly origin: 'catalog' })
@@ -16,7 +16,7 @@ export type SlashMenuItem =
     }
 
 /**
- * Adamant's own commands: each switches the composer's agent mode and is taken out of the text,
+ * Sanjeevani's own commands: each switches the composer's agent mode and is taken out of the text,
  * handled here before anything is sent. Listed first, and a catalog entry with the same name
  * is hidden, because this is the one the composer will honour.
  */

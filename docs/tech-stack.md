@@ -8,7 +8,7 @@
 What we chose and why. Task list: [tasks.md](tasks.md). Design:
 [backend-architecture.md](backend-architecture.md).
 
-`@adamant/server` has the Hono API (health, runs, activity, GitHub webhooks),
+`@sanjeevani/server` has the Hono API (health, runs, activity, GitHub webhooks),
 Drizzle schema, a graphile-worker process, the LangGraph code in `server/agent`, and a Docker
 sandbox runner. The worker's `graph_step` invokes `compileDeepHealGraph` with
 `thread_id = run_id`. Electron runs the local orchestrator through its utility-process host.
@@ -16,7 +16,7 @@ sandbox runner. The worker's `graph_step` invokes `compileDeepHealGraph` with
 ## TypeScript everywhere
 
 API, workers, agent and desktop app share one pnpm workspace and one CI job.
-Schemas live in `@adamant/contract` and are imported, not copied.
+Schemas live in `@sanjeevani/contract` and are imported, not copied.
 
 Deep Agents handles investigation, planning, scratch notes, read-only delegation,
 and sandbox feedback within one repair conversation. LangGraph.js has the pieces we need (state graph, interrupts, Postgres
@@ -58,16 +58,16 @@ GitHub webhooks use the hosted API. Electron runs the local host through typed I
 
 ```
 apps/
-  desktop/          @adamant/desktop — one package for the Electron application
+  desktop/          @sanjeevani/desktop — one package for the Electron application
     src/main/       windows, OS access, IPC handlers and local host supervision
-    src/preload/    explicit bridge exposed as window.adamant
+    src/preload/    explicit bridge exposed as window.sanjeevani
     src/renderer/   React UI
     resources/      desktop icons
     dist/           separate main, preload and renderer build outputs
 packages/
-  desktop-contract/ @adamant/desktop-contract — desktop API types and IPC channels
-  contract/         @adamant/contract — shared domain schemas
-server/             @adamant/server — one package.json and one tsconfig.json
+  desktop-contract/ @sanjeevani/desktop-contract — desktop API types and IPC channels
+  contract/         @sanjeevani/contract — shared domain schemas
+server/             @sanjeevani/server — one package.json and one tsconfig.json
   api/              Hono: webhooks, runs, /activity
   db/               Drizzle; drizzle.config.ts lives here
   worker/           graphile-worker

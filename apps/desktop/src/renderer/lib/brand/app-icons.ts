@@ -1,4 +1,4 @@
-import { type AppIconId } from '@adamant/desktop-contract'
+import { type AppIconId } from '@sanjeevani/desktop-contract'
 
 export interface AppIconOption {
   readonly id: AppIconId
@@ -13,32 +13,32 @@ export interface AppIconOption {
 export const APP_ICON_OPTIONS: ReadonlyArray<AppIconOption> = [
   {
     id: 'steel',
-    label: 'Steel',
-    description: 'White to steel blades on graphite. The default.',
+    label: 'Forest',
+    description: 'White to mint leaves on deep forest green. The default.',
     preview: new URL('../../assets/app-icons/steel.png', import.meta.url).href,
   },
   {
     id: 'aurora',
     label: 'Aurora',
-    description: 'Dusk light fanning down behind white blades.',
+    description: 'Dusk light glowing behind white leaves.',
     preview: new URL('../../assets/app-icons/aurora.png', import.meta.url).href,
   },
   {
     id: 'chrome',
     label: 'Chrome',
-    description: 'Dark blades on brushed metal.',
+    description: 'Dark leaves on brushed metal.',
     preview: new URL('../../assets/app-icons/chrome.png', import.meta.url).href,
   },
   {
     id: 'neon',
     label: 'Neon',
-    description: 'The blades in electric-blue outline on black.',
+    description: 'The leaves in neon-green outline on black.',
     preview: new URL('../../assets/app-icons/neon.png', import.meta.url).href,
   },
   {
     id: 'starburst',
     label: 'Starburst',
-    description: 'A burst of light behind white blades.',
+    description: 'A burst of light behind white leaves.',
     preview: new URL('../../assets/app-icons/starburst.png', import.meta.url).href,
   },
   {

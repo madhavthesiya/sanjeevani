@@ -3,7 +3,7 @@ import type {
   ProviderEffort,
   ProviderId,
   ProviderModel,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 // Pure helpers for provider accounts: reading the CLIs' output and auth files, and the shape of a
 // managed account's config folder. Nothing here touches the file system or spawns a process, so

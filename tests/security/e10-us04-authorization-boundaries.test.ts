@@ -47,7 +47,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
     for (const key of ['conflict:123', 'security:456']) {
       const res = await app.request('/runs', {
         method: 'POST',
-        headers: { ADAMANT_SESSION: 'tok-alice', 'idempotency-key': key },
+        headers: { SANJEEVANI_SESSION: 'tok-alice', 'idempotency-key': key },
         body: JSON.stringify({
           repositoryId: 'repo-alice',
           sourceSha: 'a'.repeat(40),
@@ -59,7 +59,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
     // Create a local run owned by ALICE.
     const createRes = await app.request('/runs', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: 'tok-alice', 'idempotency-key': 'k-local-1' },
+      headers: { SANJEEVANI_SESSION: 'tok-alice', 'idempotency-key': 'k-local-1' },
       body: JSON.stringify({
         repositoryId: 'repo-alice',
         sourceSha: 'a'.repeat(40),
@@ -71,13 +71,13 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
 
     // 3. Unrelated BOB cannot read or mutate ALICE's run (404 invisibility).
     assert.equal(
-      (await app.request(`/runs/${run.id}`, { headers: { ADAMANT_SESSION: 'tok-bob' } })).status,
+      (await app.request(`/runs/${run.id}`, { headers: { SANJEEVANI_SESSION: 'tok-bob' } })).status,
       404,
     )
     for (const suffix of ['stop', 'escalate', 'resume']) {
       const res = await app.request(`/runs/${run.id}/${suffix}`, {
         method: 'POST',
-        headers: { ADAMANT_SESSION: 'tok-bob' },
+        headers: { SANJEEVANI_SESSION: 'tok-bob' },
         body: JSON.stringify({ reason: 'unauthorized' }),
       })
       assert.equal(res.status, 404)
@@ -85,7 +85,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
 
     // 4. Read-only OBSERVER can view run (200) but cannot stop or escalate (403 forbidden).
     assert.equal(
-      (await app.request(`/runs/${run.id}`, { headers: { ADAMANT_SESSION: 'tok-observer' } }))
+      (await app.request(`/runs/${run.id}`, { headers: { SANJEEVANI_SESSION: 'tok-observer' } }))
         .status,
       200,
     )
@@ -93,7 +93,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
       (
         await app.request(`/runs/${run.id}/stop`, {
           method: 'POST',
-          headers: { ADAMANT_SESSION: 'tok-observer' },
+          headers: { SANJEEVANI_SESSION: 'tok-observer' },
         })
       ).status,
       403,
@@ -102,7 +102,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
       (
         await app.request(`/runs/${run.id}/escalate`, {
           method: 'POST',
-          headers: { ADAMANT_SESSION: 'tok-observer' },
+          headers: { SANJEEVANI_SESSION: 'tok-observer' },
           body: JSON.stringify({ reason: 'takeover' }),
         })
       ).status,
@@ -117,7 +117,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
       (
         await app.request(`/runs/${run.id}/publish`, {
           method: 'POST',
-          headers: { ADAMANT_SESSION: 'tok-alice' },
+          headers: { SANJEEVANI_SESSION: 'tok-alice' },
           body: JSON.stringify({ patch, candidateHash }),
         })
       ).status,
@@ -127,7 +127,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
       (
         await app.request(`/runs/${run.id}/events`, {
           method: 'POST',
-          headers: { ADAMANT_SESSION: 'tok-alice' },
+          headers: { SANJEEVANI_SESSION: 'tok-alice' },
           body: JSON.stringify({
             events: [{ eventType: 'run.step', payload: { summary: 'x' } }],
           }),
@@ -139,7 +139,7 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
       (
         await app.request(`/runs/${run.id}/kind`, {
           method: 'POST',
-          headers: { ADAMANT_SESSION: 'tok-alice' },
+          headers: { SANJEEVANI_SESSION: 'tok-alice' },
           body: JSON.stringify({ kind: 'cd' }),
         })
       ).status,
@@ -198,13 +198,13 @@ describe('E10 US-04 — Authorization boundary tests across API, UI/control & HI
 
     const putRes = await app.request(`/repositories/${repoId}/heal-settings`, {
       method: 'PUT',
-      headers: { ADAMANT_SESSION: 'tok-bob', 'content-type': 'application/json' },
+      headers: { SANJEEVANI_SESSION: 'tok-bob', 'content-type': 'application/json' },
       body: JSON.stringify({ automatic: true, modelSettings: {}, maxHealsPerDay: 5 }),
     })
     assert.equal(putRes.status, 403)
 
     const secRes = await app.request(`/repositories/${repoId}/vulnerabilities`, {
-      headers: { ADAMANT_SESSION: 'tok-bob' },
+      headers: { SANJEEVANI_SESSION: 'tok-bob' },
     })
     assert.equal(secRes.status, 404)
   })

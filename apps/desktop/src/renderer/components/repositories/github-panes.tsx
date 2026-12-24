@@ -17,7 +17,7 @@ import {
   type MergeMethod,
   type PullRequestCheckState,
   type PullRequestDetail,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { DIFF_NOTE_CLASS, DiffFileSection } from '@/components/workspace-shell/diff-view'
 import { Button } from '@/components/ui/button'
 import {
@@ -395,7 +395,7 @@ export function PullRequestDetailPane(props: {
   readonly repositoryId: string
   readonly number: number
   readonly onOpenCommit: (sha: string) => void
-  /** Extra lines about this pull request from Adamant itself, such as conflict repairs. */
+  /** Extra lines about this pull request from Sanjeevani itself, such as conflict repairs. */
   readonly note: string | null
 }): ReactNode {
   const pull = usePullRequest(props.repositoryId, props.number)

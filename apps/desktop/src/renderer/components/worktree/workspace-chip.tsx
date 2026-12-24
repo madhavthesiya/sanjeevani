@@ -15,7 +15,11 @@ import {
 } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { type Workspace, type WorkspaceWorktrees, type Worktree } from '@adamant/desktop-contract'
+import {
+  type Workspace,
+  type WorkspaceWorktrees,
+  type Worktree,
+} from '@sanjeevani/desktop-contract'
 import {
   SettingsSegmentedControl,
   type SettingsSegmentedOption,

@@ -1,5 +1,5 @@
 // Where a browser tab's view may be drawn. No Electron here, so the tests can load it directly.
-import type { BrowserTabBounds } from '@adamant/desktop-contract'
+import type { BrowserTabBounds } from '@sanjeevani/desktop-contract'
 
 export interface ViewSize {
   readonly width: number

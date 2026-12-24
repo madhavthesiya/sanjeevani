@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process'
 import { accessSync, constants, readFileSync, realpathSync, statSync } from 'node:fs'
 import { readlink } from 'node:fs/promises'
 import { userInfo } from 'node:os'
-import { type DetectedShell } from '@adamant/desktop-contract'
+import { type DetectedShell } from '@sanjeevani/desktop-contract'
 import { detectShells, fileCanRun } from './shells.mjs'
 import { parseLsofCwd } from './tracking.mjs'
 

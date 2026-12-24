@@ -17,7 +17,7 @@
 /* A phone on its side: too short for what stacks comfortably upright. */
 @custom-variant short-landscape (@media (max-height: 560px) and (orientation: landscape));
 
-/* Geist Pixel Square (SIL OFL, see THIRD_PARTY_NOTICES.md) backs `--adamant-font-pixel`
+/* Geist Pixel Square (SIL OFL, see THIRD_PARTY_NOTICES.md) backs `--sanjeevani-font-pixel`
    for the brand mark; bundled so nothing is fetched at runtime. */
 @font-face {
   font-family: 'Geist Pixel Square';
@@ -911,17 +911,17 @@
      would compile to an opaque fallback on any engine without color-mix - a
      press would paint the control solid black or solid white. */
   --press-scrim: #0000001a;
-  --adamant-font-ui:
+  --sanjeevani-font-ui:
     'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', sans-serif;
-  --adamant-font-heading: var(--adamant-font-ui);
-  --adamant-font-pixel: 'Geist Pixel Square', 'Geist Mono', var(--adamant-font-heading);
-  --adamant-font-mono:
+  --sanjeevani-font-heading: var(--sanjeevani-font-ui);
+  --sanjeevani-font-pixel: 'Geist Pixel Square', 'Geist Mono', var(--sanjeevani-font-heading);
+  --sanjeevani-font-mono:
     'SFMono-Regular', 'SF Mono', 'Cascadia Code', 'Roboto Mono', ui-monospace, monospace;
   /* The code editor's face: VS Code's default on each platform (Menlo on macOS, Consolas on
      Windows, Droid Sans Mono on Linux), each name missing elsewhere so one stack serves all.
      A code font chosen in Settings replaces it (theme-provider.tsx). */
-  --adamant-font-editor: Menlo, Monaco, Consolas, 'Droid Sans Mono', 'Courier New', monospace;
+  --sanjeevani-font-editor: Menlo, Monaco, Consolas, 'Droid Sans Mono', 'Courier New', monospace;
 
   --app-background: var(--background);
   /* Reflect at black so AMOLED also has a distinct ground. */
@@ -979,7 +979,7 @@
 }
 
 /*
- * The keyboard glide. `adamant-native-keyboard` is set on <html> only by the
+ * The keyboard glide. `sanjeevani-native-keyboard` is set on <html> only by the
  * installed app's native keyboard bridge (iOS overlay mode), so this rule is
  * inert everywhere else - a desktop window resize must never animate.
  * Selecting the safe-height utilities by name is deliberate: every
@@ -987,7 +987,7 @@
  * keyboard with one rule instead of each opting in. 250ms against iOS's
  * keyboard curve; the reduced-motion block above still flattens it.
  */
-.adamant-native-keyboard :is(.h-safe-dvh, .min-h-safe-dvh, .h-safe-svh, .min-h-safe-svh) {
+.sanjeevani-native-keyboard :is(.h-safe-dvh, .min-h-safe-dvh, .h-safe-svh, .min-h-safe-svh) {
   transition:
     height 250ms cubic-bezier(0.38, 0.7, 0.125, 1),
     min-height 250ms cubic-bezier(0.38, 0.7, 0.125, 1);
@@ -1002,7 +1002,7 @@
  * `top` alone: the dialog's entrance animation owns transform and opacity, so
  * the two never contend, and a transition never runs on first paint.
  */
-.adamant-native-keyboard .top-safe-center-y {
+.sanjeevani-native-keyboard .top-safe-center-y {
   transition: top 250ms cubic-bezier(0.38, 0.7, 0.125, 1);
 }
 
@@ -1098,10 +1098,10 @@
     50% + (var(--safe-area-inset-left) - var(--safe-area-inset-right)) / 2
   );
 
-  --font-sans: var(--adamant-font-ui);
-  --font-heading: var(--adamant-font-heading);
-  --font-pixel: var(--adamant-font-pixel);
-  --font-mono: var(--adamant-font-mono);
+  --font-sans: var(--sanjeevani-font-ui);
+  --font-heading: var(--sanjeevani-font-heading);
+  --font-pixel: var(--sanjeevani-font-pixel);
+  --font-mono: var(--sanjeevani-font-mono);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 
   --text-micro: 0.625rem;

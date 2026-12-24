@@ -15,7 +15,7 @@ const heal = (runId: string, status: string, updatedAt: string) => ({
   status,
   createdAt: '2026-11-10T08:00:00.000Z',
   updatedAt,
-  title: `adamant · ${runId}`,
+  title: `sanjeevani · ${runId}`,
 })
 
 function directory(entries: ReturnType<typeof heal>[]) {

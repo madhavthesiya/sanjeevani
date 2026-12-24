@@ -23,7 +23,7 @@ importers:
 
   packages/pkg-b:
     dependencies:
-      '@adamant/pkg-a':
+      '@sanjeevani/pkg-a':
         specifier: workspace:*
         version: link:../pkg-a
       lodash:

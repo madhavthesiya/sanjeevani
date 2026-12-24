@@ -11,10 +11,10 @@ import {
 } from 'drizzle-orm/pg-core'
 
 /**
- * Adamant user account.
+ * Sanjeevani user account.
  *
  * Authentication providers are stored separately in user_identities so that
- * one Adamant user can be linked to multiple providers.
+ * one Sanjeevani user can be linked to multiple providers.
  */
 export const users = pgTable(
   'users',
@@ -53,7 +53,7 @@ export const users = pgTable(
 )
 
 /**
- * OAuth identities linked to an Adamant user.
+ * OAuth identities linked to an Sanjeevani user.
  *
  * We store only the provider identity, never OAuth access or refresh tokens.
  * A provider identity is unique by (provider, provider_user_id).

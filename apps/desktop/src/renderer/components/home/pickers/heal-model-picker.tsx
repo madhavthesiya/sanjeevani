@@ -10,7 +10,7 @@ import {
   type HealModelChoice,
   type HealProvider,
   type HealProviderCatalog,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { openSettingsSection } from '@/components/home/data/composer-options'
 import { HarnessModelPickerItem } from '@/components/home/pickers/harness-model-picker-item'
 import {

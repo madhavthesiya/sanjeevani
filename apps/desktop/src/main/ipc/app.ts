@@ -9,7 +9,7 @@ import {
   PROVIDER_IDS,
   type AppInfo,
   type ResourceUsage,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import * as api from '../api-client'
 import { savedAppIcon, setAppIcon } from '../app-icon'
 import { requireAppIconId } from '../app-icon-id.mjs'

@@ -41,14 +41,14 @@ describe('redactText: token shapes', () => {
     const names = [
       'GITHUB_WEBHOOK_SECRET',
       'GITHUB_APP_PRIVATE_KEY',
-      'ADAMANT_GIT_TOKEN',
-      'ADAMANT_SESSION',
+      'SANJEEVANI_GIT_TOKEN',
+      'SANJEEVANI_SESSION',
       'OPENROUTER_API_KEY',
       'ANTHROPIC_API_KEY',
       'OPENAI_API_KEY',
       'CURSOR_API_KEY',
       'CLAUDE_CODE_OAUTH_TOKEN',
-      'ADAMANT_CODEX_ACCESS_TOKEN',
+      'SANJEEVANI_CODEX_ACCESS_TOKEN',
       'AWS_SECRET_ACCESS_KEY',
     ]
     for (const name of names) {

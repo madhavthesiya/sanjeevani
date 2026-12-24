@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { type ProviderId } from '@adamant/desktop-contract'
+import { type ProviderId } from '@sanjeevani/desktop-contract'
 import { openSettingsSection } from '@/components/home/data/composer-options'
 import { HarnessModelPickerPanel } from '@/components/home/pickers/harness-model-picker-panel'
 import {

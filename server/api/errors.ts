@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { PUBLIC_ERROR_MESSAGES, PublicError, codeForStatus } from '@adamant/contract'
+import { PUBLIC_ERROR_MESSAGES, PublicError, codeForStatus } from '@sanjeevani/contract'
 import { type Hono } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import { redactText } from '../agent/recorder.ts'

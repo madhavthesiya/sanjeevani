@@ -3,7 +3,7 @@ import {
   type CodeVulnerabilityRepair,
   type ConflictRepair,
   type VulnerabilityRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { and, desc, eq, ne, sql } from 'drizzle-orm'
 import {
   auditEvents,
@@ -107,7 +107,7 @@ function mergedHeadMatches(
   if (!expected.headSha) return false
   return (
     merged.headSha.toLowerCase() === expected.headSha.toLowerCase() &&
-    merged.headRef === `adamant/${runId}` &&
+    merged.headRef === `sanjeevani/${runId}` &&
     merged.headRepoFullName.toLowerCase() === `${expected.owner}/${expected.name}`.toLowerCase()
   )
 }
@@ -140,7 +140,7 @@ export interface WebhookStore {
   workflowPathFor(runId: string): Promise<string | null>
   /**
    * Idempotent. A merge of our PR confirms the run only when GitHub's head is the tested
-   * commit on `adamant/{runId}` in this repository. A mismatch does not change the run.
+   * commit on `sanjeevani/{runId}` in this repository. A mismatch does not change the run.
    * Returns whether the run is now `succeeded`.
    */
   markRunSucceeded(runId: string, merged: MergedPullRequestHead): Promise<boolean>
@@ -334,7 +334,7 @@ export function createPostgresWebhookStore(db: Db): WebhookStore {
             id: input.runId,
             repositoryId: input.repositoryId,
             sourceSha: input.sourceSha,
-            targetBranch: `adamant/${input.runId}`,
+            targetBranch: `sanjeevani/${input.runId}`,
             idempotencyKey: input.idempotencyKey,
             status: 'queued',
             kind: input.idempotencyKey.startsWith('conflict:')

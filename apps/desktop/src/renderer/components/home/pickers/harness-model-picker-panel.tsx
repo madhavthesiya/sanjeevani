@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Settings } from 'lucide-react'
-import { type ProviderId } from '@adamant/desktop-contract'
+import { type ProviderId } from '@sanjeevani/desktop-contract'
 import { useFocusComposerEditor } from '@/components/home/composer/composer-focus-context'
 import { HarnessModelPickerItem } from '@/components/home/pickers/harness-model-picker-item'
 import {

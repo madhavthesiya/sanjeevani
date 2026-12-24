@@ -23,7 +23,7 @@ import {
 import { useSettingsQuery, useSettingsSetAutoMergeMutation } from '@/hooks/api/use-settings'
 
 /**
- * The Merge mode pill: whether Adamant merges the pull request it opens. It reads and writes
+ * The Merge mode pill: whether Sanjeevani merges the pull request it opens. It reads and writes
  * the same account setting as Settings ▸ Merge mode, so it applies to every heal, not only the
  * one about to start.
  */

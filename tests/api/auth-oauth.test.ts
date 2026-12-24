@@ -55,7 +55,7 @@ function callback(
   cookie: { provider: Provider; state: string } | undefined,
 ) {
   return app.request(`/${provider}/callback?${new URLSearchParams(query).toString()}`, {
-    headers: cookie ? { Cookie: `adamant_oauth_${cookie.provider}_state=${cookie.state}` } : {},
+    headers: cookie ? { Cookie: `sanjeevani_oauth_${cookie.provider}_state=${cookie.state}` } : {},
   })
 }
 
@@ -140,7 +140,7 @@ describe('OAuth authorize redirect', () => {
       fake.rows(oauthStates).map((row) => [row.state, row.provider]),
       [[state, 'google']],
     )
-    assert.match(cookieValue(response, 'adamant_oauth_google_state') ?? '', /^[\w-]{43}$/)
+    assert.match(cookieValue(response, 'sanjeevani_oauth_google_state') ?? '', /^[\w-]{43}$/)
   })
 
   it('has no redirect parameter to abuse: the target is always the provider', async () => {
@@ -354,7 +354,7 @@ describe('OAuth callback state', () => {
     const response = await signIn(app, 'github')
     const cleared = response.headers
       .getSetCookie()
-      .find((cookie) => cookie.startsWith('adamant_oauth_github_state='))
+      .find((cookie) => cookie.startsWith('sanjeevani_oauth_github_state='))
 
     assert.match(cleared ?? '', /Max-Age=0/i)
     assert.match(cleared ?? '', /Path=\/auth\/github\/callback/i)
@@ -410,7 +410,7 @@ describe('OAuth callback failures', () => {
     assert.equal(body.includes('script'), false)
     assert.equal(provider.calls.length, 0)
     assert.deepEqual(fake.rows(oauthStates), [])
-    assert.equal(cookieValue(response, 'adamant_session'), undefined)
+    assert.equal(cookieValue(response, 'sanjeevani_session'), undefined)
   })
 
   it('refuses a declined callback that is not bound to this browser', async () => {
@@ -483,7 +483,7 @@ describe('OAuth callback failures', () => {
 
       assert.equal(response.status, 502)
       assert.deepEqual(JSON.parse(body), { error: 'OAuth authentication failed' })
-      assert.equal(cookieValue(response, 'adamant_session'), undefined)
+      assert.equal(cookieValue(response, 'sanjeevani_session'), undefined)
       assert.equal(fake.rows(sessions).length, 0)
       assertNoSecrets(body)
       assertNoSecrets(logs())
@@ -541,7 +541,7 @@ describe('OAuth identities', () => {
       const { fake, app } = setUp(provider)
 
       const response = await signIn(app, 'github')
-      const token = cookieValue(response, 'adamant_session') ?? ''
+      const token = cookieValue(response, 'sanjeevani_session') ?? ''
       const me = await app.request('/me', { headers: { Authorization: `Bearer ${token}` } })
 
       assert.equal(response.status, 200)
@@ -587,7 +587,7 @@ describe('OAuth identities', () => {
       }),
     )
 
-    const token = cookieValue(await signIn(app, 'github'), 'adamant_session') ?? ''
+    const token = cookieValue(await signIn(app, 'github'), 'sanjeevani_session') ?? ''
     const me = await app.request('/me', { headers: { Authorization: `Bearer ${token}` } })
     const body = (await me.json()) as { user: { name: string; username: string; email: string } }
 
@@ -645,8 +645,8 @@ describe('OAuth identities', () => {
 
     assert.equal(response.status, 409)
     const { error } = (await response.json()) as { error: string }
-    assert.match(error, /belongs to another Adamant account/)
-    assert.equal(cookieValue(response, 'adamant_session'), undefined)
+    assert.match(error, /belongs to another Sanjeevani account/)
+    assert.equal(cookieValue(response, 'sanjeevani_session'), undefined)
     assert.equal(fake.rows(sessions).length, 0)
     assert.equal(fake.rows(userIdentities).length, 1)
   })
@@ -657,8 +657,8 @@ describe('OAuth identities', () => {
     const response = await signIn(app, 'github')
     const cookie = response.headers
       .getSetCookie()
-      .find((value) => value.startsWith('adamant_session='))
-    const token = cookieValue(response, 'adamant_session') ?? ''
+      .find((value) => value.startsWith('sanjeevani_session='))
+    const token = cookieValue(response, 'sanjeevani_session') ?? ''
     const body = await response.text()
 
     assert.equal(response.status, 200)

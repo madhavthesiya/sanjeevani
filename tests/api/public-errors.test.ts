@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { Hono } from 'hono'
-import { codeForStatus, PublicError, publicMessage, scrubEndpoints } from '@adamant/contract'
+import { codeForStatus, PublicError, publicMessage, scrubEndpoints } from '@sanjeevani/contract'
 import { finalRunReason, publicRunReason } from '../../server/agent/public-errors.ts'
 import { installErrorHandlers } from '../../server/api/errors.ts'
 import { GitHubApiError } from '../../server/worker/github.ts'
@@ -10,8 +10,8 @@ describe('public errors: what a message may say', () => {
   it('takes our endpoints out of text bound for a person', () => {
     const cases: [string, string, boolean][] = [
       [
-        "Can't reach the Adamant API at http://localhost:8787. Try again.",
-        "Can't reach the Adamant API at a service. Try again.",
+        "Can't reach the Sanjeevani API at http://localhost:8787. Try again.",
+        "Can't reach the Sanjeevani API at a service. Try again.",
         false,
       ],
       [
@@ -26,9 +26,9 @@ describe('public errors: what a message may say', () => {
       ],
       ['connect ECONNREFUSED 127.0.0.1:5432', 'connect ECONNREFUSED a service', true],
       ['getaddrinfo ENOTFOUND api.github.com', 'getaddrinfo ENOTFOUND a service', true],
-      ['postgres://adamant:pw@db.internal:5432/adamant refused', 'a service refused', true],
+      ['postgres://sanjeevani:pw@db.internal:5432/sanjeevani refused', 'a service refused', true],
       [
-        'ENOENT: no such file, open /tmp/adamant-workspaces/run-1/.git/config',
+        'ENOENT: no such file, open /tmp/sanjeevani-workspaces/run-1/.git/config',
         'ENOENT: no such file, open a path',
         true,
       ],
@@ -90,7 +90,7 @@ describe('public errors: what a heal’s timeline says', () => {
     })
     assert.equal(
       publicRunReason(pg),
-      "Adamant's database was unavailable. The heal will try again.",
+      "Sanjeevani's database was unavailable. The heal will try again.",
     )
     const network = Object.assign(new Error('connect ECONNREFUSED 10.0.0.4:443'), {
       code: 'ECONNREFUSED',
@@ -106,7 +106,7 @@ describe('public errors: what a heal’s timeline says', () => {
     assert.equal(
       publicRunReason(
         new Error(
-          'Sandbox could not write /var/adamant/workspaces/run-9/out to https://cache.internal/x',
+          'Sandbox could not write /var/sanjeevani/workspaces/run-9/out to https://cache.internal/x',
         ),
       ),
       'Sandbox could not write a path to a service',

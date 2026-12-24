@@ -17,12 +17,12 @@ import {
  */
 export function webhookProblems(webhook: AppWebhook, env = process.env): string[] {
   const problems: string[] = []
-  const forwarded = env.ADAMANT_WEBHOOK_PROXY_URL?.trim().replace(/^"|"$/g, '')
+  const forwarded = env.SANJEEVANI_WEBHOOK_PROXY_URL?.trim().replace(/^"|"$/g, '')
   if (!webhook.url) {
     problems.push('The GitHub App has no webhook URL; heals start only from the minute sync.')
   } else if (forwarded && webhook.url !== forwarded) {
     problems.push(
-      `The GitHub App sends webhooks to ${webhook.url}, but this machine forwards ${forwarded}. Set ADAMANT_WEBHOOK_PROXY_URL to the App's URL, or point the App's webhook at this channel.`,
+      `The GitHub App sends webhooks to ${webhook.url}, but this machine forwards ${forwarded}. Set SANJEEVANI_WEBHOOK_PROXY_URL to the App's URL, or point the App's webhook at this channel.`,
     )
   }
   if (!webhook.hasSecret) {
@@ -63,7 +63,7 @@ function missing(granted: Readonly<Record<string, string>>) {
 }
 
 /**
- * Minimal repository/installation permissions required for Adamant's supported workflows
+ * Minimal repository/installation permissions required for Sanjeevani's supported workflows
  * (`US-01` GitHub App permission audit). `metadata: 'read'` is implicitly granted by GitHub.
  */
 export const GITHUB_APP_LEAST_PRIVILEGE_PERMISSIONS: Readonly<Record<string, 'read' | 'write'>> = {
@@ -74,7 +74,7 @@ export const GITHUB_APP_LEAST_PRIVILEGE_PERMISSIONS: Readonly<Record<string, 're
 }
 
 export const GITHUB_APP_PERMISSION_JUSTIFICATIONS: Readonly<Record<string, string>> = {
-  contents: 'Read source trees, push bounded adamant/* repair branches, and merge approved PRs.',
+  contents: 'Read source trees, push bounded sanjeevani/* repair branches, and merge approved PRs.',
   pull_requests: 'Open, inspect, reconcile, and close repair PRs on bound repositories.',
   actions: 'Read failed workflow run steps and job logs for failure reproduction.',
   metadata: 'Implicit read access to repository default branch, archived status, and identity.',
@@ -188,10 +188,10 @@ function isDirectRun() {
 if (isDirectRun()) {
   appProblems()
     .then((problems) => {
-      for (const problem of problems) console.error(`adamant: ${problem}`)
+      for (const problem of problems) console.error(`sanjeevani: ${problem}`)
     })
     .catch((error: unknown) => {
       const message = error instanceof Error ? error.message : String(error)
-      console.error(`adamant: could not read the GitHub App's webhook settings: ${message}`)
+      console.error(`sanjeevani: could not read the GitHub App's webhook settings: ${message}`)
     })
 }

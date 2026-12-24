@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { RunUsageSummarySchema } from '@adamant/contract'
+import { RunUsageSummarySchema } from '@sanjeevani/contract'
 import { buildModelTelemetry } from '../../server/api/services/run-observability.ts'
 
 describe('E8 US-05 — Model Telemetry & Pricing Honesty', () => {

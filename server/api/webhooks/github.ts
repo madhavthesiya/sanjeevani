@@ -56,7 +56,7 @@ export function createGithubWebhookRoute(service?: WebhookService) {
       return c.json({ error: 'Invalid or missing delivery ID' }, 400)
     }
     // GitHub always names the event. Without it the delivery would be stored
-    // with an empty `event_type` and shown to `adamant watch` as `webhook:`.
+    // with an empty `event_type` and shown to `sanjeevani watch` as `webhook:`.
     if (!event || !SAFE_EVENT_NAME.test(event)) {
       return c.json({ error: 'Invalid or missing event name' }, 400)
     }

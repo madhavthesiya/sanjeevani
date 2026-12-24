@@ -61,5 +61,5 @@ export function writeDecision(facts: {
  * stays on one filesystem and is atomic, and hidden, so a watcher or a tree rarely shows it.
  */
 export function temporarySiblingName(name: string, nonce: string): string {
-  return `.${name}.adamant-${nonce}.tmp`
+  return `.${name}.sanjeevani-${nonce}.tmp`
 }

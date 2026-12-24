@@ -8,7 +8,7 @@ import { readBrowserLocalSettings, seedLocalSettings } from '@/lib/persist/local
  * then is the app (and every store with it) imported.
  */
 async function boot(): Promise<void> {
-  // Outside Electron, the same AdamantApi talks to the hosted API (and a local host when open).
+  // Outside Electron, the same SanjeevaniApi talks to the hosted API (and a local host when open).
   installWebBridge()
   const bridge = desktopBridge()
   let snapshot: Record<string, string> = {}
@@ -17,7 +17,7 @@ async function boot(): Promise<void> {
       snapshot = await bridge.getLocalSettings()
     } catch (error) {
       // A missing or unreadable settings file must not stop the window; defaults apply.
-      console.error('[adamant] could not read local settings', error)
+      console.error('[sanjeevani] could not read local settings', error)
     }
   } else {
     snapshot = readBrowserLocalSettings()

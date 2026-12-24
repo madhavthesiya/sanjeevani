@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { type HealModelChoice } from '@adamant/desktop-contract'
+import { type HealModelChoice } from '@sanjeevani/desktop-contract'
 import { HealModelPicker } from '@/components/home/pickers/heal-model-picker'
 import { withPrimaryChoice } from '@/hooks/api/use-repository-policy'
 import { useProviderSettingsStore } from '@/stores/providers/provider-settings-store'

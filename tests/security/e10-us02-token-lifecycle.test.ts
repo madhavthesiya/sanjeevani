@@ -124,8 +124,8 @@ describe('E10 US-02 — Token lifecycle, revocation, expiry & exposure boundary'
     // Bad explicit header must NOT fall back to a valid cookie.
     const fallbackAttempt = await app.request('/whoami', {
       headers: {
-        ADAMANT_SESSION: 'bad token with spaces!',
-        Cookie: 'adamant_session=valid_session_token_value_123',
+        SANJEEVANI_SESSION: 'bad token with spaces!',
+        Cookie: 'sanjeevani_session=valid_session_token_value_123',
       },
     })
     assert.equal(fallbackAttempt.status, 401)

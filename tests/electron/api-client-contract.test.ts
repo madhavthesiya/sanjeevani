@@ -341,7 +341,7 @@ describe('API client: GitHub App install', () => {
   })
 
   it('opens only a GitHub Apps install page', async (t) => {
-    const good = 'https://github.com/apps/adamant-dev/installations/new'
+    const good = 'https://github.com/apps/sanjeevani-dev/installations/new'
     const { api, opened } = await load(t, [
       () => ok({ url: good }),
       () => ok({ url: good }),
@@ -349,7 +349,7 @@ describe('API client: GitHub App install', () => {
     ])
     assert.deepEqual(await api.getGithubInstall(), {
       available: true,
-      appSlug: 'adamant-dev',
+      appSlug: 'sanjeevani-dev',
       reason: null,
     })
     await api.openGithubInstall()

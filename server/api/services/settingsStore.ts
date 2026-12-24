@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm'
-import { type UserSettings } from '@adamant/contract'
+import { type UserSettings } from '@sanjeevani/contract'
 import { users, type Db } from '../../db/client.ts'
 
 /** The signed-in user's settings. Null when the session's user no longer exists. */

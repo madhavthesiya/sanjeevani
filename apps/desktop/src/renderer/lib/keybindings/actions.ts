@@ -223,7 +223,7 @@ export const ACTION_META: Readonly<Record<ActionId, ActionMeta>> = {
     secondaryTerminalPolicy: undefined,
     desktopOnly: true,
   },
-  // Adamant has no other sidebar, so the strip takes mod+b, the chord a sidebar toggle is
+  // Sanjeevani has no other sidebar, so the strip takes mod+b, the chord a sidebar toggle is
   // expected on.
   'app.tabs.vertical.collapse': {
     id: 'app.tabs.vertical.collapse',
@@ -350,7 +350,7 @@ export const ACTION_META: Readonly<Record<ActionId, ActionMeta>> = {
     secondaryTerminalPolicy: undefined,
     desktopOnly: false,
   },
-  // Adamant's own. Unbound by default: signing out by accident costs a device-flow round trip.
+  // Sanjeevani's own. Unbound by default: signing out by accident costs a device-flow round trip.
   'app.sign-out': {
     id: 'app.sign-out',
     label: 'Sign out',
@@ -557,7 +557,7 @@ export const ACTION_META: Readonly<Record<ActionId, ActionMeta>> = {
  * installed mobile app, where its handler is never registered. One that
  * cannot is bound to nothing, whatever a profile stored for it: it matches no
  * key, reserves no chord, conflicts with no rebind and has no Settings row.
- * The stored chord itself is kept. (Adamant is desktop only, so today every
+ * The stored chord itself is kept. (Sanjeevani is desktop only, so today every
  * action is available; the gate stays for the callers that check it.)
  */
 export function isActionAvailable(id: ActionId): boolean {

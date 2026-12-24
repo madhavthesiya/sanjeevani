@@ -22,7 +22,7 @@ export const editorChrome: Extension = EditorView.theme({
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': {
     // VS Code's defaults: its platform face, a line 1.5 times the size, no ligatures.
-    fontFamily: 'var(--adamant-font-editor)',
+    fontFamily: 'var(--sanjeevani-font-editor)',
     fontVariantLigatures: 'none',
     lineHeight: '1.5',
     overscrollBehavior: 'contain',

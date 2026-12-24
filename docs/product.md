@@ -5,7 +5,7 @@
 > retained hosted CI-healing compatibility system and its historical roadmap.
 > Docker deployment files have been removed; the desktop uses a local SQLite host.
 
-When CI goes red, Adamant proves a fix in a sandbox, opens a PR, and **merges
+When CI goes red, Sanjeevani proves a fix in a sandbox, opens a PR, and **merges
 that PR**. It targets TypeScript repositories on GitHub Actions.
 
 You use it in two places:
@@ -50,7 +50,7 @@ accepts authenticated repair requests and exposes runs and activity to API clien
 
 ## Rules
 
-- Push only `refs/heads/adamant/{run_id}`. No force-push. No push to `main`.
+- Push only `refs/heads/sanjeevani/{run_id}`. No force-push. No push to `main`.
 - Merge **only** the PR this run opened, after `sandbox_results.verdict = pass`.
 - Allowlisted tools, logged with `run_id`. Unknown tools fail closed.
 - Do not weaken tests. Infra / secrets / flakes: report and stop.
@@ -60,7 +60,7 @@ PR body: **cause**, **evidence**, **fix**, **verified**, **not checked**.
 ## Later
 
 Electron Heal / inbox / OAuth, HITL before merge, agent-on-your-checkout,
-fingerprints, `.adamant.yml`.
+fingerprints, `.sanjeevani.yml`.
 
 | When  | Ships                                                       |
 | ----- | ----------------------------------------------------------- |

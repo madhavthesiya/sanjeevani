@@ -43,13 +43,13 @@ import { type GitProvider } from '../../server/agent/deps.ts'
  * E6-AUD-04: Genuine PostgreSQL integration suite for US-10 (`createPostgresRunApiStore`)
  * and cross-milestone US-08/US-10 safety (`E6-AUD-01`, `E6-AUD-02`, `E6-AUD-03`, `E6-AUD-06`).
  *
- * Skips cleanly when `ADAMANT_TEST_DATABASE_URL` is unset (e.g. local Windows dev).
+ * Skips cleanly when `SANJEEVANI_TEST_DATABASE_URL` is unset (e.g. local Windows dev).
  */
-const url = process.env.ADAMANT_TEST_DATABASE_URL
+const url = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 describe(
   'US-10 run supervision & recovery on Postgres (E6-AUD-04)',
-  { skip: url ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: url ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []
@@ -304,7 +304,7 @@ describe(
       const staleEsc = await route.request(`/${r1.run.id}/escalate`, {
         method: 'POST',
         headers: {
-          ADAMANT_SESSION: 'tok',
+          SANJEEVANI_SESSION: 'tok',
           'content-type': 'application/json',
           'if-match': '99',
         },
@@ -315,7 +315,7 @@ describe(
       const okEsc = await route.request(`/${r1.run.id}/escalate`, {
         method: 'POST',
         headers: {
-          ADAMANT_SESSION: 'tok',
+          SANJEEVANI_SESSION: 'tok',
           'content-type': 'application/json',
           'if-match': String(detail.run.version),
         },
@@ -359,7 +359,7 @@ describe(
           repositoryId: repo.id,
           createdByUserId: null,
           sourceSha: 'd'.repeat(40),
-          targetBranch: `adamant/webhook-${randomUUID()}`,
+          targetBranch: `sanjeevani/webhook-${randomUUID()}`,
           idempotencyKey: `wh-${randomUUID()}`,
           status: 'queued',
         })
@@ -401,7 +401,7 @@ describe(
           repositoryId: repo.id,
           createdByUserId: creator.id,
           sourceSha: 'e'.repeat(40),
-          targetBranch: `adamant/esc-${randomUUID()}`,
+          targetBranch: `sanjeevani/esc-${randomUUID()}`,
           idempotencyKey: `esc-pg-${randomUUID()}`,
           status: 'queued',
           execution: 'worker',
@@ -459,7 +459,7 @@ describe(
           repositoryId: repo.id,
           createdByUserId: creator.id,
           sourceSha: srcSha,
-          targetBranch: `adamant/conflict-${randomUUID()}`,
+          targetBranch: `sanjeevani/conflict-${randomUUID()}`,
           idempotencyKey: `conflict:77:${srcSha}:${tgtSha}`,
           status: 'running',
           kind: 'conflict',
@@ -509,7 +509,7 @@ describe(
           repositoryId: repo.id,
           createdByUserId: creator.id,
           sourceSha: srcSha,
-          targetBranch: `adamant/broken-${randomUUID()}`,
+          targetBranch: `sanjeevani/broken-${randomUUID()}`,
           idempotencyKey: `conflict:missing:${randomUUID()}`,
           status: 'failed',
           kind: 'conflict',

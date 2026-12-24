@@ -1,4 +1,4 @@
-import { type CreateWorktreeRequest } from '@adamant/desktop-contract'
+import { type CreateWorktreeRequest } from '@sanjeevani/desktop-contract'
 
 /**
  * Where a new worktree starts: a new branch from the folder's

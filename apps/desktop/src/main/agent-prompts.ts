@@ -15,7 +15,7 @@ import {
   type AgentPromptTurn,
   type AgentTaskRun,
   type ProviderId,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   AGENT_PROMPT_TASK,
   MAX_PLAN_TASKS,

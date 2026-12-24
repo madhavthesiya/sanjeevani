@@ -66,11 +66,11 @@ describe('focused test command', () => {
 
   it('hands pytest the failing node ids', async () => {
     const command = await focusTestCommand(
-      '.adamant-venv/bin/python -m pytest -q',
+      '.sanjeevani-venv/bin/python -m pytest -q',
       ['tests/test_sum.py::test_add'],
       context(null, ['tests/test_sum.py']),
     )
-    assert.equal(command, ".adamant-venv/bin/python -m pytest -q 'tests/test_sum.py::test_add'")
+    assert.equal(command, ".sanjeevani-venv/bin/python -m pytest -q 'tests/test_sum.py::test_add'")
   })
 
   it('gives up on an unknown runner, an empty list, or nothing usable', async () => {

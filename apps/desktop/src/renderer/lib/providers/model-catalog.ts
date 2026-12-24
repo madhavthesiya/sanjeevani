@@ -4,7 +4,7 @@ import {
   type ProviderEffort,
   type ProviderId,
   type ProviderModel,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { PROVIDER_META } from '@/lib/providers/provider-meta'
 
 /**

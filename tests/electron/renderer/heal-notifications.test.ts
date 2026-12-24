@@ -16,7 +16,7 @@ const {
 
 const ALL_ON = { review: true, failed: true, merged: true }
 const SCOPE = 'live:user-1'
-const heal = (runId: string, status: string) => ({ runId, status, title: `adamant · ${runId}` })
+const heal = (runId: string, status: string) => ({ runId, status, title: `sanjeevani · ${runId}` })
 
 /** A session that has already taken its first reading of these heals. */
 function settled(heals: ReturnType<typeof heal>[]) {
@@ -75,7 +75,7 @@ describe('planHealNotifications', () => {
         runId: 'a',
         kind: 'review',
         title: 'Pull request needs review',
-        body: 'adamant · a is waiting for your review.',
+        body: 'sanjeevani · a is waiting for your review.',
       },
     ])
     assert.equal(plan.record.announced.a, 'review')

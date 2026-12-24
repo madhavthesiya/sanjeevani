@@ -1,6 +1,6 @@
-appId: dev.adamant.app
-productName: Adamant
-copyright: Copyright © 2026 Adamant
+appId: dev.sanjeevani.app
+productName: Sanjeevani
+copyright: Copyright © 2026 Sanjeevani
 
 directories:
   output: release
@@ -46,7 +46,7 @@ mac:
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
-    NSMicrophoneUsageDescription: Adamant uses the microphone for voice input in the chat box.
+    NSMicrophoneUsageDescription: Sanjeevani uses the microphone for voice input in the chat box.
 
 win:
   target:

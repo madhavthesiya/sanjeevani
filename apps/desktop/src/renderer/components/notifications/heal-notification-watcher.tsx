@@ -1,6 +1,6 @@
 import { useCallback, useEffect, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { type NotificationActivation } from '@adamant/desktop-contract'
+import { type NotificationActivation } from '@sanjeevani/desktop-contract'
 import { useSession } from '@/hooks/api/use-auth-status'
 import { useNotificationActivation, useNotificationShowMutation } from '@/hooks/api/use-notify'
 import { useRepositoriesQuery, useRunsQuery } from '@/hooks/api/use-runs'

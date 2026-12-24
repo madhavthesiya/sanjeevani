@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { type ProviderId, type ProviderProfile } from '@adamant/desktop-contract'
+import { type ProviderId, type ProviderProfile } from '@sanjeevani/desktop-contract'
 import {
   Select,
   SelectContent,

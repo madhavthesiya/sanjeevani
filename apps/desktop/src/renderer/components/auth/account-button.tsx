@@ -1,6 +1,6 @@
 import { type ComponentPropsWithRef, type ReactNode } from 'react'
 import { ChevronsUpDown } from 'lucide-react'
-import { type ApiUser } from '@adamant/desktop-contract'
+import { type ApiUser } from '@sanjeevani/desktop-contract'
 import { UserMenu, UserMenuAvatar } from '@/components/auth/user-menu'
 import { API_REACH_FILL, API_REACH_LABEL, useApiReach } from '@/components/auth/user-profile-card'
 import {

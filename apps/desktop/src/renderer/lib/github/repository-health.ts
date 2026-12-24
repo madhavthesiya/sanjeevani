@@ -1,4 +1,4 @@
-import { type RepositoryActivity } from '@adamant/desktop-contract'
+import { type RepositoryActivity } from '@sanjeevani/desktop-contract'
 
 const PERFORMANCE_CHECK =
   /\b(?:perf(?:ormance)?|benchmarks?|lighthouse|latency|bundle(?:size)?|web[ -]vitals)\b/i

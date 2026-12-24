@@ -36,7 +36,7 @@ import {
   rectangularSelection,
 } from '@codemirror/view'
 import { toast } from 'sonner'
-import { type WorkspaceFileContent } from '@adamant/desktop-contract'
+import { type WorkspaceFileContent } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { editorTheme } from '@/lib/editor/editor-theme'
 import { languageLoaderFor } from '@/lib/editor/languages'
@@ -83,7 +83,7 @@ const sessions = new Map<BufferKey, Session>()
 type AskHandler = (prompt: string) => void
 let askHandler: AskHandler | null = null
 
-/** Who receives "Ask Adamant" from an editor: the workspace's agent prompt. */
+/** Who receives "Ask Sanjeevani" from an editor: the workspace's agent prompt. */
 export function setEditorAskHandler(handler: AskHandler | null): void {
   askHandler = handler
 }

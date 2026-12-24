@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { type AgentApprovalRequest } from '@adamant/desktop-contract'
+import { type AgentApprovalRequest } from '@sanjeevani/desktop-contract'
 import { Button } from '@/components/ui/button'
 
 /** Presents the approval requests sent by the desktop host. */
@@ -7,7 +7,7 @@ export function AgentApprovalHost(): ReactNode {
   const [queue, setQueue] = useState<AgentApprovalRequest[]>([])
   useEffect(
     () =>
-      window.adamant.onAgentApproval((request) => {
+      window.sanjeevani.onAgentApproval((request) => {
         setQueue((current) => [...current, request])
       }),
     [],
@@ -15,7 +15,7 @@ export function AgentApprovalHost(): ReactNode {
   const current = queue[0]
   if (!current) return null
   const answer = (decision: 'allow' | 'deny') => {
-    void window.adamant.respondAgentApproval({ id: current.id, decision })
+    void window.sanjeevani.respondAgentApproval({ id: current.id, decision })
     setQueue((items) => items.filter((item) => item.id !== current.id))
   }
   const title =

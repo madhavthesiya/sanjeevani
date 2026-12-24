@@ -83,7 +83,7 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
   let tempDir: string
 
   before(async () => {
-    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-repro-test-'))
+    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-repro-test-'))
     await fs.chmod(tempDir, 0o755)
   })
 
@@ -705,7 +705,10 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
 
     it('3. generates baseline differential probe using crypto.randomUUID()', () => {
       const source = generateReproHarness(queryContract)
-      assert.match(source, /const baselineId = 'adamant-baseline-404-' \+ crypto\.randomUUID\(\)/)
+      assert.match(
+        source,
+        /const baselineId = 'sanjeevani-baseline-404-' \+ crypto\.randomUUID\(\)/,
+      )
       assert.match(source, /baselineRes = await sendHttpRequest\(baselinePath\)/)
       assert.match(source, /hash: sha256\(body\)/)
     })
@@ -721,9 +724,9 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
       const source = generateReproHarness(queryContract)
       assert.match(
         source,
-        /const canaryPayload = '\.\.\/\.\.\/\.\.\/\.\.\/adamant-canary\/proof\.txt'/,
+        /const canaryPayload = '\.\.\/\.\.\/\.\.\/\.\.\/sanjeevani-canary\/proof\.txt'/,
       )
-      assert.match(source, /CANARY_PATH = "\/adamant-canary\/proof\.txt"/)
+      assert.match(source, /CANARY_PATH = "\/sanjeevani-canary\/proof\.txt"/)
       assert.match(source, /canaryRes\.hash !== baselineRes\.hash/)
       assert.match(source, /canaryRes\.body\.includes\(canaryToken\)/)
       assert.doesNotMatch(source, /canaryRes\.statusCode === 200/)
@@ -846,17 +849,17 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
       // 1. Root workspace
       const fromRoot = calculateCanaryPath(undefined, 'proof-123.txt')
       assert.ok(fromRoot)
-      assert.equal(fromRoot.rawRelative, '../adamant-canary/proof-123.txt')
+      assert.equal(fromRoot.rawRelative, '../sanjeevani-canary/proof-123.txt')
 
       // 2. Single nested folder
       const fromPublic = calculateCanaryPath('public', 'proof-123.txt')
       assert.ok(fromPublic)
-      assert.equal(fromPublic.rawRelative, '../../adamant-canary/proof-123.txt')
+      assert.equal(fromPublic.rawRelative, '../../sanjeevani-canary/proof-123.txt')
 
       // 3. Deeply nested folder
       const fromDeep = calculateCanaryPath('src/assets/files', 'proof-123.txt')
       assert.ok(fromDeep)
-      assert.equal(fromDeep.rawRelative, '../../../../adamant-canary/proof-123.txt')
+      assert.equal(fromDeep.rawRelative, '../../../../sanjeevani-canary/proof-123.txt')
 
       // 4. Escaping or invalid path fails closed
       const escaping = calculateCanaryPath('../../../etc', 'proof-123.txt')
@@ -917,7 +920,7 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
     it('4. supervisor script generator enforces Requirement A (baseline disclosure rejection)', () => {
       const script = generateSupervisorScript(dummyContract, {
         canaryFileName: 'proof-xyz.txt',
-        canaryRelativePayload: '../../adamant-canary/proof-xyz.txt',
+        canaryRelativePayload: '../../sanjeevani-canary/proof-xyz.txt',
         legitimateResource: 'index.html',
         canaryToken: 'canary-secret-123',
       })
@@ -946,7 +949,7 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
     it('4.b supervisor script includes ESM compatibility bridge for .mjs execution', () => {
       const script = generateSupervisorScript(dummyContract, {
         canaryFileName: 'proof-xyz.txt',
-        canaryRelativePayload: '../../adamant-canary/proof-xyz.txt',
+        canaryRelativePayload: '../../sanjeevani-canary/proof-xyz.txt',
         legitimateResource: 'index.html',
         canaryToken: 'canary-secret-123',
       })
@@ -1281,7 +1284,7 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
             assert.strictEqual(opts.readOnlyWorkspace, true)
             assert.ok(
               opts.extraMounts?.some(
-                (m: ExtraMount) => m.containerPath === '/adamant-canary' && m.readonly === true,
+                (m: ExtraMount) => m.containerPath === '/sanjeevani-canary' && m.readonly === true,
               ),
             )
             return {
@@ -1296,7 +1299,7 @@ describe('Worker Reproduction: Route Contract & Probe Harness (Step C.2)', () =>
           }
           if (opts.networkContainer) {
             supervisorJoinedNetwork = true
-            assert.match(opts.networkContainer, /^adamant-app-/)
+            assert.match(opts.networkContainer, /^sanjeevani-app-/)
             assert.strictEqual(opts.command, 'node repro-supervisor.mjs')
             return {
               success: true,
@@ -1775,7 +1778,7 @@ app.listen(3000);`,
         securityStore: {
           markFindingStatus: async () => {
             throw new Error(
-              'postgres://user:pass@db.internal:5432/adamant insert into findings failed',
+              'postgres://user:pass@db.internal:5432/sanjeevani insert into findings failed',
             )
           },
         },
@@ -1872,7 +1875,9 @@ app.listen(3000);`,
               )
               supervisorScriptMode = scriptStat.mode & 0o777
             }
-            const canaryMount = opts.extraMounts?.find((m) => m.containerPath === '/adamant-canary')
+            const canaryMount = opts.extraMounts?.find(
+              (m) => m.containerPath === '/sanjeevani-canary',
+            )
             if (canaryMount) {
               const canDirStat = await fs.stat(canaryMount.hostPath)
               canaryDirMode = canDirStat.mode & 0o777
@@ -2765,7 +2770,7 @@ app.listen(3000);`,
         }
       }
       liveDocker = new DockerSandbox({
-        daemonWaitMs: process.env.ADAMANT_REQUIRE_DOCKER === '1' ? 15_000 : 0,
+        daemonWaitMs: process.env.SANJEEVANI_REQUIRE_DOCKER === '1' ? 15_000 : 0,
       })
       const unavail = await liveDocker.unavailable()
       if (!unavail) {
@@ -2795,7 +2800,7 @@ app.listen(3000);`,
         },
         {
           canaryFileName: 'proof-syntax-check.txt',
-          canaryRelativePayload: '../../adamant-canary/proof-syntax-check.txt',
+          canaryRelativePayload: '../../sanjeevani-canary/proof-syntax-check.txt',
           legitimateResource: 'index.html',
           canaryToken: 'canary-token-syntax-check',
         },

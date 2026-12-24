@@ -4,7 +4,7 @@ import {
   IpcChannel,
   type WorkspaceFilesChange,
   type WorkspaceWatchResult,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { ChangeBatch, classifyChange } from './workspace-watch-rules.mjs'
 import { forgetFolderListing, resolveFolder } from './workspace-files'
 

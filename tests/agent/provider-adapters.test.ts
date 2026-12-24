@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { PROVIDER_BINARIES, PROVIDER_IDS } from '@adamant/contract'
+import { PROVIDER_BINARIES, PROVIDER_IDS } from '@sanjeevani/contract'
 import { readCliEvents } from '../../server/agent/providers/cli-events.ts'
 import { PROVIDER_ADAPTERS } from '../../server/agent/providers/registry.ts'
 

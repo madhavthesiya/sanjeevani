@@ -1,7 +1,7 @@
 import { ipcRenderer } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type CommitDetail,
   type ConflictResolution,
   type ConflictSettingsStatus,
@@ -12,10 +12,10 @@ import {
   type PullRequestDetail,
   type RepositoryActivity,
   type RepositoryFolder,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const githubApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'getRepositoryHealSettings'
   | 'setRepositoryHealSettings'
   | 'listRepositoryHealSettings'

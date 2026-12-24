@@ -4,7 +4,7 @@ import {
   type HealModelSettings,
   type VulnerabilityRepair,
   type CodeVulnerabilityRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { asc, and, desc, eq, lt, ne, or, sql } from 'drizzle-orm'
 import { carriedPrevious } from '../agent/repeated-diff.ts'
 import { NO_CANDIDATE_HASH, redactText } from '../agent/recorder.ts'
@@ -180,13 +180,13 @@ export type RunStore = {
   ) => Promise<boolean>
   /**
    * Whether this run may merge its own PR. The terminal's approval mode decides: the
-   * mode of whoever started the run with /trigger, else of the Adamant user signed in
+   * mode of whoever started the run with /trigger, else of the Sanjeevani user signed in
    * with the GitHub account that owns the repository. With neither (an organization's
    * repository, or an owner who never signed in) it merges, as the product does.
    */
   autoMerge: (runId: string) => Promise<boolean>
   /**
-   * The Adamant user a run is for, by the same rule: whoever started it, else the user signed in
+   * The Sanjeevani user a run is for, by the same rule: whoever started it, else the user signed in
    * with the GitHub account that owns or installed the repository. Null when there is none.
    */
   runOwner: (runId: string) => Promise<string | null>
@@ -790,8 +790,8 @@ export function createRunStore(db: Db): RunStore {
       }
     },
 
-    // Status changes are audited in the same transaction, so `adamant watch`
-    // and `adamant run` show a run start and end even when the graph never
+    // Status changes are audited in the same transaction, so `sanjeevani watch`
+    // and `sanjeevani run` show a run start and end even when the graph never
     // reaches a tool (a missing key, an unreachable installation).
     markRunning(runId, retry, workerId) {
       if (workerId) {
@@ -1470,7 +1470,7 @@ export async function claimForMerge(db: Db, runId: string): Promise<HitlMergeInp
       name: run.name,
       installationId: String(run.installationId),
       prNumber: pub.prNumber,
-      headRef: `adamant/${runId}`,
+      headRef: `sanjeevani/${runId}`,
       headSha: pub.headSha,
       candidateHash: approval.candidateHash,
       baseSha: approval.baseSha,
@@ -1601,7 +1601,7 @@ export async function recoverPublishingRun(db: Db, runId: string): Promise<HitlM
     name: run.name,
     installationId: String(run.installationId),
     prNumber: pub.prNumber,
-    headRef: `adamant/${runId}`,
+    headRef: `sanjeevani/${runId}`,
     headSha: pub.headSha,
     candidateHash: approval.candidateHash,
     baseSha: approval.baseSha,

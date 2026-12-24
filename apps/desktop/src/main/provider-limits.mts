@@ -6,7 +6,7 @@ import {
   launchPlan,
   runInBackground,
 } from '../../../../server/shared/process.ts'
-import type { ProviderUsageWindow } from '@adamant/desktop-contract'
+import type { ProviderUsageWindow } from '@sanjeevani/desktop-contract'
 import {
   claudeWindowsFromUsageText,
   codexLimitsFromRateLimits,
@@ -167,7 +167,7 @@ function readCodex(binary: string, env: NodeJS.ProcessEnv): Promise<LiveLimits |
     send({
       id: 1,
       method: 'initialize',
-      params: { clientInfo: { name: 'adamant-usage', version: '1' } },
+      params: { clientInfo: { name: 'sanjeevani-usage', version: '1' } },
     })
   })
 }

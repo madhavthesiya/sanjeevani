@@ -2,7 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import axe from 'axe-core'
 import { describe, expect, it, vi } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { HealSurface } from '@/components/heals/heal-surface'
 import { HealChangesPane } from '@/components/heals/panes/changes-pane'
 import { HealPullRequestPane } from '@/components/heals/panes/pull-request-pane'
@@ -28,7 +28,7 @@ const sampleWalkthroughDetail: ApiRunDetail = {
     id: 'run-walk-e11',
     repositoryId: 'repo-1',
     sourceSha: 'deadbeef1234567890abcdef1234567890abcdef',
-    targetBranch: 'adamant/run-walk-e11',
+    targetBranch: 'sanjeevani/run-walk-e11',
     status: 'awaiting_hitl',
     kind: 'security',
     version: 3,
@@ -42,7 +42,7 @@ const sampleWalkthroughDetail: ApiRunDetail = {
       id: 'ev-1',
       runId: 'run-walk-e11',
       eventType: 'run.pr_opened',
-      payload: { prNumber: 120, prUrl: 'https://github.com/vaishcodescape/adamant/pull/120' },
+      payload: { prNumber: 120, prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/120' },
       actorUserId: null,
       createdAt: '2026-11-30T10:04:30.000Z',
     },
@@ -101,7 +101,7 @@ const sampleWalkthroughDetail: ApiRunDetail = {
   ],
   prPublication: {
     number: 120,
-    url: 'https://github.com/vaishcodescape/adamant/pull/120',
+    url: 'https://github.com/vaishcodescape/sanjeevani/pull/120',
     headSha: 'cafe88889999',
     body: '## Summary\nFixes path traversal safely.',
   },
@@ -134,13 +134,13 @@ const sampleWalkthroughDetail: ApiRunDetail = {
       failureSummary: null,
     },
     gitPublication: {
-      branch: 'adamant/run-walk-e11',
+      branch: 'sanjeevani/run-walk-e11',
       patchApplied: true,
       commitCreated: true,
       pushedHeadSha: 'cafe88889999',
       remoteReconciled: true,
       prNumber: 120,
-      prUrl: 'https://github.com/vaishcodescape/adamant/pull/120',
+      prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/120',
       operations: ['commit', 'push', 'pr'],
       failures: [],
     },
@@ -175,7 +175,7 @@ describe('GUI: E11 US-08 Automated 7-Stage Reviewer Walkthrough & WCAG Accessibi
       bridge: {
         getAuthStatus: vi.fn(async () => signedInUser),
         listRepositories: vi.fn(async () => [
-          { id: 'repo-1', owner: 'vaishcodescape', name: 'adamant', defaultBranch: 'main' },
+          { id: 'repo-1', owner: 'vaishcodescape', name: 'sanjeevani', defaultBranch: 'main' },
         ]),
         getRun: vi.fn(async () => sampleWalkthroughDetail),
         hitlDecision,
@@ -238,14 +238,14 @@ describe('GUI: E11 US-08 Automated 7-Stage Reviewer Walkthrough & WCAG Accessibi
   it('passes WCAG 2.1 Level A/AA accessibility checks across populated E11 reviewer surfaces', async () => {
     const packet = buildReviewPacket(sampleWalkthroughDetail, {
       owner: 'vaishcodescape',
-      name: 'adamant',
+      name: 'sanjeevani',
     })
 
     const prView = renderWithProviders(
       <HealPullRequestPane
         publication={sampleWalkthroughDetail.prPublication}
         status={sampleWalkthroughDetail.run.status}
-        repository={{ owner: 'vaishcodescape', name: 'adamant' }}
+        repository={{ owner: 'vaishcodescape', name: 'sanjeevani' }}
         branch={sampleWalkthroughDetail.run.targetBranch}
         packet={packet}
         onOpenPane={vi.fn()}

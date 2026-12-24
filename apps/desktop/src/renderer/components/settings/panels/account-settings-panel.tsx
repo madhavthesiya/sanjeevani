@@ -77,7 +77,7 @@ export function AccountSettingsPanel(): ReactNode {
           />
           <SettingsRow
             row={ACCOUNT.definitions.providers}
-            status="How this account signs in to the Adamant API."
+            status="How this account signs in to the Sanjeevani API."
             control={
               user === null || user.providers.length === 0 ? (
                 <span className="text-ui-sm text-muted-foreground">None</span>
@@ -106,7 +106,7 @@ export function AccountSettingsPanel(): ReactNode {
             status={
               signedIn === null
                 ? 'No session.'
-                : 'Live, through the Adamant API. Its address is in Connection settings.'
+                : 'Live, through the Sanjeevani API. Its address is in Connection settings.'
             }
             control={signedIn === null ? null : <Badge variant="secondary">Live</Badge>}
           />
@@ -174,7 +174,7 @@ export function AccountSettingsPanel(): ReactNode {
         description={
           githubLogin === null
             ? 'This account has no GitHub username, so it cannot be deleted from here.'
-            : `Type your GitHub username, ${githubLogin}, to delete this account. Prompts, model output, usage, and provider keys Adamant stored for it are removed.`
+            : `Type your GitHub username, ${githubLogin}, to delete this account. Prompts, model output, usage, and provider keys Sanjeevani stored for it are removed.`
         }
         cascadeSummary={null}
         actionLabel="Delete account"

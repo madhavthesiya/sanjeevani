@@ -34,7 +34,7 @@ export function StripTabContextMenu(props: {
 /**
  * The inline rename input. Render it only while `item.rename.isEditing`: the
  * caller owns that gate, so a visual that falls back to the label on a null
- * title control never receives an element that renders nothing. No Adamant tab
+ * title control never receives an element that renders nothing. No Sanjeevani tab
  * is renamed today (a heal is titled by its repository and commit), so the gate
  * never opens; the part stays for the surface that will.
  */

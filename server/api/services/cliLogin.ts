@@ -1,6 +1,6 @@
 import { createHash, randomInt } from 'node:crypto'
 
-import { CLI_LOGIN_CODE_ALPHABET } from '@adamant/contract'
+import { CLI_LOGIN_CODE_ALPHABET } from '@sanjeevani/contract'
 import { and, eq, gt, sql } from 'drizzle-orm'
 
 import { type Db } from '../../db/client.ts'

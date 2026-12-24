@@ -8,7 +8,7 @@ import {
   type AgentAccessMode,
   type AgentMode,
   type ProviderId,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { basePersistOptions, localSettingsStorage, persistKey, STORE_KEYS } from '@/lib/persist'
 import {
   DEFAULT_EFFORT,

@@ -4,13 +4,13 @@
  * one for that turn. The other token never reaches the CLI.
  */
 export const CONTROL_ENV = {
-  url: 'ADAMANT_CONTROL_URL',
-  readToken: 'ADAMANT_CONTROL_READ_TOKEN',
-  fullToken: 'ADAMANT_CONTROL_TOKEN',
+  url: 'SANJEEVANI_CONTROL_URL',
+  readToken: 'SANJEEVANI_CONTROL_READ_TOKEN',
+  fullToken: 'SANJEEVANI_CONTROL_TOKEN',
 } as const
 
-export const CONTROL_TOKEN_ENV = 'ADAMANT_MCP_TOKEN'
-export const CONTROL_SERVER_NAME = 'adamant'
+export const CONTROL_TOKEN_ENV = 'SANJEEVANI_MCP_TOKEN'
+export const CONTROL_SERVER_NAME = 'sanjeevani'
 
 const CONTROL_URL = /^http:\/\/(?:127\.0\.0\.1|localhost):\d{1,5}\/mcp$/
 

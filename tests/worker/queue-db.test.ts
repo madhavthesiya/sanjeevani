@@ -10,11 +10,11 @@ import {
 } from '../../server/api/services/jobs.ts'
 import { createDb } from '../../server/db/client.ts'
 
-const url = process.env.ADAMANT_TEST_DATABASE_URL
+const url = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 it(
   'wakes a free worker for a heal while a second GitHub sync waits for the first',
-  { skip: url ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: url ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   async () => {
     const db = createDb(url ?? '')
     const events: WorkerEvents = new EventEmitter()

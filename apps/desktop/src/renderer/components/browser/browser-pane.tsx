@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { type BrowserTab } from '@adamant/desktop-contract'
+import { type BrowserTab } from '@sanjeevani/desktop-contract'
 import { BrowserPaneNotice, BrowserStatus } from '@/components/browser/browser-status'
 import { BrowserToolbar } from '@/components/browser/browser-toolbar'
 import { useBrowserViewPlacement } from '@/components/browser/use-browser-view-placement'
@@ -25,7 +25,7 @@ export function BrowserPane(props: { readonly tabId: string }): ReactNode {
       <BrowserPaneNotice
         testId="browser-unavailable"
         title="The browser runs in the desktop app"
-        detail="Open Adamant's desktop app to look at a page beside your work."
+        detail="Open Sanjeevani's desktop app to look at a page beside your work."
       >
         {null}
       </BrowserPaneNotice>

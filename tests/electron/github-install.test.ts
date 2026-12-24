@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { GithubInstallUrlSchema, GithubOwnerSchema, GithubRepoNameSchema } from '@adamant/contract'
+import {
+  GithubInstallUrlSchema,
+  GithubOwnerSchema,
+  GithubRepoNameSchema,
+} from '@sanjeevani/contract'
 import {
   BadResponseError,
   githubInstallUrl,
@@ -8,24 +12,24 @@ import {
   installationStatus,
 } from '../../apps/desktop/src/main/validate.mts'
 
-const INSTALL = 'https://github.com/apps/adamant-ci/installations/new'
+const INSTALL = 'https://github.com/apps/sanjeevani-ci/installations/new'
 
 describe('githubInstallUrl', () => {
   it('returns the install page and the App slug in it', () => {
-    assert.deepEqual(githubInstallUrl({ url: INSTALL }), { url: INSTALL, appSlug: 'adamant-ci' })
+    assert.deepEqual(githubInstallUrl({ url: INSTALL }), { url: INSTALL, appSlug: 'sanjeevani-ci' })
   })
 
   it('refuses anything that is not the GitHub Apps install page', () => {
     const refused = [
-      'http://github.com/apps/adamant-ci/installations/new',
-      'https://github.com.evil.example/apps/adamant-ci/installations/new',
-      'https://evil.example/https://github.com/apps/adamant-ci/installations/new',
-      'https://github.com/apps/adamant-ci/installations/new?next=https://evil.example',
-      'https://github.com/apps/adamant-ci/installations/new#x',
+      'http://github.com/apps/sanjeevani-ci/installations/new',
+      'https://github.com.evil.example/apps/sanjeevani-ci/installations/new',
+      'https://evil.example/https://github.com/apps/sanjeevani-ci/installations/new',
+      'https://github.com/apps/sanjeevani-ci/installations/new?next=https://evil.example',
+      'https://github.com/apps/sanjeevani-ci/installations/new#x',
       'https://github.com/apps/../login/installations/new',
-      'https://github.com/apps/Adamant/installations/new',
-      'https://user@github.com/apps/adamant-ci/installations/new',
-      'https://github.com/apps/adamant-ci/installations/new\n',
+      'https://github.com/apps/Sanjeevani/installations/new',
+      'https://user@github.com/apps/sanjeevani-ci/installations/new',
+      'https://github.com/apps/sanjeevani-ci/installations/new\n',
       'file:///etc/passwd',
       'x-apple.systempreferences:com.apple.preference.security',
       '',
@@ -69,9 +73,9 @@ describe('githubInstallUrl', () => {
 
 describe('githubRepositoryRef', () => {
   it('passes one owner and one repository name through unchanged', () => {
-    assert.deepEqual(githubRepositoryRef('vaishcodescape', 'adamant'), {
+    assert.deepEqual(githubRepositoryRef('vaishcodescape', 'sanjeevani'), {
       owner: 'vaishcodescape',
-      name: 'adamant',
+      name: 'sanjeevani',
     })
   })
 
@@ -89,7 +93,7 @@ describe('githubRepositoryRef', () => {
       '',
     ]
     const names = [
-      'adamant',
+      'sanjeevani',
       '.github',
       'repo.git',
       'a b',
@@ -108,7 +112,7 @@ describe('githubRepositoryRef', () => {
       }
     }
     for (const owner of owners) {
-      assert.equal(accepts(owner, 'adamant'), GithubOwnerSchema.safeParse(owner).success, owner)
+      assert.equal(accepts(owner, 'sanjeevani'), GithubOwnerSchema.safeParse(owner).success, owner)
     }
     for (const name of names) {
       assert.equal(accepts('octocat', name), GithubRepoNameSchema.safeParse(name).success, name)
@@ -116,32 +120,35 @@ describe('githubRepositoryRef', () => {
   })
 
   it('refuses anything that is not text', () => {
-    assert.throws(() => githubRepositoryRef(undefined, 'adamant'), /owner\/name/)
+    assert.throws(() => githubRepositoryRef(undefined, 'sanjeevani'), /owner\/name/)
     assert.throws(
-      () => githubRepositoryRef('octocat', { toString: () => 'adamant' }),
+      () => githubRepositoryRef('octocat', { toString: () => 'sanjeevani' }),
       /owner\/name/,
     )
-    assert.throws(() => githubRepositoryRef(['octocat'], 'adamant'), /owner\/name/)
+    assert.throws(() => githubRepositoryRef(['octocat'], 'sanjeevani'), /owner\/name/)
   })
 })
 
 describe('installationStatus', () => {
   it('keeps the owner, the name and the default branch', () => {
     assert.deepEqual(
-      installationStatus({ owner: 'octocat', name: 'adamant', defaultBranch: 'main', extra: 1 }),
-      { owner: 'octocat', name: 'adamant', defaultBranch: 'main' },
+      installationStatus({ owner: 'octocat', name: 'sanjeevani', defaultBranch: 'main', extra: 1 }),
+      { owner: 'octocat', name: 'sanjeevani', defaultBranch: 'main' },
     )
   })
 
   it('refuses a body that is not an installation', () => {
     assert.throws(() => installationStatus(null), BadResponseError)
-    assert.throws(() => installationStatus({ owner: 'octocat', name: 'adamant' }), BadResponseError)
     assert.throws(
-      () => installationStatus({ owner: 'a/b', name: 'adamant', defaultBranch: 'main' }),
+      () => installationStatus({ owner: 'octocat', name: 'sanjeevani' }),
       BadResponseError,
     )
     assert.throws(
-      () => installationStatus({ owner: 'octocat', name: 'adamant', defaultBranch: '' }),
+      () => installationStatus({ owner: 'a/b', name: 'sanjeevani', defaultBranch: 'main' }),
+      BadResponseError,
+    )
+    assert.throws(
+      () => installationStatus({ owner: 'octocat', name: 'sanjeevani', defaultBranch: '' }),
       BadResponseError,
     )
   })

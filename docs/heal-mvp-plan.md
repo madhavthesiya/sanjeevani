@@ -70,7 +70,7 @@ PR 2 holds steps 2.1 to 2.5.
 
 ## MVP 3: Vulnerability fixes
 
-Adamant reads each repo's npm and pnpm lockfiles, checks every package against
+Sanjeevani reads each repo's npm and pnpm lockfiles, checks every package against
 [OSV.dev](https://osv.dev), and sends critical and high findings that have a fixed version through
 the heal pipeline. Repository code never runs during a scan, and no new GitHub App permission is
 needed.

@@ -1,4 +1,4 @@
-import { PROVIDER_IDS, type ProviderId } from '@adamant/desktop-contract'
+import { PROVIDER_IDS, type ProviderId } from '@sanjeevani/desktop-contract'
 
 /**
  * Which coding-agent CLIs the user has turned off. A provider that is off leaves the model

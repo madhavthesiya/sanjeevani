@@ -11,7 +11,7 @@ import {
   resetElectronMock,
 } from '../../helpers/electron-mock.ts'
 
-const tempDir = mkdtempSync(join(tmpdir(), 'adamant-main-lifecycle-'))
+const tempDir = mkdtempSync(join(tmpdir(), 'sanjeevani-main-lifecycle-'))
 resetElectronMock({ userDataDir: tempDir })
 installElectronMock()
 
@@ -97,8 +97,8 @@ describe('desktop main LocalHostClient, window creation, and settings persistenc
   })
 
   it('persists local settings and chrome colors inside userData', () => {
-    setLocalSettingValue('adamant:settings', '{"theme":"system"}')
-    assert.equal(getLocalSettingsSnapshot()['adamant:settings'], '{"theme":"system"}')
+    setLocalSettingValue('sanjeevani:settings', '{"theme":"system"}')
+    assert.equal(getLocalSettingsSnapshot()['sanjeevani:settings'], '{"theme":"system"}')
 
     saveChromeColors({ color: '#0a0b0c', symbolColor: '#f1f2f3', themeSource: 'dark' })
     assert.deepEqual(savedChromeColors(), {

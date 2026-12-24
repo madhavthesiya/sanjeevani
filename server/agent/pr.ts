@@ -54,7 +54,7 @@ export interface PrReviewPacketSummary {
   readonly reviewStatus: 'awaiting_human_review'
 }
 
-export const MADE_WITH = 'Made with Adamant'
+export const MADE_WITH = 'Made with Sanjeevani'
 
 const MAX_SECTION_CHARS = 4_000
 
@@ -107,7 +107,7 @@ export function buildCommitMessage(
   runId: string,
   kind?: 'ci' | 'cd' | 'security' | 'conflict',
 ): string {
-  return [buildPrTitle(failure, kind), '', `Adamant run ${runId}.`, '', MADE_WITH].join('\n')
+  return [buildPrTitle(failure, kind), '', `Sanjeevani run ${runId}.`, '', MADE_WITH].join('\n')
 }
 
 function shortSha(sha: string): string {
@@ -132,7 +132,7 @@ function summary(content: PrContent): string {
     return [
       `Deploy workflow failed${where}${wfInfo}${envInfo} with ${error}. This PR fixes it.`,
       '',
-      `Adamant read the failing deploy log, found the cause, and wrote the change below. The change passed the project's checks in a sealed container before this PR was opened. Deploy fixes always wait for human review.${attempts}`,
+      `Sanjeevani read the failing deploy log, found the cause, and wrote the change below. The change passed the project's checks in a sealed container before this PR was opened. Deploy fixes always wait for human review.${attempts}`,
     ].join('\n')
   }
 
@@ -140,14 +140,14 @@ function summary(content: PrContent): string {
     return [
       `Security vulnerability detected${where} with ${error}. This PR upgrades the dependency to a fixed version.`,
       '',
-      `Adamant identified the vulnerability via OSV.dev and upgraded the package in a sealed container. Security fixes always wait for human review.${attempts}`,
+      `Sanjeevani identified the vulnerability via OSV.dev and upgraded the package in a sealed container. Security fixes always wait for human review.${attempts}`,
     ].join('\n')
   }
 
   return [
     `CI failed${where} with ${error}. This PR fixes it.`,
     '',
-    `Adamant read the failing log, found the cause, and wrote the change below. The change passed the project's checks in a sealed container before this PR was opened.${attempts}`,
+    `Sanjeevani read the failing log, found the cause, and wrote the change below. The change passed the project's checks in a sealed container before this PR was opened.${attempts}`,
   ].join('\n')
 }
 

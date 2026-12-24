@@ -15,7 +15,7 @@ function samplePrContent(overrides: Partial<PrContent> = {}): PrContent {
     plan: 'Replace subtraction with addition in src/calc.ts.',
     commands: ['pnpm test'],
     attemptNumber: 2,
-    repository: { owner: 'vaishcodescape', name: 'adamant', branch: 'main' },
+    repository: { owner: 'vaishcodescape', name: 'sanjeevani', branch: 'main' },
     baseSha: '0123456789abcdef0123456789abcdef01234567',
     patch: [
       'diff --git a/src/calc.ts b/src/calc.ts',

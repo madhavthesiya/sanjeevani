@@ -1,13 +1,13 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type BrowserTab,
   type BrowserTabOpened,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const browserApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'listBrowserTabs'
   | 'createBrowserTab'
   | 'closeBrowserTab'

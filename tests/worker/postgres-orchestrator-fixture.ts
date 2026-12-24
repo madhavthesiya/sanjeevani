@@ -5,8 +5,8 @@ import { drizzle } from 'drizzle-orm/node-postgres'
 import path from 'node:path'
 import { PostgresStore } from '../../server/orchestrator/store.ts'
 
-export const testDatabaseUrl = process.env.ADAMANT_TEST_DATABASE_URL
-export const testDirectUrl = process.env.ADAMANT_TEST_DIRECT_URL ?? testDatabaseUrl
+export const testDatabaseUrl = process.env.SANJEEVANI_TEST_DATABASE_URL
+export const testDirectUrl = process.env.SANJEEVANI_TEST_DIRECT_URL ?? testDatabaseUrl
 
 export async function migrateTestDatabase() {
   if (!testDatabaseUrl) return

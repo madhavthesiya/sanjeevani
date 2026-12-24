@@ -9,7 +9,7 @@ import {
   type WebContents,
 } from 'electron'
 import { handle } from './handle'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import {
   matchAllowedCwd,
   reusedTerminalIdArgument,
@@ -141,7 +141,7 @@ async function terminalLaunch(request: unknown): Promise<TerminalLaunch> {
   if (shell === null) {
     throw new Error(
       shellId === null
-        ? 'Adamant could not find a shell on this computer.'
+        ? 'Sanjeevani could not find a shell on this computer.'
         : 'The shell chosen in Settings is no longer on this computer. Choose another one there.',
     )
   }

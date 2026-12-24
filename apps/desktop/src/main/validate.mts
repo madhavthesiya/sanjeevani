@@ -36,7 +36,7 @@ import type {
   UserSettings,
   ValidationCompleteness,
   ValidationTelemetrySummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 /**
  * The API is ours, but a proxy, an older server or a bug can still answer with
@@ -46,8 +46,10 @@ import type {
 export class BadResponseError extends Error {
   constructor(what: string) {
     // The person sees `bad_response`'s words; what was malformed is for the log.
-    super("Adamant's server sent a reply this version can't read. Update Adamant and try again.")
-    console.error(`[api] unexpected ${what} in a reply; is ADAMANT_API_URL the Adamant API?`)
+    super(
+      "Sanjeevani's server sent a reply this version can't read. Update Sanjeevani and try again.",
+    )
+    console.error(`[api] unexpected ${what} in a reply; is SANJEEVANI_API_URL the Sanjeevani API?`)
   }
 }
 

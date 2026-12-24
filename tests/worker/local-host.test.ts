@@ -48,12 +48,12 @@ function deferredHarness() {
 }
 async function fixture(harnesses?: ReadonlyMap<string, AgentHarness>) {
   if (!testDatabaseUrl) throw new Error('PostgreSQL test URL is unavailable')
-  const root = mkdtempSync(path.join(os.tmpdir(), 'adamant-postgres-host-'))
+  const root = mkdtempSync(path.join(os.tmpdir(), 'sanjeevani-postgres-host-'))
   const directory = makeRepository(root)
   const hostId = randomUUID()
   const host = await createLocalHost({
     databaseUrl: testDatabaseUrl,
-    directUrl: process.env.ADAMANT_TEST_DIRECT_URL ?? testDatabaseUrl,
+    directUrl: process.env.SANJEEVANI_TEST_DIRECT_URL ?? testDatabaseUrl,
     hostId,
     workspaceRoot: path.join(root, 'workspaces'),
     ...(harnesses ? { harnesses } : {}),
@@ -129,7 +129,7 @@ describe('async PostgreSQL local host', { skip: !testDatabaseUrl }, () => {
       await f.host.stop()
       const reopened = await createLocalHost({
         databaseUrl: testDatabaseUrl as string,
-        directUrl: process.env.ADAMANT_TEST_DIRECT_URL ?? (testDatabaseUrl as string),
+        directUrl: process.env.SANJEEVANI_TEST_DIRECT_URL ?? (testDatabaseUrl as string),
         hostId: f.hostId,
         workspaceRoot: path.join(f.root, 'workspaces'),
         harnesses: new Map(),

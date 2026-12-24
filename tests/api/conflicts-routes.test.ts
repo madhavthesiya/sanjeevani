@@ -8,7 +8,7 @@ import {
   type ConflictResolution,
   type ConflictSettings,
   type ResolveConflictRequest,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { type AuthVariables } from '../../server/api/middleware/auth.ts'
 import { createConflictsRoute } from '../../server/api/routes/conflicts.ts'
 import { type ConflictStore } from '../../server/api/services/conflictStore.ts'
@@ -181,7 +181,7 @@ describe('merge-conflict routes', () => {
       { sourceBranch: 'main', targetBranch: 'main' },
       { sourceBranch: '--upload-pack=x', targetBranch: 'main' },
       { sourceBranch: 'feature..main', targetBranch: 'main' },
-      { sourceBranch: 'adamant/123', targetBranch: 'main' },
+      { sourceBranch: 'sanjeevani/123', targetBranch: 'main' },
       { sourceBranch: 'feature' },
     ]) {
       const res = await app.request(`/repositories/${REPO}/conflicts/resolve`, post(body))
@@ -264,7 +264,7 @@ describe('merge-conflict contract', () => {
       'x.',
       'a b',
       'a~1',
-      'adamant/1',
+      'sanjeevani/1',
     ]) {
       assert.ok(!BranchNameSchema.safeParse(name).success, name)
     }

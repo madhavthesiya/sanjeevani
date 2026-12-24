@@ -80,7 +80,7 @@ export const CONTROL_TOOLS: readonly ControlTool[] = [
   }),
   tool({
     name: 'list_repositories',
-    description: 'The repositories connected to Adamant, with their ids.',
+    description: 'The repositories connected to Sanjeevani, with their ids.',
     scope: 'read',
     input: NoInput,
     run: (actions) => actions.listRepositories(),
@@ -103,7 +103,7 @@ export const CONTROL_TOOLS: readonly ControlTool[] = [
   }),
   tool({
     name: 'get_settings',
-    description: "The user's Adamant settings, such as whether a passing heal is merged.",
+    description: "The user's Sanjeevani settings, such as whether a passing heal is merged.",
     scope: 'read',
     input: NoInput,
     run: (actions) => actions.settings(),
@@ -155,7 +155,7 @@ export const CONTROL_TOOLS: readonly ControlTool[] = [
   }),
   tool({
     name: 'set_auto_merge',
-    description: 'Sets whether Adamant merges a heal whose fix passed its checks.',
+    description: 'Sets whether Sanjeevani merges a heal whose fix passed its checks.',
     scope: 'full',
     input: z.object({ enabled: z.boolean() }),
     run: (actions, { enabled }) => actions.setAutoMerge(enabled),
@@ -166,7 +166,7 @@ const READ_ONLY_NOTE =
   'This turn is read-only: starting, stopping or retrying a heal and changing settings need the user to choose Full access in the composer.'
 
 const instructions = (scope: ControlScope): string =>
-  `Adamant's own state and actions. Use these instead of telling the user to click something in the app.${scope === 'full' ? '' : ` ${READ_ONLY_NOTE}`}`
+  `Sanjeevani's own state and actions. Use these instead of telling the user to click something in the app.${scope === 'full' ? '' : ` ${READ_ONLY_NOTE}`}`
 
 // The revisions this answers to; a client asking for another is offered the newest.
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
@@ -218,7 +218,7 @@ export async function answerControlRpc(
       return result({
         protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: 'adamant', version: '1.0.0' },
+        serverInfo: { name: 'sanjeevani', version: '1.0.0' },
         instructions: instructions(scope),
       })
     }

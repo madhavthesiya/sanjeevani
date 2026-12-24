@@ -5,7 +5,7 @@
 import { type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
-import { type Repository, type RunSummary } from '@adamant/desktop-contract'
+import { type Repository, type RunSummary } from '@sanjeevani/desktop-contract'
 import { openSettingsSection } from '@/components/home/data/composer-options'
 import { healLimitSummary } from '@/components/repositories/heal-limit'
 import { Button } from '@/components/ui/button'

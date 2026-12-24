@@ -1,6 +1,6 @@
 ---
 name: add-agent-tool
-description: Add or change a tool the Adamant agent can call (git, GitHub API, GitHub Actions, sandbox). Use when working on the agent's tool gateway or giving the model a new capability. Enforces the allowlist, audit logging, credential and scope rules from the architecture doc.
+description: Add or change a tool the Sanjeevani agent can call (git, GitHub API, GitHub Actions, sandbox). Use when working on the agent's tool gateway or giving the model a new capability. Enforces the allowlist, audit logging, credential and scope rules from the architecture doc.
 ---
 
 # Adding an agent tool
@@ -27,7 +27,7 @@ will live in `server/agent` (see [docs/tech-stack.md](../../../docs/tech-stack.m
 4. **Redaction.** Strip tokens, `Authorization` headers and anything secret-shaped from args and
    results before they're stored or returned to the model.
 5. **Scope from the run, not the model.** The repo, branch and refspec come from the run record.
-   The push refspec is always `refs/heads/adamant/{run_id}`, computed by the adapter.
+   The push refspec is always `refs/heads/sanjeevani/{run_id}`, computed by the adapter.
 6. **Credentials minted per call.** Get a GitHub installation token when the tool runs; for git,
    pass it through a one-shot `GIT_ASKPASS` helper. Never put it in the prompt, checkpoint, logs
    or sandbox.
@@ -44,7 +44,7 @@ rulesets or admin settings, minting tokens, acting on any repo other than the ru
 merging a PR this run did not open.
 
 `merge_pull_request` is allowed **only** for the PR recorded in `pr_publications`
-when the head is `adamant/{run_id}` and the latest `sandbox_results.verdict` is
+when the head is `sanjeevani/{run_id}` and the latest `sandbox_results.verdict` is
 `pass`. The adapter reads those from the run; the model does not pass an arbitrary
 PR number.
 

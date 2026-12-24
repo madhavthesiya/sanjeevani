@@ -16,7 +16,7 @@ const node: SandboxSettings = {
 }
 
 async function checkout(files: Record<string, string>): Promise<string> {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-profile-'))
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-profile-'))
   for (const [name, text] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(dir, name)), { recursive: true })
     await fs.writeFile(path.join(dir, name), text)
@@ -72,10 +72,13 @@ describe('sandbox profile', () => {
     const settings = await detectSandboxSettings(dir, node, {})
     assert.strictEqual(
       settings.installCommand,
-      'npm install --no-audit --no-fund --no-save --prefix /workspace/.adamant-tools pnpm@10 && pnpm install --frozen-lockfile',
+      'npm install --no-audit --no-fund --no-save --prefix /workspace/.sanjeevani-tools pnpm@10 && pnpm install --frozen-lockfile',
     )
     assert.strictEqual(settings.testCommand, 'pnpm test')
-    assert.match(String(settings.env?.PATH), /^\/workspace\/\.adamant-tools\/node_modules\/\.bin:/)
+    assert.match(
+      String(settings.env?.PATH),
+      /^\/workspace\/\.sanjeevani-tools\/node_modules\/\.bin:/,
+    )
   })
 
   it('picks a pnpm that can read an older lockfile', async () => {
@@ -204,11 +207,11 @@ describe('sandbox profile', () => {
     assert.deepStrictEqual(await detectSandboxSettings(dir, node, {}), {
       image: 'python:3.11-slim',
       installCommand:
-        'python -m venv --clear .adamant-venv && .adamant-venv/bin/pip install --quiet --disable-pip-version-check -e ".[dev]" pytest',
-      testCommand: '.adamant-venv/bin/python -m pytest -q',
+        'python -m venv --clear .sanjeevani-venv && .sanjeevani-venv/bin/pip install --quiet --disable-pip-version-check -e ".[dev]" pytest',
+      testCommand: '.sanjeevani-venv/bin/python -m pytest -q',
       user: '1000:1000',
       env: {
-        PATH: '/workspace/.adamant-venv/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin',
+        PATH: '/workspace/.sanjeevani-venv/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin',
       },
     })
   })
@@ -246,7 +249,7 @@ describe('sandbox profile', () => {
     )
     const python = await checkout({ 'pyproject.toml': PYPROJECT_DEV })
     assert.deepStrictEqual(
-      await detectSandboxSettings(python, node, { ADAMANT_SANDBOX_PROFILE: 'fixed' }),
+      await detectSandboxSettings(python, node, { SANJEEVANI_SANDBOX_PROFILE: 'fixed' }),
       node,
     )
   })
@@ -286,7 +289,7 @@ describe('sandbox profile', () => {
     await fs.writeFile(path.join(dir, 'pyproject.toml'), PYPROJECT_DEV)
     const first = await sandbox.runValidation({ attemptNumber: 1, candidateHash: 'a' })
     await sandbox.runValidation({ attemptNumber: 2, candidateHash: 'b' })
-    assert.deepStrictEqual(first.commands, ['.adamant-venv/bin/python -m pytest -q'])
+    assert.deepStrictEqual(first.commands, ['.sanjeevani-venv/bin/python -m pytest -q'])
     assert.strictEqual(built.length, 1)
     await sandbox.dispose()
     assert.strictEqual(disposed, 1)

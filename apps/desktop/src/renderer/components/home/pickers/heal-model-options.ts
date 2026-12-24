@@ -1,5 +1,5 @@
-import { HealModelIdSchema, type HealEffort } from '@adamant/contract'
-import { type HealProvider, type HealProviderCatalog } from '@adamant/desktop-contract'
+import { HealModelIdSchema, type HealEffort } from '@sanjeevani/contract'
+import { type HealProvider, type HealProviderCatalog } from '@sanjeevani/desktop-contract'
 
 /** A catalog or CLI model before ids and efforts are checked against what a heal can save. */
 interface HealModelSource {

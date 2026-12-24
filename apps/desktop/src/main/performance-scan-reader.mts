@@ -2,7 +2,7 @@
 // can, since each one reaches Postgres (Neon, over the network) through the host. Kept free of
 // Electron so it can be tested with a fake host; performance-scans.ts supplies the folder checks.
 import { z } from 'zod'
-import { type PerformanceScan } from '@adamant/desktop-contract'
+import { type PerformanceScan } from '@sanjeevani/desktop-contract'
 import { parsePerfReport } from '../../../../packages/contract/src/performance.ts'
 import {
   HostRequest,
@@ -144,7 +144,7 @@ async function scanOf(
   if (state === 'failed') error = failed?.error ?? 'The scan failed.'
   else if (state === 'succeeded' && findings === null) {
     state = 'failed'
-    error = 'The scan finished without a report Adamant could read.'
+    error = 'The scan finished without a report Sanjeevani could read.'
   }
   return {
     state,

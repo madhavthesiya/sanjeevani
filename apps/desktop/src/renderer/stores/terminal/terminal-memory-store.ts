@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { type TerminalInfo } from '@adamant/desktop-contract'
+import { type TerminalInfo } from '@sanjeevani/desktop-contract'
 import { basePersistOptions, localSettingsStorage, persistKey, STORE_KEYS } from '@/lib/persist'
 
 /** What is kept of a terminal after its shell is gone: enough to name it and start it again. */

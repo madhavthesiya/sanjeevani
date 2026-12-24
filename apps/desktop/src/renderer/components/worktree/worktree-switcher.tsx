@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Check, ChevronDown, GitBranch, Lock, Plus, Split } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
-import { type WorkspaceFolder, type Worktree } from '@adamant/desktop-contract'
+import { type WorkspaceFolder, type Worktree } from '@sanjeevani/desktop-contract'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

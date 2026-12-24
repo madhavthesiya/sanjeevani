@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Check, FolderGit2, Search } from 'lucide-react'
-import { type Repository } from '@adamant/desktop-contract'
+import { type Repository } from '@sanjeevani/desktop-contract'
 import { useFocusComposerEditor } from '@/components/home/composer/composer-focus-context'
 import { NarrowOnlyTooltip } from '@/components/home/toolbar/narrow-only-tooltip'
 import { ToolbarMenuPill } from '@/components/home/toolbar/toolbar-buttons'

@@ -4,7 +4,7 @@ import {
   type HealModelSettings,
   type RepositoryHealSettings,
   type RepositoryHealStatus,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { useSignedIn } from '@/hooks/api/use-auth-status'
 import { desktopBridge } from '@/lib/api/data-client'
 

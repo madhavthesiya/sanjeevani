@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import path from 'node:path'
-import { type HealModelSettings } from '@adamant/contract'
+import { type HealModelSettings } from '@sanjeevani/contract'
 import { compileDeepHealGraph, type DeepRepairOptions, type HealRouteOptions } from './deep.ts'
 import { type AgentState } from './state.ts'
 import { type SandboxProvider } from './deps.ts'

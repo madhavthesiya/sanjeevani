@@ -1,4 +1,4 @@
-import type { WorkspaceStatus } from '@adamant/desktop-contract'
+import type { WorkspaceStatus } from '@sanjeevani/desktop-contract'
 
 /** Include both sides of a rename so neither the old nor new path is left behind. */
 export function undoPaths(status: WorkspaceStatus): string[] {

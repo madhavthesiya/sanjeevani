@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { describe, it } from 'node:test'
 
-import { CliLoginStartSchema } from '@adamant/contract'
+import { CliLoginStartSchema } from '@sanjeevani/contract'
 import { type MiddlewareHandler } from 'hono'
 
 import { createAuthRoute } from '../../server/api/routes/auth.ts'
@@ -165,7 +165,7 @@ describe('CLI login poll', () => {
 
     const { decided } = await browser.approve(login.beginPath, 'confirm', login.userCode)
     assert.equal(decided.status, 200)
-    assert.match(await decided.text(), /Return to Adamant/)
+    assert.match(await decided.text(), /Return to Sanjeevani/)
 
     const first = await pollFor(login)
     const { token } = (await first.json()) as { token: string }
@@ -201,8 +201,8 @@ describe('CLI login poll', () => {
 
     const me = await app.request('/me', { headers: { Authorization: `Bearer ${token}` } })
     assert.equal(me.status, 200)
-    assert.equal(cookieValue(callback, 'adamant_session'), undefined)
-    assert.equal(cookieValue(decided, 'adamant_session'), undefined)
+    assert.equal(cookieValue(callback, 'sanjeevani_session'), undefined)
+    assert.equal(cookieValue(decided, 'sanjeevani_session'), undefined)
   })
 
   it('answers 503 when the database is down, without the poll secret in the log', async (t) => {
@@ -240,7 +240,7 @@ describe('CLI login confirmation', () => {
     const { callback, cookie } = await browser.signIn(login.beginPath)
     const setCookie = callback.headers
       .getSetCookie()
-      .find((value) => value.startsWith('adamant_cli_confirm='))
+      .find((value) => value.startsWith('sanjeevani_cli_confirm='))
 
     assert.equal(callback.status, 303)
     assert.equal(callback.headers.get('location'), '/auth/github/cli/confirm')
@@ -249,7 +249,7 @@ describe('CLI login confirmation', () => {
     assert.match(setCookie ?? '', /Secure/i)
     assert.match(setCookie ?? '', /SameSite=Lax/i)
     assert.match(setCookie ?? '', /Path=\/auth\/github\/cli\/confirm/)
-    assert.equal(cookieValue(callback, 'adamant_session'), undefined)
+    assert.equal(cookieValue(callback, 'sanjeevani_session'), undefined)
     assert.equal((await pollFor(login)).status, 202)
     assert.equal(fake.rows(sessions).length, 0)
   })
@@ -273,7 +273,7 @@ describe('CLI login confirmation', () => {
     assert.equal(shown.headers.get('referrer-policy'), 'no-referrer')
     assert.equal(html.includes(login.userCode), false)
     assert.match(html, /name="code"/)
-    assert.match(html, /Paste the code|Code from Adamant/)
+    assert.match(html, /Paste the code|Code from Sanjeevani/)
     assert.match(html, />Sign in</)
     assert.match(html, /Cancel/)
     assert.match(html, /<form method="post" action="\/auth\/github\/cli\/confirm">/)
@@ -341,7 +341,7 @@ describe('CLI login confirmation', () => {
     const injectedHtml = await injected.text()
 
     assert.equal(missing.status, 200)
-    assert.match(missingHtml, /Paste the code Adamant is showing/)
+    assert.match(missingHtml, /Paste the code Sanjeevani is showing/)
     assert.equal(wrong.status, 200)
     assert.match(wrongHtml, /does not match/)
     assert.equal(wrongHtml.includes(login.userCode), false)
@@ -352,7 +352,7 @@ describe('CLI login confirmation', () => {
     const loose = login.userCode.toLowerCase().replace('-', ' ')
     const matched = await browser.decide(cookie, { token, action: 'confirm', code: loose }, headers)
     assert.equal(matched.status, 200)
-    assert.match(await matched.text(), /Return to Adamant/)
+    assert.match(await matched.text(), /Return to Sanjeevani/)
     assert.equal((await pollFor(login)).status, 200)
   })
 
@@ -406,7 +406,7 @@ describe('CLI login confirmation', () => {
     const { decided } = await browser.approve(login.beginPath, 'confirm', login.userCode)
     const cleared = decided.headers
       .getSetCookie()
-      .find((value) => value.startsWith('adamant_cli_confirm='))
+      .find((value) => value.startsWith('sanjeevani_cli_confirm='))
 
     assert.match(cleared ?? '', /Max-Age=0/i)
     assert.match(cleared ?? '', /Path=\/auth\/github\/cli\/confirm/)
@@ -554,13 +554,13 @@ describe('CLI login browser link', () => {
 
     const { callback } = await browser.signIn(login.beginPath)
     const stale = await app.request(`/github/callback?code=code&state=${first}`, {
-      headers: { Cookie: `adamant_oauth_github_state=${first}` },
+      headers: { Cookie: `sanjeevani_oauth_github_state=${first}` },
     })
 
     assert.equal(callback.status, 303)
     // The older tab's trip no longer speaks for the terminal; it signs in only itself.
     assert.equal(stale.status, 200)
-    assert.ok(cookieValue(stale, 'adamant_session'))
+    assert.ok(cookieValue(stale, 'sanjeevani_session'))
     assert.equal((await pollFor(login)).status, 202)
   })
 
@@ -601,11 +601,11 @@ describe('CLI login browser link', () => {
     // The OAuth state is still live; only the CLI's wait has run out.
     now = Number.MAX_SAFE_INTEGER
     const response = await app.request(`/github/callback?code=code&state=${state}`, {
-      headers: { Cookie: `adamant_oauth_github_state=${state}` },
+      headers: { Cookie: `sanjeevani_oauth_github_state=${state}` },
     })
 
     assert.equal(response.status, 200)
-    assert.ok(cookieValue(response, 'adamant_session'))
+    assert.ok(cookieValue(response, 'sanjeevani_session'))
     assert.equal((await pollFor(login)).status, 404)
   })
 })

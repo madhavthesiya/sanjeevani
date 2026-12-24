@@ -9,7 +9,7 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "paths": {
-      "@adamant/desktop-contract": ["../../packages/desktop-contract/src/index.ts"],
+      "@sanjeevani/desktop-contract": ["../../packages/desktop-contract/src/index.ts"],
       "@/*": ["./src/renderer/*"]
     }
   },

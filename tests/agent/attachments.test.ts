@@ -125,7 +125,7 @@ describe('attachments in a task prompt', () => {
 
 describe('attachments in a checkout', () => {
   async function fixture() {
-    const root = await mkdtemp(path.join(tmpdir(), 'adamant-attach-'))
+    const root = await mkdtemp(path.join(tmpdir(), 'sanjeevani-attach-'))
     const store = path.join(root, 'store')
     const checkout = path.join(root, 'checkout')
     await mkdir(path.join(store, A), { recursive: true })

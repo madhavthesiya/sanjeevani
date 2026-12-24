@@ -1,5 +1,5 @@
 /**
- * Browser AdamantApi: talks to the hosted API with a session token in sessionStorage.
+ * Browser SanjeevaniApi: talks to the hosted API with a session token in sessionStorage.
  * Electron still keeps the token in main; this module installs only when preload is absent.
  */
 import {
@@ -8,12 +8,12 @@ import {
   HealModelCatalogSchema,
   RepositoryHealStatusListSchema,
   RepositoryHealStatusSchema,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import {
   externalUrl,
   LOCAL_SETTINGS_KEYS,
   type ActivityMessage,
-  type AdamantApi,
+  type SanjeevaniApi,
   type ApiHealth,
   type ApiRunDetail,
   type AuthStatus,
@@ -27,7 +27,7 @@ import {
   type RunControlRequest,
   type RunListQuery,
   type UserSettings,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   apiErrorMessage,
   apiErrorReference,
@@ -47,13 +47,13 @@ import {
 import { parseSse, resolveWebApiUrl } from './web-api-url.ts'
 import { connectLocalHost, localHostUnavailable, type LocalHostClient } from './web-host-client.ts'
 
-const TOKEN_KEY = 'adamant:web-session-token'
+const TOKEN_KEY = 'sanjeevani:web-session-token'
 const REQUEST_TIMEOUT_MS = 15_000
 const SIGN_IN_TIMEOUT_MS = 15 * 60_000
 const POLL_INTERVAL_MS = 2_000
 const COMMIT_SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i
 
-const HOST_REQUIRED = 'Start Adamant on this computer to use this.'
+const HOST_REQUIRED = 'Start Sanjeevani on this computer to use this.'
 
 let apiUrl = resolveWebApiUrl()
 let status: AuthStatus = { state: 'signed-out', apiUrl }
@@ -223,11 +223,11 @@ function readLocalSettings(): LocalSettingsSnapshot {
   return snapshot
 }
 
-function createHostedApi(): Partial<AdamantApi> {
+function createHostedApi(): Partial<SanjeevaniApi> {
   return {
     async getAppInfo() {
       return {
-        name: 'Adamant',
+        name: 'Sanjeevani',
         version: import.meta.env.VITE_APP_VERSION ?? '0.0.0-web',
         platform: 'web',
         arch: 'browser',
@@ -414,7 +414,7 @@ function createHostedApi(): Partial<AdamantApi> {
 
     async listHealModels() {
       return HealModelCatalogSchema.parse((await request('/runs/models')).body) as Awaited<
-        ReturnType<AdamantApi['listHealModels']>
+        ReturnType<SanjeevaniApi['listHealModels']>
       >
     },
 
@@ -426,13 +426,13 @@ function createHostedApi(): Partial<AdamantApi> {
       return RepositoryHealStatusSchema.parse(
         (await request(`/github/repositories/${encodeURIComponent(repositoryId)}/heal-settings`))
           .body,
-      ) as Awaited<ReturnType<AdamantApi['getRepositoryHealSettings']>>
+      ) as Awaited<ReturnType<SanjeevaniApi['getRepositoryHealSettings']>>
     },
 
     async listRepositoryHealSettings() {
       return RepositoryHealStatusListSchema.parse(
         (await request('/github/repositories/heal-settings')).body,
-      ) as Awaited<ReturnType<AdamantApi['listRepositoryHealSettings']>>
+      ) as Awaited<ReturnType<SanjeevaniApi['listRepositoryHealSettings']>>
     },
 
     async stopAllRepositoryHealing() {
@@ -451,21 +451,21 @@ function createHostedApi(): Partial<AdamantApi> {
             body: settingsInput,
           })
         ).body,
-      ) as Awaited<ReturnType<AdamantApi['setRepositoryHealSettings']>>
+      ) as Awaited<ReturnType<SanjeevaniApi['setRepositoryHealSettings']>>
     },
 
     async getRepositoryConflicts(repositoryId: string) {
       const parsed = ConflictResolutionListSchema.parse(
         (await request(`/repositories/${encodeURIComponent(repositoryId)}/conflicts`)).body,
       )
-      return parsed.conflicts as Awaited<ReturnType<AdamantApi['getRepositoryConflicts']>>
+      return parsed.conflicts as Awaited<ReturnType<SanjeevaniApi['getRepositoryConflicts']>>
     },
 
     async getRepositoryConflictSettings(repositoryId: string) {
       return ConflictSettingsStatusSchema.parse(
         (await request(`/repositories/${encodeURIComponent(repositoryId)}/conflicts/settings`))
           .body,
-      ) as Awaited<ReturnType<AdamantApi['getRepositoryConflictSettings']>>
+      ) as Awaited<ReturnType<SanjeevaniApi['getRepositoryConflictSettings']>>
     },
 
     async setRepositoryConflictSettings(repositoryId, conflictSettings) {
@@ -476,7 +476,7 @@ function createHostedApi(): Partial<AdamantApi> {
             body: conflictSettings,
           })
         ).body,
-      ) as Awaited<ReturnType<AdamantApi['setRepositoryConflictSettings']>>
+      ) as Awaited<ReturnType<SanjeevaniApi['setRepositoryConflictSettings']>>
     },
 
     async getSettings(): Promise<UserSettings> {
@@ -575,7 +575,7 @@ function createHostedApi(): Partial<AdamantApi> {
   }
 }
 
-function withDesktopStubs(hosted: Partial<AdamantApi>): AdamantApi {
+function withDesktopStubs(hosted: Partial<SanjeevaniApi>): SanjeevaniApi {
   return new Proxy(hosted, {
     get(target, prop, receiver) {
       if (typeof prop === 'symbol') return Reflect.get(target, prop, receiver)
@@ -590,32 +590,32 @@ function withDesktopStubs(hosted: Partial<AdamantApi>): AdamantApi {
         return Promise.reject(new Error(`${String(prop)}: ${HOST_REQUIRED}`))
       }
     },
-  }) as AdamantApi
+  }) as SanjeevaniApi
 }
 
 /** True when the page was loaded by Electron's preload bridge. */
 export function hasElectronBridge(): boolean {
-  const bridge = (window as { adamant?: { getAuthStatus?: unknown } }).adamant
+  const bridge = (window as { sanjeevani?: { getAuthStatus?: unknown } }).sanjeevani
   return typeof bridge?.getAuthStatus === 'function'
 }
 
 /**
- * Installs the browser AdamantApi on `window.adamant` when Electron did not. Probes for a
+ * Installs the browser SanjeevaniApi on `window.sanjeevani` when Electron did not. Probes for a
  * local desktop host in the background so worktrees/terminals/agents work once paired.
  */
-export function installWebBridge(): AdamantApi | null {
+export function installWebBridge(): SanjeevaniApi | null {
   if (hasElectronBridge()) return null
 
   try {
     apiUrl = resolveWebApiUrl()
   } catch (error) {
-    console.error('[adamant] web API URL is not usable', error)
+    console.error('[sanjeevani] web API URL is not usable', error)
     apiUrl = 'invalid'
   }
   status = { state: 'signed-out', apiUrl }
 
   const api = withDesktopStubs(createHostedApi())
-  ;(window as { adamant: AdamantApi }).adamant = api
+  ;(window as { sanjeevani: SanjeevaniApi }).sanjeevani = api
 
   void connectLocalHost()
     .then((host) => {
@@ -623,7 +623,7 @@ export function installWebBridge(): AdamantApi | null {
     })
     .catch((error: unknown) => {
       if (!localHostUnavailable(error)) {
-        console.warn('[adamant] local host bridge', error)
+        console.warn('[sanjeevani] local host bridge', error)
       }
     })
 

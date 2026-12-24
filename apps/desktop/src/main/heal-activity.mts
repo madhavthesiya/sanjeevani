@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { type ActivityMessage } from '@adamant/desktop-contract'
+import { type ActivityMessage } from '@sanjeevani/desktop-contract'
 
 /**
  * A desktop heal's progress, in the same shape as the hosted activity stream.

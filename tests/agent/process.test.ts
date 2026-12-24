@@ -162,7 +162,7 @@ describe('starting CLIs on every platform', () => {
     'launches Windows npm Codex commands without the console-opening wrapper',
     { skip: process.platform !== 'win32' || !['x64', 'arm64'].includes(process.arch) },
     async () => {
-      const directory = await mkdtemp(join(tmpdir(), 'adamant codex npm-'))
+      const directory = await mkdtemp(join(tmpdir(), 'sanjeevani codex npm-'))
       try {
         const shim = join(directory, 'codex.cmd')
         const root = join(directory, 'node_modules', '@openai', 'codex')

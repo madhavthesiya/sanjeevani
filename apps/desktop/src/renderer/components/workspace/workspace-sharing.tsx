@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { type WorkspaceFolder } from '@adamant/desktop-contract'
+import { type WorkspaceFolder } from '@sanjeevani/desktop-contract'
 import { SharingPanel } from '@/components/workspace-shell/sharing-panel'
 import { workspaceSummaryMarkdown } from '@/components/workspace-shell/sharing-summary'
 import { useWorkspaceStatusQuery } from '@/hooks/api/use-workspace-files'

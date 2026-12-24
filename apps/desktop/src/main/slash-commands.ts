@@ -1,7 +1,7 @@
 import { lstat, open, readdir, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, extname, join, relative, isAbsolute } from 'node:path'
-import { type ProviderId, type SlashCommand } from '@adamant/desktop-contract'
+import { type ProviderId, type SlashCommand } from '@sanjeevani/desktop-contract'
 import {
   COMMAND_NAME,
   describeEntry,

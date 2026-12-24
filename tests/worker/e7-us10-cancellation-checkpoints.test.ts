@@ -77,7 +77,7 @@ describe('E7 US-10 — Cancellation During Execution', () => {
       if (gate === 'findPr') stopped = true
       if (gate === 'findPr') {
         await assert.rejects(
-          () => guarded.findPr?.('adamant/run-cancel') ?? Promise.resolve(),
+          () => guarded.findPr?.('sanjeevani/run-cancel') ?? Promise.resolve(),
           RunStoppedError,
         )
         assert.equal(counters.push, 0)
@@ -88,16 +88,16 @@ describe('E7 US-10 — Cancellation During Execution', () => {
 
       if (gate === 'push') {
         stopped = true
-        await assert.rejects(() => guarded.push('adamant/run-cancel'), RunStoppedError)
+        await assert.rejects(() => guarded.push('sanjeevani/run-cancel'), RunStoppedError)
         assert.equal(counters.push, 0)
         continue
       }
 
       if (gate === 'openPr') {
-        await guarded.push('adamant/run-cancel')
+        await guarded.push('sanjeevani/run-cancel')
         stopped = true
         await assert.rejects(
-          () => guarded.openPr('adamant/run-cancel', 'main', 'fix', 'body'),
+          () => guarded.openPr('sanjeevani/run-cancel', 'main', 'fix', 'body'),
           RunStoppedError,
         )
         assert.equal(counters.push, 1)
@@ -105,8 +105,8 @@ describe('E7 US-10 — Cancellation During Execution', () => {
         continue
       }
 
-      await guarded.push('adamant/run-cancel')
-      await guarded.openPr('adamant/run-cancel', 'main', 'fix', 'body')
+      await guarded.push('sanjeevani/run-cancel')
+      await guarded.openPr('sanjeevani/run-cancel', 'main', 'fix', 'body')
       stopped = true
       await assert.rejects(() => guarded.mergePr(12, 'b'.repeat(40)), RunStoppedError)
       assert.equal(counters.mergePr, 0)

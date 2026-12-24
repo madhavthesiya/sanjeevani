@@ -1,18 +1,18 @@
 import { alwaysAvailable } from '@/lib/settings/settings-availability'
 import { defineSettingsSection } from '@/lib/settings-search/settings-definitions'
 
-/** Settings ▸ Connection: which Adamant API this app talks to, and whether it answers. */
+/** Settings ▸ Connection: which Sanjeevani API this app talks to, and whether it answers. */
 export const CONNECTION = defineSettingsSection('connection', {
   page: {
     availableWhen: alwaysAvailable,
     label: 'Connection',
-    description: 'The Adamant API this app talks to, and whether it is answering.',
+    description: 'The Sanjeevani API this app talks to, and whether it is answering.',
     keywords: ['api', 'server', 'backend', 'network', 'offline', 'status'],
   },
   api: {
     kind: 'group',
     search: { anchor: 'connection-api' },
-    label: 'Adamant API',
+    label: 'Sanjeevani API',
     description: null,
     breadcrumb: null,
     availableWhen: alwaysAvailable,
@@ -24,9 +24,16 @@ export const CONNECTION = defineSettingsSection('connection', {
     search: { anchor: 'connection-api-origin' },
     label: 'API origin',
     description:
-      'Set ADAMANT_API_URL before launch to change it. It must be https, or http on this computer only, because the session token is sent to it.',
+      'Set SANJEEVANI_API_URL before launch to change it. It must be https, or http on this computer only, because the session token is sent to it.',
     availableWhen: alwaysAvailable,
-    keywords: ['ADAMANT_API_URL', 'environment variable', 'url', 'origin', 'localhost', 'endpoint'],
+    keywords: [
+      'SANJEEVANI_API_URL',
+      'environment variable',
+      'url',
+      'origin',
+      'localhost',
+      'endpoint',
+    ],
   },
   health: {
     kind: 'row',

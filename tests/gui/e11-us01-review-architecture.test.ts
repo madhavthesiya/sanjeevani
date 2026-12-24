@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { buildReviewPacket } from '@/lib/heals/review-packet'
 
 function baseDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
@@ -8,7 +8,7 @@ function baseDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
       id: 'run-e11-01',
       repositoryId: 'repo-1',
       sourceSha: 'deadbeef1234567890abcdef1234567890abcdef',
-      targetBranch: 'adamant/run-e11-01',
+      targetBranch: 'sanjeevani/run-e11-01',
       status: 'awaiting_hitl',
       kind: 'ci',
       version: 3,
@@ -59,7 +59,7 @@ function baseDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
     },
     prPublication: {
       number: 42,
-      url: 'https://github.com/vaishcodescape/adamant/pull/42',
+      url: 'https://github.com/vaishcodescape/sanjeevani/pull/42',
       headSha: 'cafe1234',
       body: '## Summary\nFixes addition',
     },
@@ -111,13 +111,13 @@ function baseDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
         failureSummary: null,
       },
       gitPublication: {
-        branch: 'adamant/run-e11-01',
+        branch: 'sanjeevani/run-e11-01',
         patchApplied: true,
         commitCreated: true,
         pushedHeadSha: 'cafe1234',
         remoteReconciled: true,
         prNumber: 42,
-        prUrl: 'https://github.com/vaishcodescape/adamant/pull/42',
+        prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/42',
         operations: ['commit', 'push', 'pr'],
         failures: [],
       },
@@ -131,9 +131,9 @@ function baseDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
 
 describe('GUI Unit: E11 US-01 Repair Review Information Architecture', () => {
   it('assembles all nine canonical reviewer facets with honest provenance and autoMerge disabled', () => {
-    const packet = buildReviewPacket(baseDetail(), { owner: 'vaishcodescape', name: 'adamant' })
+    const packet = buildReviewPacket(baseDetail(), { owner: 'vaishcodescape', name: 'sanjeevani' })
 
-    expect(packet.originalFailure.repositoryLabel).toBe('vaishcodescape/adamant')
+    expect(packet.originalFailure.repositoryLabel).toBe('vaishcodescape/sanjeevani')
     expect(packet.originalFailure.shortSha).toBe('deadbeef')
     expect(packet.originalFailure.triage?.failingTests).toEqual(['adds integers'])
 
@@ -157,7 +157,7 @@ describe('GUI Unit: E11 US-01 Repair Review Information Architecture', () => {
     expect(packet.securityResults.protectedPathsClean).toBe(true)
 
     expect(packet.finalPr.number).toBe(42)
-    expect(packet.finalPr.url).toBe('https://github.com/vaishcodescape/adamant/pull/42')
+    expect(packet.finalPr.url).toBe('https://github.com/vaishcodescape/sanjeevani/pull/42')
 
     expect(packet.reviewStatus.awaitingHumanDecision).toBe(true)
     expect(packet.reviewStatus.controls.canApprove).toBe(true)
@@ -199,7 +199,7 @@ describe('GUI Unit: E11 US-01 Repair Review Information Architecture', () => {
       },
     })
 
-    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'adamant' })
+    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'sanjeevani' })
     expect(packet.securityResults.kind).toBe('security')
     expect(packet.securityResults.hasUntestedCandidate).toBe(true)
     expect(packet.securityResults.protectedPathsClean).toBe(false)

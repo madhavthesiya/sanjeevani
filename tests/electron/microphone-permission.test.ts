@@ -9,7 +9,7 @@ import {
 
 const DEV = 'http://localhost:5173/'
 const ENTRY =
-  'file:///Applications/Adamant.app/Contents/Resources/app.asar/dist/renderer/index.html'
+  'file:///Applications/Sanjeevani.app/Contents/Resources/app.asar/dist/renderer/index.html'
 
 describe('appPageMatcher', () => {
   const isAppPage = appPageMatcher(DEV, ENTRY)

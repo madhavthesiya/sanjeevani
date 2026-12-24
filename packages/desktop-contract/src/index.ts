@@ -1,6 +1,6 @@
 /**
  * The model and effort chosen when a heal starts. The schema lives in
- * `@adamant/contract`; these are repeated here because this package is imported
+ * `@sanjeevani/contract`; these are repeated here because this package is imported
  * both by the renderer, which cannot import a `.ts` path, and by the tests,
  * which require one.
  */
@@ -704,29 +704,29 @@ export function externalUrl(url: string): string | null {
  * `userData`. Main refuses any other key, so the renderer cannot grow the file without bound.
  */
 export const LOCAL_SETTINGS_KEYS = [
-  'adamant:settings',
-  'adamant:theme-library',
-  'adamant:keybindings',
-  'adamant:side-tab-strip',
-  'adamant:layout',
-  'adamant:tabs',
-  'adamant:title-bar-drag',
-  'adamant:command-palette',
-  'adamant:settings-section',
-  'adamant:heal-reads',
-  'adamant:hidden-heals',
-  'adamant:composer',
-  'adamant:resource-monitor',
-  'adamant:usage',
-  'adamant:heal-view',
-  'adamant:workspace',
-  'adamant:workspace-view',
-  'adamant:terminal',
-  'adamant:browser',
-  'adamant:notifications',
-  'adamant:providers',
-  'adamant:performance',
-  'adamant:onboarding',
+  'sanjeevani:settings',
+  'sanjeevani:theme-library',
+  'sanjeevani:keybindings',
+  'sanjeevani:side-tab-strip',
+  'sanjeevani:layout',
+  'sanjeevani:tabs',
+  'sanjeevani:title-bar-drag',
+  'sanjeevani:command-palette',
+  'sanjeevani:settings-section',
+  'sanjeevani:heal-reads',
+  'sanjeevani:hidden-heals',
+  'sanjeevani:composer',
+  'sanjeevani:resource-monitor',
+  'sanjeevani:usage',
+  'sanjeevani:heal-view',
+  'sanjeevani:workspace',
+  'sanjeevani:workspace-view',
+  'sanjeevani:terminal',
+  'sanjeevani:browser',
+  'sanjeevani:notifications',
+  'sanjeevani:providers',
+  'sanjeevani:performance',
+  'sanjeevani:onboarding',
 ] as const
 
 export type LocalSettingsKey = (typeof LOCAL_SETTINGS_KEYS)[number]
@@ -749,7 +749,7 @@ export interface ChromeColors {
   themeSource: 'system' | 'light' | 'dark'
 }
 
-/** Whether the Adamant API answered GET /health, and how fast. */
+/** Whether the Sanjeevani API answered GET /health, and how fast. */
 export interface ApiHealth {
   ok: boolean
   latencyMs: number | null
@@ -945,7 +945,7 @@ export interface ProviderActivity {
 /**
  * `ready`: there is a reading. `not-installed`: the CLI is not on this machine. `no-data`: it is
  * installed but has written nothing to read yet. `unavailable`: this CLI keeps no usage on disk
- * that Adamant can read without its credentials.
+ * that Sanjeevani can read without its credentials.
  */
 export type ProviderUsageState = 'ready' | 'not-installed' | 'no-data' | 'unavailable'
 
@@ -1008,7 +1008,7 @@ export interface Worktree {
   head: string
   /** The workspace's own checkout rather than a linked worktree. */
   isMain: boolean
-  /** Under Adamant's worktrees root, so Adamant created it and may remove it. */
+  /** Under Sanjeevani's worktrees root, so Sanjeevani created it and may remove it. */
   managed: boolean
   locked: boolean
   /** Git reports its directory is gone. */
@@ -1029,7 +1029,7 @@ export interface WorkspaceWorktrees {
 }
 
 export interface WorktreeListing {
-  /** Where Adamant creates worktrees, e.g. `~/.adamant/worktrees`. */
+  /** Where Sanjeevani creates worktrees, e.g. `~/.sanjeevani/worktrees`. */
   root: string
   groups: WorkspaceWorktrees[]
 }
@@ -1037,7 +1037,7 @@ export interface WorktreeListing {
 export interface CreateWorktreeRequest {
   /** A workspace from `listWorkspaces`. */
   workspacePath: string
-  /** The new branch, e.g. `adamant-local/brave-otter`, or with `existing` the branch to check out. */
+  /** The new branch, e.g. `sanjeevani-local/brave-otter`, or with `existing` the branch to check out. */
   branch: string
   /** Branch or commit to start from; null for the workspace's current HEAD. Unused with `existing`. */
   baseRef: string | null
@@ -1437,11 +1437,11 @@ export interface WorktreeSweep {
   entries: SweepEntry[]
 }
 
-/** Whether the Adamant GitHub App can be installed from this app, as GET /github/install said. */
+/** Whether the Sanjeevani GitHub App can be installed from this app, as GET /github/install said. */
 export interface GithubInstall {
   /** False when the API has no GitHub App to offer, or could not be asked. */
   available: boolean
-  /** The App's URL slug on GitHub, e.g. `adamant-ci`; null when unavailable. */
+  /** The App's URL slug on GitHub, e.g. `sanjeevani-ci`; null when unavailable. */
   appSlug: string | null
   /** One sentence, safe to show, when `available` is false. */
   reason: string | null
@@ -1449,7 +1449,7 @@ export interface GithubInstall {
 
 /**
  * A repository the person can see on GitHub, not only where the App is installed.
- * `repositoryId` is the Adamant id once it is connected, and null until then.
+ * `repositoryId` is the Sanjeevani id once it is connected, and null until then.
  */
 export interface GithubAccountRepo {
   id: string
@@ -1488,8 +1488,8 @@ export interface NotificationActivation {
   runId: string | null
 }
 
-/** The surface `preload` exposes on `window.adamant`. */
-export interface AdamantApi {
+/** The surface `preload` exposes on `window.sanjeevani`. */
+export interface SanjeevaniApi {
   getAppInfo(): Promise<AppInfo>
 
   getAuthStatus(): Promise<AuthStatus>
@@ -1525,7 +1525,7 @@ export interface AdamantApi {
   getPullRequest(repositoryId: string, number: number): Promise<PullRequestDetail>
   /**
    * Merges a pull request as the user, through their `gh`. Refuses unless the head is still
-   * `headSha`, so what merges is what was reviewed. Adamant's own fix branches are refused: they
+   * `headSha`, so what merges is what was reviewed. Sanjeevani's own fix branches are refused: they
    * merge through their heal review, after a passing sandbox result.
    */
   mergePullRequest(
@@ -1639,7 +1639,7 @@ export interface AdamantApi {
   removeWorkspace(path: string): Promise<void>
   listWorktrees(): Promise<WorktreeListing>
   createWorktree(request: CreateWorktreeRequest): Promise<Worktree>
-  /** Removes a worktree Adamant created. Refuses one with uncommitted changes. */
+  /** Removes a worktree Sanjeevani created. Refuses one with uncommitted changes. */
   removeWorktree(path: string): Promise<void>
   /** Shows a known workspace or worktree in the file manager. */
   revealPath(path: string): Promise<void>
@@ -1817,7 +1817,7 @@ export interface AdamantApi {
 
 declare global {
   interface Window {
-    adamant: AdamantApi
+    sanjeevani: SanjeevaniApi
   }
 }
 
@@ -1866,7 +1866,7 @@ export interface LocalWorkflowSnapshot {
   }[]
 }
 
-/** Mirrors `AgentMode` in `@adamant/contract`: how the composer asks the agent to work. */
+/** Mirrors `AgentMode` in `@sanjeevani/contract`: how the composer asks the agent to work. */
 export const AGENT_MODES = ['agent', 'plan', 'debug', 'multi-task'] as const
 export type AgentMode = (typeof AGENT_MODES)[number]
 
@@ -2032,7 +2032,7 @@ export interface AgentPromptTurn {
   plan: AgentPlanTask[] | null
 }
 
-/** Mirrors `PerfFindingSchema` in `@adamant/contract`. */
+/** Mirrors `PerfFindingSchema` in `@sanjeevani/contract`. */
 export type PerfImpact = 'critical' | 'high' | 'medium' | 'low'
 
 export interface PerformanceFinding {
@@ -2064,7 +2064,7 @@ export interface PerformanceScan {
   error: string | null
 }
 
-/** Mirrors `RepositoryHealSettingsSchema` in `@adamant/contract`. */
+/** Mirrors `RepositoryHealSettingsSchema` in `@sanjeevani/contract`. */
 export interface RepositoryHealSettings {
   automatic: boolean
   modelSettings: HealModelSettings
@@ -2074,7 +2074,7 @@ export interface RepositoryHealSettings {
 
 export const MAX_HEALS_PER_DAY_LIMIT = 20
 
-/** Mirrors `RepositoryHealStatusSchema` in `@adamant/contract`. */
+/** Mirrors `RepositoryHealStatusSchema` in `@sanjeevani/contract`. */
 export interface RepositoryHealStatus extends RepositoryHealSettings {
   repositoryId: string
   healsLast24h: number
@@ -2083,7 +2083,7 @@ export interface RepositoryHealStatus extends RepositoryHealSettings {
   /** Whether this user may change it: the installation's owner or installer. */
   canManage: boolean
 }
-/** A bounded snapshot read using the GitHub CLI, separate from Adamant's heal history. */
+/** A bounded snapshot read using the GitHub CLI, separate from Sanjeevani's heal history. */
 /** A unified diff as git prints it, cut at a line boundary when it was too long to read. */
 export interface CommitDetail {
   sha: string
@@ -2129,7 +2129,7 @@ export interface PullRequestDetail {
   checks: { name: string; state: PullRequestCheckState }[]
   /** The methods the repository allows, in GitHub's order of preference. */
   mergeMethods: MergeMethod[]
-  /** Whether the user may merge here: write access, and not one of Adamant's own branches. */
+  /** Whether the user may merge here: write access, and not one of Sanjeevani's own branches. */
   canMerge: boolean
   /** Why merging is not offered, when it is not. */
   mergeBlockedReason: string | null
@@ -2197,7 +2197,7 @@ export type ConflictRefusalReason =
   | 'daily_limit'
   | 'unavailable'
 
-/** Mirrors `ConflictResolutionSchema` in `@adamant/contract`. */
+/** Mirrors `ConflictResolutionSchema` in `@sanjeevani/contract`. */
 export interface ConflictResolution {
   id: string
   repositoryId: string

@@ -1,6 +1,6 @@
 // `import type`, not inline `type` names, for the same reason as validate.mts: the tests run this
 // file without a bundler.
-import type { ChromeColors, LocalSettingsSnapshot } from '@adamant/desktop-contract'
+import type { ChromeColors, LocalSettingsSnapshot } from '@sanjeevani/desktop-contract'
 
 /**
  * The renderer's persisted stores and the window's last theme colours, kept by main in one JSON

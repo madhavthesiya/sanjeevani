@@ -33,14 +33,14 @@ describe('server/worker/github configuration and client edge cases', () => {
       GITHUB_APP_ID: '12345',
       GITHUB_APP_PRIVATE_KEY: TEST_PEM.replace(/\n/g, '\\n'),
       GITHUB_API_URL: 'https://ghe.example.com/api/v3',
-      GITHUB_APP_SLUG: 'adamant-bot',
+      GITHUB_APP_SLUG: 'sanjeevani-bot',
       GITHUB_APP_BOT_USER_ID: '999',
     })
     assert.deepEqual(parsed, {
       appId: '12345',
       privateKey: TEST_PEM,
       apiBaseUrl: 'https://ghe.example.com/api/v3',
-      appSlug: 'adamant-bot',
+      appSlug: 'sanjeevani-bot',
       botUserId: '999',
     })
   })

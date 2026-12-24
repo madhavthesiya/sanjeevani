@@ -223,11 +223,11 @@ describe('E7 US-11 — Concurrent Recovery Fencing & Single-Winner Determinism',
   })
 })
 
-const testDbUrl = process.env.ADAMANT_TEST_DATABASE_URL
+const testDbUrl = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 describe(
   'E7 US-11 — Concurrent Recovery on Real PostgreSQL (FOR UPDATE SKIP LOCKED)',
-  { skip: testDbUrl ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: testDbUrl ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []
@@ -293,7 +293,7 @@ describe(
           id: runId,
           repositoryId: repo.id,
           sourceSha: SHA_A,
-          targetBranch: `adamant/${runId}`,
+          targetBranch: `sanjeevani/${runId}`,
           idempotencyKey: `e7:race:${runId}`,
           status: 'running',
           execution: 'worker',

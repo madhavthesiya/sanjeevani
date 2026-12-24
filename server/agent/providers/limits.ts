@@ -2,7 +2,7 @@ import {
   PROVIDER_SHORT_LABELS,
   type HealProvider,
   type ProviderUnavailableReason,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 
 /**
  * A provider refused work because a usage or rate limit was reached. `resetsAt` is when it said

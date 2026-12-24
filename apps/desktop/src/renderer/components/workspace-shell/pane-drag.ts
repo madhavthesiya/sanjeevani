@@ -10,7 +10,7 @@ interface PaneDrag {
 
 let active: PaneDrag | null = null
 
-export const PANE_DRAG_MIME = 'application/x-adamant-pane'
+export const PANE_DRAG_MIME = 'application/x-sanjeevani-pane'
 
 export function beginPaneDrag(scopeId: string, pane: string): void {
   active = { scopeId, pane }

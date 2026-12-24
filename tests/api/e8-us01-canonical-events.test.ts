@@ -6,7 +6,7 @@ import {
   OBSERVABILITY_STAGES,
   RunDetailSchema,
   RunObservabilitySummarySchema,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 
 describe('E8 US-01 — Canonical Lifecycle Event Model', () => {
   it('covers all core repair stages and maps legacy audit events deterministically', () => {
@@ -84,7 +84,7 @@ describe('E8 US-01 — Canonical Lifecycle Event Model', () => {
         failureSummary: null,
       },
       gitPublication: {
-        branch: 'adamant/run-1',
+        branch: 'sanjeevani/run-1',
         patchApplied: true,
         commitCreated: true,
         pushedHeadSha: null,
@@ -105,7 +105,7 @@ describe('E8 US-01 — Canonical Lifecycle Event Model', () => {
         id: 'r1',
         repositoryId: 'repo1',
         sourceSha: 'a'.repeat(40),
-        targetBranch: 'adamant/r1',
+        targetBranch: 'sanjeevani/r1',
         status: 'queued',
         version: 1,
         createdAt: '2026-11-30T10:00:00.000Z',

@@ -1,7 +1,7 @@
 import { ipcRenderer } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type AgentApprovalRequest,
   type AgentAttachment,
   type AgentAttachmentBatch,
@@ -11,10 +11,10 @@ import {
   type LocalWorkflow,
   type LocalWorkflowSnapshot,
   type PerformanceScan,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const localHostApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'chooseRepository'
   | 'listLocalRepositories'
   | 'startLocalWorkflow'

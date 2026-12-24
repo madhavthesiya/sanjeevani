@@ -97,7 +97,7 @@ const resourceConfigs = {
         idempotency_key: `manual:${runId}`,
         ...input,
         id: runId,
-        target_branch: input.target_branch ?? `adamant/${runId}`,
+        target_branch: input.target_branch ?? `sanjeevani/${runId}`,
       })
     },
   },

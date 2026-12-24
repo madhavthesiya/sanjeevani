@@ -8,7 +8,7 @@ type Request = {
   result?: unknown
   error?: unknown
 }
-const mode = process.env.ADAMANT_CODEX_EDGE_MODE ?? 'normal'
+const mode = process.env.SANJEEVANI_CODEX_EDGE_MODE ?? 'normal'
 const send = (value: unknown) => process.stdout.write(`${JSON.stringify(value)}\n`)
 const threadId = 'edge-session'
 const turnId = 'edge-turn'

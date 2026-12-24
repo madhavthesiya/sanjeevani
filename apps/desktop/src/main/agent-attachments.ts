@@ -10,7 +10,7 @@ import {
   AGENT_ATTACHMENT_MAX_COUNT,
   type AgentAttachment,
   type AgentAttachmentBatch,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { PublicError } from '../../../../packages/contract/src/errors.ts'
 import {
   attachmentKind,

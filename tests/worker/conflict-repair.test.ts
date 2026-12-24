@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { GitWorkspace, execGit } from '../../server/worker/git.ts'
-import { type ConflictRepair } from '@adamant/contract'
+import { type ConflictRepair } from '@sanjeevani/contract'
 
 const git = (cwd: string, args: string[]) =>
   execFileSync('git', args, {
@@ -15,7 +15,7 @@ const git = (cwd: string, args: string[]) =>
   }).trim()
 
 async function fixture() {
-  const root = await mkdtemp(path.join(tmpdir(), 'adamant-conflict-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'sanjeevani-conflict-'))
   const repo = path.join(root, 'repo')
   await mkdir(repo)
   git(repo, ['init', '-q', '-b', 'main'])

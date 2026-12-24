@@ -11,7 +11,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { type DesktopSecurityFinding } from '@adamant/desktop-contract'
+import { type DesktopSecurityFinding } from '@sanjeevani/desktop-contract'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import {

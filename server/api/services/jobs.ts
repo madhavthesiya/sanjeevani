@@ -3,7 +3,7 @@ import {
   type ConflictRepair,
   type HealModelSettings,
   type VulnerabilityRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { sql } from 'drizzle-orm'
 import { runMigrations } from 'graphile-worker'
 import { type Db } from '../../db/client.ts'

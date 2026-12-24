@@ -7,14 +7,14 @@ import { createDb, users, type Db } from '../db/client.ts'
 import { createSession } from './services/authService.ts'
 
 /**
- * Mints a session for `adamant` against a Postgres-backed API. OAuth hands a
+ * Mints a session for `sanjeevani` against a Postgres-backed API. OAuth hands a
  * browser its session as an HttpOnly cookie a terminal cannot read. Login in
  * the CLI gets a session of its own once, through a poll only it can answer;
  * this command is the other way in. The token is printed once; Postgres keeps
  * only its hash, it expires like an OAuth session, and POST /auth/logout
  * revokes it.
  *
- *   export ADAMANT_SESSION=$(pnpm --silent --filter @adamant/server session:create)
+ *   export SANJEEVANI_SESSION=$(pnpm --silent --filter @sanjeevani/server session:create)
  */
 export async function createCliSession(
   db: Db,
@@ -48,7 +48,7 @@ async function main() {
     // Only the token goes to stdout, so `$(...)` captures it alone.
     process.stdout.write(`${token}\n`)
     process.stderr.write(
-      `Session for ${username} (${userId}) until ${expiresAt.toISOString()}. Set it as ADAMANT_SESSION.\n`,
+      `Session for ${username} (${userId}) until ${expiresAt.toISOString()}. Set it as SANJEEVANI_SESSION.\n`,
     )
   } finally {
     await db.$client.end()

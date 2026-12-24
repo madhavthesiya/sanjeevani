@@ -4,7 +4,7 @@ import {
   GithubRepositorySchema,
   type GithubInstallationStatus,
   type GithubRepository,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { repositories, type Db } from '../../db/client.ts'
 import { accessibleRepositories } from './repositoryAccess.ts'
 

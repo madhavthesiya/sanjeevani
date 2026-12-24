@@ -1,6 +1,6 @@
 ---
 name: performance-review
-description: Review a change to Adamant's run path (worker, agent graph, tool gateway, sandbox, model calls) for speed regressions against docs/performance.md. Use before opening a PR that touches those areas, or when asked why a run is slow.
+description: Review a change to Sanjeevani's run path (worker, agent graph, tool gateway, sandbox, model calls) for speed regressions against docs/performance.md. Use before opening a PR that touches those areas, or when asked why a run is slow.
 ---
 
 # Performance review

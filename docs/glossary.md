@@ -19,8 +19,8 @@ word does not make sense.
 | **Heal**         | Work out why a build is red, write a patch, prove it in a sandbox, open a pull request, and merge **that** PR.                                              |
 | **Heal path**    | The whole route from "GitHub says a build failed" to "that PR is merged". Drawn end to end in [backend-architecture.md](backend-architecture.md#heal-path). |
 | **Base SHA**     | The commit the build failed on. Every run starts from it.                                                                                                   |
-| **Agent branch** | `adamant/{run_id}` — the only ref the agent is allowed to push.                                                                                             |
-| **Eval repo**    | A small TypeScript repo with deliberately broken commits, used to test Adamant. Not this repo. The GitHub App is installed here.                            |
+| **Agent branch** | `sanjeevani/{run_id}` — the only ref the agent is allowed to push.                                                                                          |
+| **Eval repo**    | A small TypeScript repo with deliberately broken commits, used to test Sanjeevani. Not this repo. The GitHub App is installed here.                         |
 
 ## The machinery
 
@@ -40,18 +40,18 @@ word does not make sense.
 
 ## Permissions and safety
 
-| Term                   | Meaning                                                                                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **HITL**               | Human in the loop — later. The heal merges after a passing sandbox.                                                                           |
-| **merge_pull_request** | The only merge tool. It may merge the PR in `pr_publications` when the head is `adamant/{run_id}` and the latest sandbox verdict is `pass`.   |
-| **Tool**               | A named, allowlisted function the model may call (`get_failed_job_logs`), instead of running shell commands itself.                           |
-| **Tool gateway**       | The layer every tool call goes through. It checks the allowlist, scopes the call to the run's repo, redacts the arguments, and logs the call. |
-| **Fail closed**        | When a request is not explicitly allowed, deny it. An unknown tool is refused, not guessed at.                                                |
-| **Installation**       | A GitHub App installed on an account or org. It, not a user, is what grants Adamant access to a repo.                                         |
-| **Installation token** | A short-lived GitHub token minted from the installation. Held in worker memory until near expiry, then thrown away; stored nowhere.           |
-| **Delivery ID**        | GitHub's `X-GitHub-Delivery` header, unique per webhook delivery. Our deduplication key.                                                      |
-| **Idempotency key**    | What stops one event creating two runs: `workflow_run:{head_sha}`, or the client's `Idempotency-Key` header.                                  |
-| **Seeded user**        | The placeholder row in `users` that owns runs until a real account exists.                                                                    |
+| Term                   | Meaning                                                                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **HITL**               | Human in the loop — later. The heal merges after a passing sandbox.                                                                            |
+| **merge_pull_request** | The only merge tool. It may merge the PR in `pr_publications` when the head is `sanjeevani/{run_id}` and the latest sandbox verdict is `pass`. |
+| **Tool**               | A named, allowlisted function the model may call (`get_failed_job_logs`), instead of running shell commands itself.                            |
+| **Tool gateway**       | The layer every tool call goes through. It checks the allowlist, scopes the call to the run's repo, redacts the arguments, and logs the call.  |
+| **Fail closed**        | When a request is not explicitly allowed, deny it. An unknown tool is refused, not guessed at.                                                 |
+| **Installation**       | A GitHub App installed on an account or org. It, not a user, is what grants Sanjeevani access to a repo.                                       |
+| **Installation token** | A short-lived GitHub token minted from the installation. Held in worker memory until near expiry, then thrown away; stored nowhere.            |
+| **Delivery ID**        | GitHub's `X-GitHub-Delivery` header, unique per webhook delivery. Our deduplication key.                                                       |
+| **Idempotency key**    | What stops one event creating two runs: `workflow_run:{head_sha}`, or the client's `Idempotency-Key` header.                                   |
+| **Seeded user**        | The placeholder row in `users` that owns runs until a real account exists.                                                                     |
 
 ## Process
 

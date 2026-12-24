@@ -1,4 +1,4 @@
-import { type RunStatus } from '@adamant/desktop-contract'
+import { type RunStatus } from '@sanjeevani/desktop-contract'
 
 /**
  * Which heal changes raise an operating-system notification, and the record that keeps one

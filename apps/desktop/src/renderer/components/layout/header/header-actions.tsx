@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { ResourceMonitorPopover } from '@/components/resources/resource-monitor-popover'
-import { AdamantStatusSegment } from '@/components/status/adamant-status-segment'
+import { SanjeevaniStatusSegment } from '@/components/status/sanjeevani-status-segment'
 import { StatusBarUsageCluster } from '@/components/usage/status-bar-usage-cluster'
 import { GhostRegionPicture } from '@/components/layout-editor/ghost-region'
 import { LayoutRegionContextMenu } from '@/components/layout-editor/region-quick-verbs'
@@ -97,7 +97,7 @@ export function HeaderResourceRegion(props: {
       >
         {shown ? (
           <>
-            {props.placement === 'side-strip-collapsed' ? null : <AdamantStatusSegment />}
+            {props.placement === 'side-strip-collapsed' ? null : <SanjeevaniStatusSegment />}
             <ResourceMonitorPopover placement={props.placement} />
           </>
         ) : (

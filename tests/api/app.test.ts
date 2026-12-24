@@ -23,13 +23,13 @@ const payloads = {
   sessions: { user_id: 'user-1', token_hash: 'hash-1', expires_at: '2030-01-01T00:00:00.000Z' },
   'github-installations': {
     github_installation_id: '1001',
-    account_login: 'adamant',
+    account_login: 'sanjeevani',
     account_type: 'Organization',
   },
   repositories: {
     installation_id: 'installation-1',
     github_repo_id: '2001',
-    owner: 'adamant',
+    owner: 'sanjeevani',
     name: 'api',
   },
   runs: {
@@ -173,7 +173,7 @@ describe('schema CRUD contract', () => {
   })
 })
 
-describe('@adamant/api DB schema endpoints', () => {
+describe('@sanjeevani/api DB schema endpoints', () => {
   it('keeps the health endpoint available', async () => {
     const app = createApp()
     const response = await app.request('/health')

@@ -1,12 +1,12 @@
 import { appendFile } from 'node:fs/promises'
-import { type HealProvider } from '@adamant/contract'
+import { type HealProvider } from '@sanjeevani/contract'
 
 /**
  * Where a host keeps the tokens its CLI runs reported, one JSON line per run. The desktop app sets
  * it, so a provider whose account keeps its usage out of reach (Cursor on an API key) still has a
- * reading of what Adamant spent on it. Unset, nothing is written.
+ * reading of what Sanjeevani spent on it. Unset, nothing is written.
  */
-export const USAGE_LEDGER_ENV = 'ADAMANT_USAGE_LEDGER'
+export const USAGE_LEDGER_ENV = 'SANJEEVANI_USAGE_LEDGER'
 
 /** What one run reported spending. */
 export interface CliUsage {

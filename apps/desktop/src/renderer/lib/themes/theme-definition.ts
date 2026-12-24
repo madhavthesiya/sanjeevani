@@ -224,7 +224,7 @@ export function deriveThemeColors(
 
 /**
  * VS Code borders can be transparent or match surfaces that differ in
- * Adamant. Returns only the tokens it had to fix up, rather than mutating
+ * Sanjeevani. Returns only the tokens it had to fix up, rather than mutating
  * `colors` in place, so a caller decides when and how to merge them.
  */
 // culori's `wcagContrast` computes relative luminance from RGB channels only

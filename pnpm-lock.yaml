@@ -57,10 +57,10 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@adamant/contract':
+      '@sanjeevani/contract':
         specifier: workspace:*
         version: link:../../packages/contract
-      '@adamant/desktop-contract':
+      '@sanjeevani/desktop-contract':
         specifier: workspace:*
         version: link:../../packages/desktop-contract
       '@codemirror/autocomplete':
@@ -249,7 +249,7 @@ importers:
 
   server:
     dependencies:
-      '@adamant/contract':
+      '@sanjeevani/contract':
         specifier: workspace:*
         version: link:../packages/contract
       '@anthropic-ai/sdk':
@@ -331,7 +331,7 @@ importers:
 
   tests:
     dependencies:
-      '@adamant/contract':
+      '@sanjeevani/contract':
         specifier: workspace:*
         version: link:../packages/contract
       '@langchain/core':

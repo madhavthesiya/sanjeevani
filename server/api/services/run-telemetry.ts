@@ -13,7 +13,7 @@ import {
   type SandboxResult,
   RUN_LIST_DEFAULT_LIMIT,
   RUN_LIST_MAX_LIMIT,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { redactText } from '../../shared/redact.ts'
 
 export interface TelemetryRunRow {

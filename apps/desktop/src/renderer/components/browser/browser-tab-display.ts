@@ -1,4 +1,4 @@
-import { type BrowserTab } from '@adamant/desktop-contract'
+import { type BrowserTab } from '@sanjeevani/desktop-contract'
 
 /** A page's host with its port and without a leading `www.`: `github.com`, `localhost:3000`. */
 export function browserTabHost(url: string): string | null {

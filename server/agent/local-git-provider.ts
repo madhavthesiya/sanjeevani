@@ -13,7 +13,7 @@ import { GitDeniedError } from '../worker/git.ts'
 
 const MAX_READ_BYTES = 100 * 1024
 /** The identity the worker commits heals under (server/worker/git.ts). */
-const COMMIT_AUTHOR = { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' }
+const COMMIT_AUTHOR = { name: 'sanjeevani[bot]', email: 'sanjeevani[bot]@users.noreply.github.com' }
 
 /**
  * A resolved file is inside the worktree. `startsWith(root + sep)` misses Windows paths that

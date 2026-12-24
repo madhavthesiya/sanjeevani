@@ -5,11 +5,11 @@
  */
 
 const PORTS = [47821, 47822, 47823, 47824, 47825] as const
-const PAIR_KEY = 'adamant:local-host-pair'
+const PAIR_KEY = 'sanjeevani:local-host-pair'
 
 export class LocalHostUnavailableError extends Error {
   constructor() {
-    super('Adamant is not running on this computer.')
+    super('Sanjeevani is not running on this computer.')
     this.name = 'LocalHostUnavailableError'
   }
 }

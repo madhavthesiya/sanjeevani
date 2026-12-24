@@ -16,7 +16,7 @@ import {
   type WorkspaceStatus,
   type WorkspaceWorktrees,
   type WorktreeSweep,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   describeGitFailure,
   isAbsolutePath,
@@ -575,7 +575,7 @@ async function sweepGroup(group: WorkspaceWorktrees): Promise<SweepEntry[]> {
   const base = await defaultBranchOf(group.workspace.path)
   return Promise.all(
     linked.map(async (worktree): Promise<SweepEntry> => {
-      // Asked only where the answer decides it: a clean worktree Adamant created.
+      // Asked only where the answer decides it: a clean worktree Sanjeevani created.
       const compared =
         base !== null &&
         worktree.managed &&

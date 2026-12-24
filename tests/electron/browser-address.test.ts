@@ -56,7 +56,7 @@ describe('address field: what a tab loads', () => {
       'ws://example.com',
       'mailto:someone@example.com',
       'vscode://file/etc/passwd',
-      'adamant://settings',
+      'sanjeevani://settings',
       'smb://attacker.example/share',
     ]) {
       assert.equal(browserAddress(address), null, address)
@@ -113,14 +113,14 @@ describe('what main reports about a page', () => {
 
   it('does not tell a page which app it is in', () => {
     const mac =
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) adamant/0.1.0 Chrome/146.0.0.0 Electron/45.1.0 Safari/537.36'
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) sanjeevani/0.1.0 Chrome/146.0.0.0 Electron/45.1.0 Safari/537.36'
     assert.equal(
       browserUserAgent(mac),
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36',
     )
     const windows =
-      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Adamant/1.2.3-beta.1 Chrome/146.0.0.0 Electron/45.1.0 Safari/537.36'
-    assert.doesNotMatch(browserUserAgent(windows), /adamant|electron/i)
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Sanjeevani/1.2.3-beta.1 Chrome/146.0.0.0 Electron/45.1.0 Safari/537.36'
+    assert.doesNotMatch(browserUserAgent(windows), /sanjeevani|electron/i)
     assert.match(browserUserAgent(windows), /Chrome\/146\.0\.0\.0 Safari\/537\.36$/)
   })
 })

@@ -4,7 +4,7 @@ import {
   type AuthStatus,
   type GithubAccountRepo,
   type GithubAccountRepoList,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { getAuthStatus, getGithubInstall, listRepositories } from './api-client'
 import { githubLogin } from './avatar.mjs'
 import {
@@ -49,7 +49,7 @@ async function listPublic(login: string): Promise<ParsedGhRepo[]> {
     {
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'Adamant',
+        'User-Agent': 'Sanjeevani',
       },
       redirect: 'error',
       signal: AbortSignal.timeout(15_000),
@@ -109,7 +109,7 @@ function toAccountRepos(
 /**
  * Repositories the signed-in person can see on GitHub. `gh` first, so private repositories
  * are included and the token never enters this process. Without `gh`, the public repositories
- * of the GitHub account they used to sign in to Adamant.
+ * of the GitHub account they used to sign in to Sanjeevani.
  */
 export async function listGithubAccountRepos(): Promise<GithubAccountRepoList> {
   shown = undefined

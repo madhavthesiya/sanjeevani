@@ -5,7 +5,7 @@ import {
   IpcChannel,
   type BrowserTabBounds,
   type BrowserTabCommand,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { BROWSER_ADDRESS_MAX_LENGTH } from '../browser/address.mjs'
 import { boundsArgument } from '../browser/bounds.mjs'
 import {

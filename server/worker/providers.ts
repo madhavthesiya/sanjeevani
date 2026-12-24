@@ -52,10 +52,10 @@ export { type SandboxSettings }
 
 export function readSandboxSettings(env = process.env): SandboxSettings {
   return {
-    image: env.ADAMANT_SANDBOX_IMAGE ?? 'node:22-bookworm-slim',
-    installCommand: env.ADAMANT_SANDBOX_INSTALL ?? DEFAULT_NODE_INSTALL,
-    testCommand: env.ADAMANT_SANDBOX_TEST ?? DEFAULT_NODE_TEST,
-    ...(env.ADAMANT_SANDBOX_WORKDIR ? { workdir: env.ADAMANT_SANDBOX_WORKDIR } : {}),
+    image: env.SANJEEVANI_SANDBOX_IMAGE ?? 'node:22-bookworm-slim',
+    installCommand: env.SANJEEVANI_SANDBOX_INSTALL ?? DEFAULT_NODE_INSTALL,
+    testCommand: env.SANJEEVANI_SANDBOX_TEST ?? DEFAULT_NODE_TEST,
+    ...(env.SANJEEVANI_SANDBOX_WORKDIR ? { workdir: env.SANJEEVANI_SANDBOX_WORKDIR } : {}),
   }
 }
 
@@ -111,7 +111,7 @@ export function createRunProviders(options: RunProviderOptions): RunProviders {
     }
   }
 
-  const workspaceRoot = options.workspaceRoot ?? path.join(os.tmpdir(), 'adamant-workspaces')
+  const workspaceRoot = options.workspaceRoot ?? path.join(os.tmpdir(), 'sanjeevani-workspaces')
   const workspacePath = path.join(workspaceRoot, run.runId)
   // Keyed by repository, so a run reads only what earlier runs of the same
   // repository wrote. Under the workspace root because the sandbox host mounts

@@ -1,4 +1,4 @@
-import { type RunStatus, type SandboxVerdict } from '@adamant/desktop-contract'
+import { type RunStatus, type SandboxVerdict } from '@sanjeevani/desktop-contract'
 
 /** Human words for each status, used everywhere a status is shown. */
 export const HEAL_STATUS_LABEL: Readonly<Record<RunStatus, string>> = {

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
-import { describeUnavailableReason } from '@adamant/contract'
+import { describeUnavailableReason } from '@sanjeevani/contract'
 import { readHealCatalog } from '../../server/agent/heal-models.ts'
 import {
   modelEndpoint,
@@ -27,7 +27,7 @@ function jwt(exp: number): string {
 }
 
 function homeWith(auth: unknown, config?: string): string {
-  const dir = mkdtempSync(path.join(tmpdir(), 'adamant-heal-auth-'))
+  const dir = mkdtempSync(path.join(tmpdir(), 'sanjeevani-heal-auth-'))
   writeFileSync(path.join(dir, 'auth.json'), JSON.stringify(auth))
   if (config !== undefined) writeFileSync(path.join(dir, 'config.toml'), config)
   return dir
@@ -81,7 +81,7 @@ describe('heal authentication architecture', () => {
   })
 
   it('3. remote webhook healing uses server-managed credentials (NEON_AI_GATEWAY_TOKEN or OPENAI_API_KEY)', () => {
-    const emptyHome = mkdtempSync(path.join(tmpdir(), 'adamant-empty-'))
+    const emptyHome = mkdtempSync(path.join(tmpdir(), 'sanjeevani-empty-'))
     try {
       // Server worker with OPENAI_API_KEY
       const serverEnv: NodeJS.ProcessEnv = {
@@ -110,7 +110,7 @@ describe('heal authentication architecture', () => {
   })
 
   it('4. missing VPS credentials produce worker_unconfigured without asking for API key', async () => {
-    const emptyHome = mkdtempSync(path.join(tmpdir(), 'adamant-vps-empty-'))
+    const emptyHome = mkdtempSync(path.join(tmpdir(), 'sanjeevani-vps-empty-'))
     try {
       const vpsEnv: NodeJS.ProcessEnv = { CODEX_HOME: emptyHome }
       const reach = providerReach('codex', vpsEnv, () => null)

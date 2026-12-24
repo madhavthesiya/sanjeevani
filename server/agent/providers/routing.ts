@@ -1,4 +1,4 @@
-import { type HealLimitPolicy, type HealModelChoice, type HealProvider } from '@adamant/contract'
+import { type HealLimitPolicy, type HealModelChoice, type HealProvider } from '@sanjeevani/contract'
 import { type RepairProvider } from '../deps.ts'
 import { type RunRecorder } from '../recorder.ts'
 import {

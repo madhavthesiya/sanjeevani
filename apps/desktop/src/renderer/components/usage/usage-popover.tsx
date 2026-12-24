@@ -5,7 +5,7 @@ import {
   type ProviderDailyUsage,
   type ProviderModelUsage,
   type ProviderUsage,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { useColumnOverlayPlacement } from '@/components/layout/column-edge-context'
 import { ProviderIcon } from '@/components/providers/provider-icon'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
@@ -838,7 +838,7 @@ function UsageActivityDetail(props: {
 }
 
 /**
- * When the CLI wrote the reading, not when Adamant last asked: a reading re-read a second ago
+ * When the CLI wrote the reading, not when Sanjeevani last asked: a reading re-read a second ago
  * can still be a day old, and the age of the numbers is the one a reader acts on.
  */
 function UpdatedLabel(props: {

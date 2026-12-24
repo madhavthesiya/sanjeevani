@@ -1,5 +1,5 @@
 import { win32 } from 'node:path'
-import { PROVIDER_BINARIES, type ProviderId } from '@adamant/contract'
+import { PROVIDER_BINARIES, type ProviderId } from '@sanjeevani/contract'
 
 /**
  * Where a coding-agent CLI is installed. Shared by the desktop detector and `findCli`, so a

@@ -1,4 +1,4 @@
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import { PublicError } from '../../../../../packages/contract/src/errors.ts'
 import * as api from '../api-client'
 import { forgetLocalLlmData } from '../provider-profiles'

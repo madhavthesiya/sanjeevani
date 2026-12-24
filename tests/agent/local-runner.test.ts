@@ -7,7 +7,7 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { LocalHealRunner } from '../../server/agent/local-runner.ts'
 import { LocalRunRecorder } from '../../server/agent/local-recorder.ts'
-import { LOCAL_RUNNER_EVENT_TYPES } from '@adamant/contract'
+import { LOCAL_RUNNER_EVENT_TYPES } from '@sanjeevani/contract'
 import { type SandboxOutcome, type SandboxProvider } from '../../server/agent/deps.ts'
 
 import { ScriptedDeepModel, finalRepair } from '../helpers/deep-model.ts'

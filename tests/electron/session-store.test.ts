@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { it } from 'node:test'
 
 it('revokes the persisted session when signing out during a cold restore', async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'adamant-session-'))
+  const directory = await mkdtemp(join(tmpdir(), 'sanjeevani-session-'))
   t.after(() => rm(directory, { recursive: true, force: true }))
   const file = join(directory, 'session.bin')
   await writeFile(file, 'previous-token')

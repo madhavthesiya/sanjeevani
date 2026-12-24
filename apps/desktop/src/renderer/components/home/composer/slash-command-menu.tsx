@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 
 const KIND_LABEL = { skill: 'Skill', command: 'Command' } as const
 
-/** What a row is, in a word: Adamant's own, or a skill or command and whose it is. */
+/** What a row is, in a word: Sanjeevani's own, or a skill or command and whose it is. */
 function badgeOf(item: SlashMenuItem): string {
-  if (item.origin === 'local') return 'Adamant'
+  if (item.origin === 'local') return 'Sanjeevani'
   return item.source === 'project'
     ? `Project ${KIND_LABEL[item.kind].toLowerCase()}`
     : KIND_LABEL[item.kind]

@@ -23,7 +23,7 @@ const { useWorkspaceSelectionStore } = await import(
   `${SRC}/stores/workspaces/workspace-selection-store.ts`
 )
 
-const ROOT = '/Users/a/.adamant/worktrees'
+const ROOT = '/Users/a/.sanjeevani/worktrees'
 
 const worktree = (overrides: Record<string, unknown> = {}) => ({
   path: `${ROOT}/acme__app/fix-a`,
@@ -40,7 +40,7 @@ const worktree = (overrides: Record<string, unknown> = {}) => ({
 
 const NAMES = [
   'main',
-  'adamant-local/brave-otter',
+  'sanjeevani-local/brave-otter',
   'fix/a.b_c-1',
   'a'.repeat(200),
   '',
@@ -64,10 +64,10 @@ const NAMES = [
   'tilde~1',
   '$(id)',
   'ünicode',
-  'adamant/run-1',
-  'Adamant/x',
-  'adamant',
-  'adamantine',
+  'sanjeevani/run-1',
+  'Sanjeevani/x',
+  'sanjeevani',
+  'sanjeevaniine',
 ]
 
 describe('the form and main agree on a branch name', () => {
@@ -83,13 +83,13 @@ describe('the form and main agree on a branch name', () => {
     assert.match(worktreeBranchNameError('has space'), /spaces/)
     assert.match(worktreeBranchNameError('-b'), /start with "-"/)
     assert.match(worktreeBranchNameError('a..b'), /"\.\."/)
-    assert.match(worktreeBranchNameError('adamant/run-1'), /reserved/)
+    assert.match(worktreeBranchNameError('sanjeevani/run-1'), /reserved/)
   })
 
   it('proposes a name under the prefix that main accepts', () => {
     for (let round = 0; round < 50; round += 1) {
-      const name = proposeWorktreeBranch('adamant-local/')
-      assert.ok(name.startsWith('adamant-local/'), name)
+      const name = proposeWorktreeBranch('sanjeevani-local/')
+      assert.ok(name.startsWith('sanjeevani-local/'), name)
       assert.equal(worktreeBranchNameError(name), null, name)
       assert.equal(isValidBranchName(name), true, name)
     }
@@ -99,12 +99,12 @@ describe('the form and main agree on a branch name', () => {
 describe('the form and main agree on the folder', () => {
   it('previews the directory main will create', () => {
     const cases: Array<[string, { name: string; remote: string | null }, string]> = [
-      [ROOT, { name: 'app', remote: 'acme/app' }, 'adamant-local/brave-otter'],
+      [ROOT, { name: 'app', remote: 'acme/app' }, 'sanjeevani-local/brave-otter'],
       [`${ROOT}/`, { name: 'my app!', remote: null }, 'fix/a'],
       [ROOT, { name: '.dotfiles', remote: null }, 'x'],
       [ROOT, { name: 'app', remote: 'acme/app/extra' }, 'a/b/c'],
       [ROOT, { name: '..', remote: '../..' }, 'v1.2.3'],
-      ['C:\\Users\\a\\.adamant\\worktrees', { name: 'app', remote: 'acme/app' }, 'fix/a'],
+      ['C:\\Users\\a\\.sanjeevani\\worktrees', { name: 'app', remote: 'acme/app' }, 'fix/a'],
     ]
     for (const [root, workspace, branch] of cases) {
       assert.equal(
@@ -203,10 +203,10 @@ describe('the chip label', () => {
   })
 
   it('names the new branch and where it starts from', () => {
-    const next = label({ mode: 'new-worktree', draftBranch: 'adamant-local/brave-otter' })
+    const next = label({ mode: 'new-worktree', draftBranch: 'sanjeevani-local/brave-otter' })
     assert.deepEqual(
       [next.icon, next.target, next.source],
-      ['worktree', 'adamant-local/brave-otter', 'main'],
+      ['worktree', 'sanjeevani-local/brave-otter', 'main'],
     )
     assert.equal(label({ mode: 'new-worktree' }).target, 'New worktree')
   })
@@ -254,11 +254,11 @@ describe('the workspace selection store', () => {
   it('switching folder drops the other folder’s worktree but keeps a typed branch name', () => {
     state().selectWorkspace('/a/app')
     state().selectWorktree(`${ROOT}/acme__app/fix-a`)
-    state().setDraftBranch('adamant-local/brave-otter')
+    state().setDraftBranch('sanjeevani-local/brave-otter')
     state().selectWorkspace('/a/lib')
     assert.deepEqual(
       [state().workspacePath, state().mode, state().worktreePath, state().draftBranch],
-      ['/a/lib', 'local', null, 'adamant-local/brave-otter'],
+      ['/a/lib', 'local', null, 'sanjeevani-local/brave-otter'],
     )
   })
 

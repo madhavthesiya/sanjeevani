@@ -1,12 +1,12 @@
 import { alwaysAvailable } from '@/lib/settings/settings-availability'
 import { defineSettingsSection } from '@/lib/settings-search/settings-definitions'
 
-/** Settings ▸ Merge mode: whether Adamant merges its own pull request. */
+/** Settings ▸ Merge mode: whether Sanjeevani merges its own pull request. */
 export const MERGE_MODE = defineSettingsSection('merge-mode', {
   page: {
     availableWhen: alwaysAvailable,
     label: 'Merge mode',
-    description: 'Whether Adamant merges the pull request it opens, or leaves it for you.',
+    description: 'Whether Sanjeevani merges the pull request it opens, or leaves it for you.',
     keywords: ['merge', 'auto', 'manual', 'review', 'pull request', 'pr'],
   },
   merging: {
@@ -24,7 +24,7 @@ export const MERGE_MODE = defineSettingsSection('merge-mode', {
     search: { anchor: 'merge-mode-auto-merge' },
     label: 'Merge fixes automatically',
     description:
-      'On: once the sandbox passes, Adamant merges its own pull request. Off: the pull request waits for your review. Saved to your account, so heals that start while this app is closed follow it too.',
+      'On: once the sandbox passes, Sanjeevani merges its own pull request. Off: the pull request waits for your review. Saved to your account, so heals that start while this app is closed follow it too.',
     availableWhen: alwaysAvailable,
     keywords: ['auto merge', 'automatic', 'manual', 'review', 'sandbox', 'pull request', 'wait'],
   },
@@ -34,7 +34,7 @@ export const MERGE_MODE = defineSettingsSection('merge-mode', {
     kind: 'row',
     group: 'merging',
     search: { anchor: 'merge-mode-guardrails' },
-    label: 'What Adamant will and will not merge',
+    label: 'What Sanjeevani will and will not merge',
     description:
       'Only the pull request it opened for that heal, and only after a passing sandbox result. It never force-pushes and never merges anyone else’s work, in either mode.',
     availableWhen: alwaysAvailable,

@@ -102,7 +102,7 @@ describe('GitHub App client', () => {
       installationId: '99',
       owner: 'acme',
       name: 'eval',
-      head: 'adamant/run-1',
+      head: 'sanjeevani/run-1',
       base: 'main',
       title: 'fix',
       body: 'body',
@@ -111,7 +111,7 @@ describe('GitHub App client', () => {
       installationId: '99',
       owner: 'acme',
       name: 'eval',
-      head: 'adamant/run-1',
+      head: 'sanjeevani/run-1',
       base: 'main',
       title: 'fix',
       body: 'body',
@@ -281,7 +281,7 @@ describe('GitHub App client', () => {
   const ourPr = (overrides: Record<string, unknown> = {}) => ({
     state: 'open',
     merged: false,
-    head: { ref: 'adamant/run-1', sha: tested, repo: { full_name: 'acme/eval' } },
+    head: { ref: 'sanjeevani/run-1', sha: tested, repo: { full_name: 'acme/eval' } },
     ...overrides,
   })
 
@@ -291,9 +291,9 @@ describe('GitHub App client', () => {
       owner: 'acme',
       name: 'eval',
       prNumber: 7,
-      headRef: 'adamant/run-1',
+      headRef: 'sanjeevani/run-1',
       headSha: tested,
-      commitTitle: 'Adamant run run-1 (#7)',
+      commitTitle: 'Sanjeevani run run-1 (#7)',
     })
 
   it('squash merges the pull request it is given once its head checks out', async () => {
@@ -319,8 +319,10 @@ describe('GitHub App client', () => {
   it('refuses to merge a pull request whose head is not this run on this repo', async () => {
     const heads = [
       ourPr({ head: { ref: 'feature/x', sha: tested, repo: { full_name: 'acme/eval' } } }),
-      ourPr({ head: { ref: 'adamant/run-1', sha: tested, repo: { full_name: 'mallory/eval' } } }),
-      ourPr({ head: { ref: 'adamant/run-1', sha: tested, repo: null } }),
+      ourPr({
+        head: { ref: 'sanjeevani/run-1', sha: tested, repo: { full_name: 'mallory/eval' } },
+      }),
+      ourPr({ head: { ref: 'sanjeevani/run-1', sha: tested, repo: null } }),
       ourPr({ state: 'closed' }),
       ourPr({ merged: true }),
     ]
@@ -346,7 +348,7 @@ describe('GitHub App client', () => {
       '/access_tokens': { token: 'ghs_minted' },
       'PUT /pulls/7/merge': { merged: true },
       'GET /pulls/7': ourPr({
-        head: { ref: 'adamant/run-1', sha: 'beef'.repeat(10), repo: { full_name: 'acme/eval' } },
+        head: { ref: 'sanjeevani/run-1', sha: 'beef'.repeat(10), repo: { full_name: 'acme/eval' } },
       }),
     })
 
@@ -390,7 +392,7 @@ describe('GitHub App client', () => {
     assert.deepEqual(state, {
       state: 'closed',
       merged: true,
-      headRef: 'adamant/run-1',
+      headRef: 'sanjeevani/run-1',
       headSha: tested,
       headRepoFullName: 'acme/eval',
       mergeable: null,
@@ -588,7 +590,7 @@ describe('GitHub App client', () => {
         owner: 'acme',
         name: 'eval',
         prNumber: 7,
-        headRef: 'adamant/run-1',
+        headRef: 'sanjeevani/run-1',
         headSha: tested,
         commitTitle: 'title',
       }),
@@ -618,7 +620,7 @@ describe('GitHub App client', () => {
         owner: 'acme',
         name: 'eval',
         prNumber: 7,
-        headRef: 'adamant/run-1',
+        headRef: 'sanjeevani/run-1',
         headSha: tested,
         commitTitle: 'title',
       }),
@@ -706,11 +708,11 @@ describe('GitHub App configuration', () => {
     const resolved = readGitHubAppConfig({
       GITHUB_APP_ID: '1',
       GITHUB_APP_PRIVATE_KEY: privateKey,
-      GITHUB_APP_SLUG: 'adamant-ci',
+      GITHUB_APP_SLUG: 'sanjeevani-ci',
       GITHUB_APP_BOT_USER_ID: '77777',
     })
 
-    assert.equal(resolved?.appSlug, 'adamant-ci')
+    assert.equal(resolved?.appSlug, 'sanjeevani-ci')
     assert.equal(resolved?.botUserId, '77777')
   })
 })

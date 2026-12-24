@@ -1,6 +1,6 @@
 import { Fragment, type ComponentProps, type MouseEvent, type ReactNode } from 'react'
 import { Gauge } from 'lucide-react'
-import { PROVIDER_IDS, type ProviderId, type ProviderUsage } from '@adamant/desktop-contract'
+import { PROVIDER_IDS, type ProviderId, type ProviderUsage } from '@sanjeevani/desktop-contract'
 import { useColumnOverlayPlacement } from '@/components/layout/column-edge-context'
 import { StatusBarMiniBar } from '@/components/layout/status-bar/status-bar-mini-bar'
 import { STATUS_BAR_MENU_EXEMPT_ATTRIBUTE } from '@/components/layout/status-bar/status-bar-visibility-menu'

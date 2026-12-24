@@ -17,9 +17,9 @@ export type WatchedChange =
 
 // Files under `.git` whose change means `git status` or the branch may read differently.
 const GIT_STATE = /^(?:index|HEAD|ORIG_HEAD|MERGE_HEAD|packed-refs|refs\/.+)$/
-// A save writes `.<name>.adamant-<nonce>.tmp` beside the file and renames it over (see
+// A save writes `.<name>.sanjeevani-<nonce>.tmp` beside the file and renames it over (see
 // workspace-file-write-rules.mts); the rename itself is reported under the file's own name.
-const SAVE_TEMPORARY = /^\..+\.adamant-[0-9a-f-]+\.tmp$/
+const SAVE_TEMPORARY = /^\..+\.sanjeevani-[0-9a-f-]+\.tmp$/
 // Never shown in the tree and often churned by tools: a dependency install would otherwise send
 // thousands of paths nobody is looking at.
 const NOISY_SEGMENTS = new Set(['node_modules', '.DS_Store'])

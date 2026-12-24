@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ChevronsUpDown, Dices } from 'lucide-react'
-import { type Workspace, type Worktree } from '@adamant/desktop-contract'
+import { type Workspace, type Worktree } from '@sanjeevani/desktop-contract'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -36,7 +36,7 @@ const SUGGEST_LABEL = 'Suggest another name'
 export interface NewWorktreeFormProps {
   /** The folder the worktree is made from. */
   readonly workspace: Workspace
-  /** Adamant's worktrees root, or an empty string while it is not known yet. */
+  /** Sanjeevani's worktrees root, or an empty string while it is not known yet. */
   readonly root: string
   /** This folder's worktrees, to catch a branch that is already checked out before asking git. */
   readonly worktrees: ReadonlyArray<Worktree>

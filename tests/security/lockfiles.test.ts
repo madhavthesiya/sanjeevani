@@ -242,7 +242,7 @@ describe('Lockfile reader: pnpm pnpm-lock.yaml', () => {
     })
 
     assert.equal(
-      manifest.packages.some((p) => p.name.includes('@adamant/pkg-a')),
+      manifest.packages.some((p) => p.name.includes('@sanjeevani/pkg-a')),
       false,
     )
   })

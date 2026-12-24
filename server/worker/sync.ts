@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { and, count, desc, eq, inArray, sql } from 'drizzle-orm'
-import { type ConflictRepair, type VulnerabilityRepair } from '@adamant/contract'
+import { type ConflictRepair, type VulnerabilityRepair } from '@sanjeevani/contract'
 import { type WebhookStore } from '../api/services/webhookStore.ts'
 import { HEAL_ATTEMPT_CEILING, isRepeatedDiffNotice } from '../agent/repeated-diff.ts'
 import {
@@ -338,7 +338,7 @@ export async function syncGithub(
         pr.merged &&
         run.headSha !== null &&
         pr.headSha.toLowerCase() === run.headSha.toLowerCase() &&
-        pr.headRef === `adamant/${run.runId}` &&
+        pr.headRef === `sanjeevani/${run.runId}` &&
         pr.headRepoFullName === `${run.owner}/${run.name}`.toLowerCase()
       const outcome = tested ? 'succeeded' : !pr.merged && pr.state === 'closed' ? 'aborted' : null
       if (
@@ -598,7 +598,7 @@ export function createPostgresSyncStore(db: Db, webhookStore: WebhookStore): Syn
             pub?.headSha &&
             merged &&
             merged.headSha.toLowerCase() === pub.headSha.toLowerCase() &&
-            merged.headRef === `adamant/${runId}` &&
+            merged.headRef === `sanjeevani/${runId}` &&
             merged.headRepoFullName?.toLowerCase() === `${pub.owner}/${pub.name}`.toLowerCase()
           if (!matches) return false
         }

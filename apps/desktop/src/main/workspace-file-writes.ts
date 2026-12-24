@@ -6,7 +6,7 @@ import {
   WORKSPACE_FILE_WRITE_MAX_BYTES,
   type WorkspaceFileWrite,
   type WorkspaceFileWriteResult,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { isPathInside } from './git-worktrees.mjs'
 import { relativePathSegments } from './workspace-file-rules.mjs'
 import { fileRevision, temporarySiblingName, writeDecision } from './workspace-file-write-rules.mjs'

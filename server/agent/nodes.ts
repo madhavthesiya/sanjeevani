@@ -593,7 +593,7 @@ export const createNodes = (deps: AgentDependencies) => {
           ? {}
           : { failureReason: sandboxFailureReason(outcome.verdict, outcome.output) }),
       })
-      // `adamant watch` shows each attempt's verdict; the rows above are not on the feed.
+      // `sanjeevani watch` shows each attempt's verdict; the rows above are not on the feed.
       // The output is not stored anywhere, so the test counts the run's validation summary
       // reports are read from it here; without them every validation read as partial.
       const counts = exactTestCounts(outcome.output)
@@ -927,7 +927,7 @@ export const createNodes = (deps: AgentDependencies) => {
           again?.merged &&
           tested &&
           again.headSha.toLowerCase() === tested.toLowerCase() &&
-          again.headRef === `adamant/${state.runId}` &&
+          again.headRef === `sanjeevani/${state.runId}` &&
           again.headRepoFullName === expectedRepo
         ) {
           await deps.recorder.audit('run.merged', {

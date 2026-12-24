@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { type RepositoryActivity, type RunSummary } from '@adamant/desktop-contract'
+import { type RepositoryActivity, type RunSummary } from '@sanjeevani/desktop-contract'
 import { RepositorySurface } from '@/components/repositories/repository-surface'
 import { renderWithProviders } from './test-utils'
 

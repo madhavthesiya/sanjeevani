@@ -1,5 +1,5 @@
 /**
- * Loopback control plane so the Vercel web UI can drive local Adamant features
+ * Loopback control plane so the Vercel web UI can drive local Sanjeevani features
  * (worktrees, provider detection, agent prompts) when this desktop app is running.
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
@@ -8,7 +8,7 @@ import { accessSync, constants as fsConstants } from 'node:fs'
 import { homedir } from 'node:os'
 import type { AddressInfo } from 'node:net'
 import { BrowserWindow } from 'electron'
-import { PROVIDER_IDS } from '@adamant/desktop-contract'
+import { PROVIDER_IDS } from '@sanjeevani/desktop-contract'
 import { cancelAgentPrompt, getAgentPrompt, startAgentPrompt } from './agent-prompts'
 import { type LocalHostClient } from './local-host-client'
 import { detectProviders, providerSearchDirs } from './providers-detect.mjs'
@@ -25,14 +25,10 @@ import {
 /** Ports the web client probes, in order. */
 export const WEB_HOST_PORTS = [47821, 47822, 47823, 47824, 47825] as const
 
-const DEFAULT_WEB_ORIGINS = [
-  'https://adamant-alpha.vercel.app',
-  'http://localhost:5273',
-  'http://127.0.0.1:5273',
-]
+const DEFAULT_WEB_ORIGINS = ['http://localhost:5273', 'http://127.0.0.1:5273']
 
 function webOrigins(): ReadonlySet<string> {
-  const extra = (process.env.ADAMANT_WEB_ORIGINS ?? '')
+  const extra = (process.env.SANJEEVANI_WEB_ORIGINS ?? '')
     .split(',')
     .map((part) => part.trim())
     .filter(Boolean)
@@ -209,7 +205,7 @@ export async function startWebHostBridge(
           reply(response, 404, {
             error:
               method.startsWith('listTerminal') || method.includes('Terminal')
-                ? 'Terminals need the Adamant desktop window.'
+                ? 'Terminals need the Sanjeevani desktop window.'
                 : `Unknown method: ${method}`,
           })
           return

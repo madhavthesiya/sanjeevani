@@ -1,4 +1,4 @@
-import { type ConflictRepair } from '@adamant/contract'
+import { type ConflictRepair } from '@sanjeevani/contract'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import * as fs from 'node:fs/promises'
@@ -213,7 +213,9 @@ function assertPushRefspecs(args: readonly string[]): void {
       throw new GitDeniedError('Deleting a remote ref is denied.')
     }
     if (arg.startsWith('--force-with-lease=')) {
-      if (!/^--force-with-lease=refs\/heads\/adamant\/[a-zA-Z0-9_.-]+:[0-9a-fA-F]{40}$/.test(arg)) {
+      if (
+        !/^--force-with-lease=refs\/heads\/sanjeevani\/[a-zA-Z0-9_.-]+:[0-9a-fA-F]{40}$/.test(arg)
+      ) {
         throw new GitDeniedError(
           `git push ${arg} is denied: only agent branch leases with full SHAs are allowed.`,
         )
@@ -296,12 +298,12 @@ export function askpassScript(platform: NodeJS.Platform = process.platform): {
     const node = process.execPath.replace(/"/g, '')
     return {
       filename: 'askpass.cmd',
-      body: `@echo off\r\nset ELECTRON_RUN_AS_NODE=1\r\n"${node}" -e "process.stdout.write(process.env.ADAMANT_GIT_TOKEN||'')"\r\n`,
+      body: `@echo off\r\nset ELECTRON_RUN_AS_NODE=1\r\n"${node}" -e "process.stdout.write(process.env.SANJEEVANI_GIT_TOKEN||'')"\r\n`,
     }
   }
   return {
     filename: 'askpass.sh',
-    body: '#!/bin/sh\nprintf %s "$ADAMANT_GIT_TOKEN"\n',
+    body: '#!/bin/sh\nprintf %s "$SANJEEVANI_GIT_TOKEN"\n',
   }
 }
 
@@ -393,7 +395,7 @@ export class GitWorkspace {
   }
 
   get agentBranch(): string {
-    return `adamant/${this.options.runId}`
+    return `sanjeevani/${this.options.runId}`
   }
 
   get remoteUrl(): string {
@@ -415,8 +417,8 @@ export class GitWorkspace {
     await fs.mkdir(this.options.dir, { recursive: true })
     await this.own(this.options.dir)
     await this.run(['init', '--quiet'])
-    await this.run(['config', 'user.name', 'adamant[bot]'])
-    await this.run(['config', 'user.email', 'adamant[bot]@users.noreply.github.com'])
+    await this.run(['config', 'user.name', 'sanjeevani[bot]'])
+    await this.run(['config', 'user.email', 'sanjeevani[bot]@users.noreply.github.com'])
     await this.run(['config', 'commit.gpgsign', 'false'])
     await this.run(['remote', 'add', 'origin', this.remoteUrl])
     // Never part of a candidate, and kept whole across the resets between them.
@@ -687,7 +689,7 @@ export class GitWorkspace {
   }
 
   /**
-   * Always `HEAD:refs/heads/adamant/{run_id}`, never a ref the model chose.
+   * Always `HEAD:refs/heads/sanjeevani/{run_id}`, never a ref the model chose.
    * Resolves to the commit pushed, which the merge is later pinned to.
    * Optionally accepts `expectedRemoteSha` to specify `--force-with-lease`.
    */
@@ -745,7 +747,7 @@ export class GitWorkspace {
 
     if (options?.authenticated) {
       env.GIT_ASKPASS = await this.ensureAskpass()
-      env.ADAMANT_GIT_TOKEN = await this.options.token()
+      env.SANJEEVANI_GIT_TOKEN = await this.options.token()
     }
 
     const result = await this.exec(args, {
@@ -756,7 +758,7 @@ export class GitWorkspace {
     })
 
     if (result.code !== 0 && !options?.allowedExitCodes?.includes(result.code)) {
-      const secrets = env.ADAMANT_GIT_TOKEN ? [env.ADAMANT_GIT_TOKEN] : []
+      const secrets = env.SANJEEVANI_GIT_TOKEN ? [env.SANJEEVANI_GIT_TOKEN] : []
       const detail = redactText(result.stderr.trim() || result.stdout.trim(), secrets)
       throw new GitCommandError(`git ${args[0]} failed (${result.code}): ${detail}`, result.code)
     }
@@ -797,8 +799,8 @@ export class GitWorkspace {
 
   /** Identity and the sandbox exclude, on a linked worktree whose `.git` is a file. */
   private async configureCheckout(): Promise<void> {
-    await this.run(['config', 'user.name', 'adamant[bot]'])
-    await this.run(['config', 'user.email', 'adamant[bot]@users.noreply.github.com'])
+    await this.run(['config', 'user.name', 'sanjeevani[bot]'])
+    await this.run(['config', 'user.email', 'sanjeevani[bot]@users.noreply.github.com'])
     await this.run(['config', 'commit.gpgsign', 'false'])
     const info = (await this.run(['rev-parse', '--git-path', 'info'])).stdout.trim()
     const dir = path.resolve(this.options.dir, info)
@@ -811,7 +813,7 @@ export class GitWorkspace {
   private async ensureAskpass(): Promise<string> {
     if (this.askpassPath) return this.askpassPath
 
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-askpass-'))
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-askpass-'))
     const script = askpassScript()
     const file = path.join(dir, script.filename)
     await fs.writeFile(file, script.body, { mode: 0o700 })

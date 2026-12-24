@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { HealModelIdSchema, type HealEffort } from '@adamant/contract'
+import { HealModelIdSchema, type HealEffort } from '@sanjeevani/contract'
 
 export const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1'
 export const OPENROUTER_MODEL_ID = /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._:/-]*$/i

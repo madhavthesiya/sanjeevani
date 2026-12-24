@@ -1,4 +1,4 @@
-import { externalUrl } from '@adamant/desktop-contract'
+import { externalUrl } from '@sanjeevani/desktop-contract'
 
 /**
  * Opens a link printed in a terminal. A program can print any text as a link, so only a web

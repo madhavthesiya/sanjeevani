@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useEffectEvent, useState } from 'react'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
-  type AdamantApi,
+  type SanjeevaniApi,
   type BrowserTab,
   type BrowserTabBounds,
   type BrowserTabCommand,
   type BrowserTabOpened,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { browserMutationKeys, browserQueryKeys } from '@/lib/query-keys/browser'
 
@@ -16,10 +16,10 @@ const NO_TABS: BrowserTab[] = []
  * The bridge, when it carries the browser. Null in a plain browser tab, and under a preload
  * built before the browser existed, where calling a missing method would throw.
  */
-function browserBridge(): AdamantApi | null {
+function browserBridge(): SanjeevaniApi | null {
   const bridge = desktopBridge()
   if (bridge === null) return null
-  const methods: Partial<AdamantApi> = bridge
+  const methods: Partial<SanjeevaniApi> = bridge
   return typeof methods.listBrowserTabs === 'function' ? bridge : null
 }
 
@@ -29,7 +29,7 @@ export function browserAvailable(): boolean {
 }
 
 // `async` so a missing bridge rejects the mutation instead of throwing out of `mutationFn`.
-async function requireBridge(): Promise<AdamantApi> {
+async function requireBridge(): Promise<SanjeevaniApi> {
   const bridge = browserBridge()
   if (bridge === null) throw new Error('Browser tabs are available in the desktop app.')
   return bridge

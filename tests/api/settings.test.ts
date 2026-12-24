@@ -84,7 +84,7 @@ describe('install status asks for a GitHub sync', () => {
         findRepository: async () =>
           found ? { owner: 'acme', name: 'eval', defaultBranch: 'main' } : null,
         listRepositories: async () => [],
-        readAppSlug: () => 'adamant',
+        readAppSlug: () => 'sanjeevani',
         requestSync,
       },
       auth,

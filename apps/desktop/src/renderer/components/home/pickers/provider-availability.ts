@@ -1,4 +1,4 @@
-import { type DetectedProvider, type ProviderId } from '@adamant/desktop-contract'
+import { type DetectedProvider, type ProviderId } from '@sanjeevani/desktop-contract'
 
 /**
  * What main said about a provider's CLI. `unknown` is its own answer: outside the desktop app,

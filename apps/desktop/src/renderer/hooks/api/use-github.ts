@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type GithubInstall, type GithubInstallationStatus } from '@adamant/desktop-contract'
+import { type GithubInstall, type GithubInstallationStatus } from '@sanjeevani/desktop-contract'
 import { useSignedIn } from '@/hooks/api/use-auth-status'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { queryKeys } from '@/lib/query-keys'
@@ -32,7 +32,7 @@ export function useGithubInstallQuery() {
     queryFn: () => {
       const bridge = desktopBridge()
       if (bridge === null) return unavailable(NO_BRIDGE_REASON)
-      return fromMain(bridge.getGithubInstall(), 'Could not ask the Adamant API.')
+      return fromMain(bridge.getGithubInstall(), 'Could not ask the Sanjeevani API.')
     },
     enabled: signedIn,
     staleTime: 60_000,

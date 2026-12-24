@@ -1,17 +1,17 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  type AdamantApi,
+  type SanjeevaniApi,
   type ProviderId,
   type ProviderModelList,
   type ProviderProfile,
   type ProviderProfilesSnapshot,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 import { FALLBACK_MODELS, type ModelOption } from '@/lib/providers/model-catalog'
 import { queryKeys } from '@/lib/query-keys'
 
-function requireBridge(): AdamantApi {
+function requireBridge(): SanjeevaniApi {
   const bridge = desktopBridge()
   if (!bridge) throw new Error('Provider accounts are managed in the desktop app.')
   return bridge
@@ -83,7 +83,7 @@ export function useProviderModels(providerId: ProviderId): {
 
 /** One mutation per account action; each answers with the new snapshot. */
 export function useProviderProfileAction<Args extends unknown[]>(
-  action: (bridge: AdamantApi, ...args: Args) => Promise<ProviderProfilesSnapshot>,
+  action: (bridge: SanjeevaniApi, ...args: Args) => Promise<ProviderProfilesSnapshot>,
 ) {
   const queryClient = useQueryClient()
   return useMutation({

@@ -115,7 +115,7 @@ function TestNotificationRow(): ReactNode {
       row={NOTIFICATIONS.definitions.test}
       status={
         test.data === true
-          ? 'Sent. If nothing appeared, notifications for Adamant are switched off or silenced in your system settings.'
+          ? 'Sent. If nothing appeared, notifications for Sanjeevani are switched off or silenced in your system settings.'
           : undefined
       }
       hint={outcome}
@@ -145,7 +145,7 @@ function SystemSettingsRow(): ReactNode {
   const outcome = open.isError
     ? open.error.message
     : open.data === false
-      ? 'Adamant cannot open that page on this system. Look for notifications in your desktop’s own settings.'
+      ? 'Sanjeevani cannot open that page on this system. Look for notifications in your desktop’s own settings.'
       : undefined
   return (
     <SettingsRow

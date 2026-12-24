@@ -40,7 +40,7 @@ import {
   type RepositoryActivity,
   type RepositoryHealStatus,
   type RunSummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { type RunDetail } from '@/types/workbench'
 import { Button } from '@/components/ui/button'
 import { HoverCard, HoverCardGroup } from '@/components/ui/hover-card'

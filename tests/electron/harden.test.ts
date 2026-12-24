@@ -88,8 +88,8 @@ describe('navigation guard', () => {
     const { contents, windowOpen } = fakeContents('file:///app/index.html')
     guardNavigation(contents, async (href) => void opened.push(href))
 
-    assert.equal(windowOpen('https://adamant.example/docs'), 'deny')
-    assert.deepEqual(opened, ['https://adamant.example/docs'])
+    assert.equal(windowOpen('https://sanjeevani.example/docs'), 'deny')
+    assert.deepEqual(opened, ['https://sanjeevani.example/docs'])
   })
 
   it('blocks subframe navigation, which will-navigate never sees', () => {

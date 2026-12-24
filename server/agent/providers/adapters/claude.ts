@@ -1,5 +1,5 @@
 import { type BaseChatModel } from '@langchain/core/language_models/chat_models'
-import { PROVIDER_DEFINITIONS, type HealModelOption } from '@adamant/contract'
+import { PROVIDER_DEFINITIONS, type HealModelOption } from '@sanjeevani/contract'
 import { type ModelEndpoint, type ProviderAdapter } from '../adapter.ts'
 import {
   PACKAGE_REGISTRIES,

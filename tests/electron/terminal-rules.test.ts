@@ -17,7 +17,7 @@ import {
 } from '../../apps/desktop/src/main/terminal/rules.mts'
 
 describe('where a terminal may start', () => {
-  const allowed = ['/Users/a', '/Users/a/code/api', '/Users/a/.adamant/worktrees/api/fix']
+  const allowed = ['/Users/a', '/Users/a/code/api', '/Users/a/.sanjeevani/worktrees/api/fix']
 
   it('accepts null for the home folder and an absolute path for a folder', () => {
     assert.equal(terminalCwdArgument(null, isAbsolute), null)
@@ -51,8 +51,8 @@ describe('the environment a shell starts with', () => {
     PATH: '/usr/bin:/bin',
     HOME: '/Users/a',
     LANG: 'de_DE.UTF-8',
-    ADAMANT_API_URL: 'http://localhost:8787',
-    ADAMANT_SESSION: 'secret',
+    SANJEEVANI_API_URL: 'http://localhost:8787',
+    SANJEEVANI_SESSION: 'secret',
     VITE_DEV_SERVER_URL: 'http://localhost:5273',
     ELECTRON_RUN_AS_NODE: '1',
     UNSET: undefined,
@@ -64,7 +64,7 @@ describe('the environment a shell starts with', () => {
     assert.equal(env.PATH, '/usr/bin:/bin')
     assert.equal(env.HOME, '/Users/a')
     assert.equal(env.LANG, 'de_DE.UTF-8')
-    for (const name of Object.keys(env)) assert.ok(!name.startsWith('ADAMANT_'), name)
+    for (const name of Object.keys(env)) assert.ok(!name.startsWith('SANJEEVANI_'), name)
     assert.ok(!('VITE_DEV_SERVER_URL' in env))
     assert.ok(!('ELECTRON_RUN_AS_NODE' in env))
     assert.ok(!('UNSET' in env))
@@ -77,14 +77,14 @@ describe('the environment a shell starts with', () => {
   })
 
   it('lets Settings set a variable on purpose even when it is named like the app’s', () => {
-    const env = terminalEnvironment({ ...input, extra: { ADAMANT_API_URL: 'https://api.test' } })
-    assert.equal(env.ADAMANT_API_URL, 'https://api.test')
-    assert.ok(!('ADAMANT_SESSION' in env))
+    const env = terminalEnvironment({ ...input, extra: { SANJEEVANI_API_URL: 'https://api.test' } })
+    assert.equal(env.SANJEEVANI_API_URL, 'https://api.test')
+    assert.ok(!('SANJEEVANI_SESSION' in env))
   })
 
   it('says which terminal this is, and gives a Dock launch a UTF-8 locale', () => {
     const bare = terminalEnvironment({ ...input, base: { PATH: '/usr/bin' } })
-    assert.equal(bare.TERM_PROGRAM, 'Adamant')
+    assert.equal(bare.TERM_PROGRAM, 'Sanjeevani')
     assert.equal(bare.TERM_PROGRAM_VERSION, '0.1.0')
     assert.equal(bare.COLORTERM, 'truecolor')
     assert.equal(bare.LANG, 'en_US.UTF-8')
@@ -98,10 +98,10 @@ describe('the environment a shell starts with', () => {
     const env = terminalEnvironment({
       ...input,
       platform: 'win32',
-      base: { Adamant_Api_Url: 'x', Path: 'C:\\Windows' },
+      base: { Sanjeevani_Api_Url: 'x', Path: 'C:\\Windows' },
     })
     assert.deepEqual(
-      Object.keys(env).filter((name) => /adamant/i.test(name)),
+      Object.keys(env).filter((name) => /sanjeevani/i.test(name)),
       [],
     )
     assert.equal(env.Path, 'C:\\Windows')

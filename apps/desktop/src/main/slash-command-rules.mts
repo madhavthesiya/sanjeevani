@@ -3,7 +3,7 @@
 // be tested with plain strings; slash-commands.ts does the reading.
 
 // `import type` only: the tests run this file without a bundler.
-import type { ProviderId, SlashCommandKind, SlashCommandSource } from '@adamant/desktop-contract'
+import type { ProviderId, SlashCommandKind, SlashCommandSource } from '@sanjeevani/desktop-contract'
 
 /** A skill or command found on disk, with where its instructions are. */
 export interface SlashCommandEntry {
@@ -121,7 +121,7 @@ export function parseSlashInvocation(text: string): SlashInvocation | null {
 export const MAX_INSTRUCTION_CHARS = 9_000
 
 /**
- * The prompt for a picked skill or command, written out by Adamant so it works the same on every
+ * The prompt for a picked skill or command, written out by Sanjeevani so it works the same on every
  * provider, headless CLIs and the worker's own loop alike. `$ARGUMENTS` in a command file takes
  * what was typed after the name, as Claude Code's commands expect.
  */

@@ -1,7 +1,7 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type ApiHealth,
   type AppIconId,
   type AppInfo,
@@ -11,10 +11,10 @@ import {
   type LocalSettingsSnapshot,
   type LogTail,
   type ResourceUsage,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const appApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'getAppInfo'
   | 'getLocalSettings'
   | 'setLocalSetting'

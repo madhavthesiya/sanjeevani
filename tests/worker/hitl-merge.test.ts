@@ -25,7 +25,7 @@ const BASE_INPUT: HitlMergeInput = {
   name: 'demo',
   installationId: '42',
   prNumber: 7,
-  headRef: `adamant/${RUN_ID}`,
+  headRef: `sanjeevani/${RUN_ID}`,
   headSha: 'deadbeef'.repeat(5),
   candidateHash: 'cafebabe'.repeat(5),
   baseSha: 'aabbccdd'.repeat(5),
@@ -302,7 +302,7 @@ describe('hitlMergeStep', () => {
     )
 
     assert.equal(mergeArgs.length, 1)
-    assert.equal(mergeArgs[0]?.headRef, `adamant/${RUN_ID}`)
+    assert.equal(mergeArgs[0]?.headRef, `sanjeevani/${RUN_ID}`)
     assert.equal(mergeArgs[0]?.headSha, BASE_INPUT.headSha)
     assert.equal(mergeArgs[0]?.prNumber, BASE_INPUT.prNumber)
   })

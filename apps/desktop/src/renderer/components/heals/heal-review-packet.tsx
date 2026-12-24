@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { AlertTriangle, FileDiff, FlaskConical, ShieldCheck } from 'lucide-react'
-import { type FailureClassification } from '@adamant/desktop-contract'
+import { type FailureClassification } from '@sanjeevani/desktop-contract'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { type ReviewLimitationItem, type ReviewPacket } from '@/lib/heals/review-packet'

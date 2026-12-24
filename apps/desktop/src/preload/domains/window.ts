@@ -1,7 +1,7 @@
 import { ipcRenderer } from 'electron'
-import { IpcChannel, type AdamantApi } from '@adamant/desktop-contract'
+import { IpcChannel, type SanjeevaniApi } from '@sanjeevani/desktop-contract'
 
-export const windowApi: Pick<AdamantApi, 'setChromeColors'> = {
+export const windowApi: Pick<SanjeevaniApi, 'setChromeColors'> = {
   // Copied field by field so nothing but the three values crosses the bridge.
   setChromeColors: (colors) =>
     ipcRenderer.invoke(IpcChannel.SetChromeColors, {

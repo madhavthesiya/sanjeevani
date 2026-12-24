@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
-import { HealModelSettingsSchema } from '@adamant/contract'
+import { HealModelSettingsSchema } from '@sanjeevani/contract'
 import { deepModel } from '../../server/agent/deep.ts'
 import { readHealCatalog } from '../../server/agent/heal-models.ts'
 
@@ -39,7 +39,7 @@ describe('heal model configuration', () => {
     })
   })
   it('reads bounded catalogue metadata and hides models the CLI does not list', async () => {
-    const home = await mkdtemp(path.join(tmpdir(), 'adamant-models-'))
+    const home = await mkdtemp(path.join(tmpdir(), 'sanjeevani-models-'))
     try {
       await writeFile(
         path.join(home, 'models_cache.json'),
@@ -93,7 +93,7 @@ describe('heal model configuration', () => {
     }
   })
   it('offers each provider only when the worker has a credential for it', async () => {
-    const home = await mkdtemp(path.join(tmpdir(), 'adamant-models-empty-'))
+    const home = await mkdtemp(path.join(tmpdir(), 'sanjeevani-models-empty-'))
     try {
       const [codex, claude] = await readHealCatalog(
         { CODEX_HOME: home, ANTHROPIC_API_KEY: 'sk-ant-test' },
@@ -113,7 +113,7 @@ describe('heal model configuration', () => {
     }
   })
   it('sends subscription requests without persistence and keeps model/effort choices separate in the client cache', async () => {
-    const home = await mkdtemp(path.join(tmpdir(), 'adamant-model-call-'))
+    const home = await mkdtemp(path.join(tmpdir(), 'sanjeevani-model-call-'))
     const previousHome = process.env.CODEX_HOME
     const previousFetch = globalThis.fetch
     const requests: Record<string, unknown>[] = []

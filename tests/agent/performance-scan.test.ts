@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { parsePerfReport, PERF_MAX_FINDINGS, rankPerfFindings } from '@adamant/contract'
+import { parsePerfReport, PERF_MAX_FINDINGS, rankPerfFindings } from '@sanjeevani/contract'
 import { performanceWorkflow } from '../../server/orchestrator/contract.ts'
 
 const finding = (overrides: Record<string, unknown> = {}) => ({

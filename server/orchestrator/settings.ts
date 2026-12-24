@@ -53,20 +53,20 @@ async function hostIdentity(directory: string): Promise<string> {
 export async function localHostSettings(env = process.env, stateDirectory?: string) {
   const directory =
     stateDirectory ??
-    env.ADAMANT_LOCAL_STATE_DIR ??
-    path.join(os.homedir(), '.adamant', 'local-host')
+    env.SANJEEVANI_LOCAL_STATE_DIR ??
+    path.join(os.homedir(), '.sanjeevani', 'local-host')
   if (!path.isAbsolute(directory))
-    throw new Error('ADAMANT_LOCAL_STATE_DIR must be an absolute path')
+    throw new Error('SANJEEVANI_LOCAL_STATE_DIR must be an absolute path')
   const url = databaseUrl(env)
   if (!url) throw new Error('NEON_DATABASE_URL is required; run Neon setup and db:migrate first')
-  const hostId = env.ADAMANT_HOST_ID ?? (await hostIdentity(directory))
+  const hostId = env.SANJEEVANI_HOST_ID ?? (await hostIdentity(directory))
   const { userId, ...settings } = Settings.parse({
     databaseUrl: url,
     directUrl: directDatabaseUrl(env) ?? url,
     hostId,
-    maxAgents: env.ADAMANT_LOCAL_MAX_AGENTS,
-    taskTimeoutMs: env.ADAMANT_LOCAL_TASK_TIMEOUT_MS,
-    userId: env.ADAMANT_USER_ID,
+    maxAgents: env.SANJEEVANI_LOCAL_MAX_AGENTS,
+    taskTimeoutMs: env.SANJEEVANI_LOCAL_TASK_TIMEOUT_MS,
+    userId: env.SANJEEVANI_USER_ID,
   })
   return {
     ...(userId ? { userId } : {}),

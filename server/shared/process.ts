@@ -91,7 +91,7 @@ export function launchPlan(
   }
   const target = shimTarget(binary, text)
   if (target === null) {
-    throw new Error(`${binary} is not a script Adamant knows how to start; reinstall the CLI.`)
+    throw new Error(`${binary} is not a script Sanjeevani knows how to start; reinstall the CLI.`)
   }
   // A native binary behind the shim runs as itself.
   if (win32.extname(target).toLowerCase() === '.exe') return { command: target, args, env: {} }

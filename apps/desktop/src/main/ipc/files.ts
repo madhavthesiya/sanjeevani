@@ -8,7 +8,7 @@ import {
   type WorkspaceDiffRequest,
   type GitHunkRequest,
   type WorkspaceFileWrite,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   getWorkspaceDiff,
   getWorkspaceFolder,

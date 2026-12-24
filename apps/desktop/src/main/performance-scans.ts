@@ -3,7 +3,7 @@
 // user added, then performance-scan-reader.mts finds or registers it with the host and hands back
 // the latest scan with its findings already validated and ranked.
 import { realpath } from 'node:fs/promises'
-import { type PerformanceScan } from '@adamant/desktop-contract'
+import { type PerformanceScan } from '@sanjeevani/desktop-contract'
 import { type LocalHostClient } from './local-host-client'
 import {
   cancelScan,

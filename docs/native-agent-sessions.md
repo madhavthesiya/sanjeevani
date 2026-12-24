@@ -7,7 +7,7 @@ registered implementations. The existing read-only workflow harness and the CI
 healer keep their separate contracts and publication authority.
 
 The implementation plan and dependent tickets are in this task's
-[workspace architecture artifact](/Users/avaish/.traycer/epics/7df11197-21d1-43e0-8dd9-9c54ba9faabc/artifacts/adamant-workspace-architecture/implementation-plan/index.html).
+[workspace architecture artifact](/Users/avaish/.traycer/epics/7df11197-21d1-43e0-8dd9-9c54ba9faabc/artifacts/sanjeevani-workspace-architecture/implementation-plan/index.html).
 
 ## First implementation slice
 
@@ -55,7 +55,7 @@ and nothing starts until the user confirms the split, one worktree per task.
 Settings explicitly select a read-only or writable workspace sandbox, with network
 access disabled for the turn. Native approvals are either requested through the
 callback or denied. `ask` uses Codex's native `on-request` policy; it does not mean
-Adamant intercepts every file edit or every command. Do not map it to a stronger
+Sanjeevani intercepts every file edit or every command. Do not map it to a stronger
 UI permission promise without implementing that policy.
 
 An absent callback denies approvals. Command approvals include the command and

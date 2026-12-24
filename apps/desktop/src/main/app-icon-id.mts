@@ -1,6 +1,6 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts). The ids are
 // repeated here for that reason; `app-icon.test.ts` holds them equal to the contract's.
-import type { AppIconId } from '@adamant/desktop-contract'
+import type { AppIconId } from '@sanjeevani/desktop-contract'
 
 export const APP_ICON_ID_LIST: readonly AppIconId[] = [
   'steel',

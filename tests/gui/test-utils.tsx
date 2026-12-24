@@ -9,14 +9,14 @@ import {
 } from '@tanstack/react-router'
 import { render } from '@testing-library/react'
 import { vi } from 'vitest'
-import { type AdamantApi } from '@adamant/desktop-contract'
+import { type SanjeevaniApi } from '@sanjeevani/desktop-contract'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ThemeProvider } from '@/providers/theme-provider'
 
-export function createMockBridge(overrides: Partial<AdamantApi> = {}): AdamantApi {
-  const base: Partial<AdamantApi> = {
+export function createMockBridge(overrides: Partial<SanjeevaniApi> = {}): SanjeevaniApi {
+  const base: Partial<SanjeevaniApi> = {
     getAppInfo: vi.fn(async () => ({
-      name: 'Adamant',
+      name: 'Sanjeevani',
       version: '0.1.0-test',
       platform: 'win32',
       arch: 'x64',
@@ -46,7 +46,7 @@ export function createMockBridge(overrides: Partial<AdamantApi> = {}): AdamantAp
     onSystemWake: vi.fn(() => () => {}),
     getHardwareAcceleration: vi.fn(async () => ({ saved: true, active: true })),
     setHardwareAcceleration: vi.fn(async (enabled) => ({ saved: enabled, active: true })),
-    getLogTail: vi.fn(async () => ({ path: 'adamant.log', lines: [] })),
+    getLogTail: vi.fn(async () => ({ path: 'sanjeevani.log', lines: [] })),
     revealLogFile: vi.fn(async () => {}),
     detectProviders: vi.fn(async () => []),
     listShells: vi.fn(async () => []),
@@ -124,7 +124,7 @@ export function createMockBridge(overrides: Partial<AdamantApi> = {}): AdamantAp
     listRepositoryHealSettings: vi.fn(async () => []),
     getGithubInstall: vi.fn(async () => ({
       available: true,
-      appSlug: 'adamant',
+      appSlug: 'sanjeevani',
       reason: null,
     })),
     listGithubAccountRepos: vi.fn(async () => ({
@@ -139,21 +139,21 @@ export function createMockBridge(overrides: Partial<AdamantApi> = {}): AdamantAp
 
   return new Proxy(base, {
     get(target, prop) {
-      if (prop in target) return target[prop as keyof AdamantApi]
+      if (prop in target) return target[prop as keyof SanjeevaniApi]
       return vi.fn(async () => undefined)
     },
-  }) as AdamantApi
+  }) as SanjeevaniApi
 }
 
-export function installMockBridge(overrides: Partial<AdamantApi> = {}): AdamantApi {
+export function installMockBridge(overrides: Partial<SanjeevaniApi> = {}): SanjeevaniApi {
   const bridge = createMockBridge(overrides)
-  ;(window as unknown as { adamant?: AdamantApi }).adamant = bridge
+  ;(window as unknown as { sanjeevani?: SanjeevaniApi }).sanjeevani = bridge
   return bridge
 }
 
 export function renderWithProviders(
   ui: ReactNode,
-  options: { route?: string; bridge?: Partial<AdamantApi> } = {},
+  options: { route?: string; bridge?: Partial<SanjeevaniApi> } = {},
 ) {
   const bridge = installMockBridge(options.bridge)
   const queryClient = new QueryClient({

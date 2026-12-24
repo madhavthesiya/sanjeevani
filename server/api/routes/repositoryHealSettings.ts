@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
-import { RepositoryHealSettingsSchema } from '@adamant/contract'
+import { RepositoryHealSettingsSchema } from '@sanjeevani/contract'
 import { type AuthVariables } from '../middleware/auth.ts'
 import { type createRepositoryHealSettingsStore } from '../services/repositoryHealSettings.ts'
 

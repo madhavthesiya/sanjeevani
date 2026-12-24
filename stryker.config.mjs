@@ -15,7 +15,7 @@ const config = {
     'server/shared/redact.ts',
     'apps/desktop/src/main/request-guard.mts',
     'server/api/middleware/rateLimit.ts',
-    // Not here: packages/contract/src/errors.ts. Its tests import it as `@adamant/contract`, which
+    // Not here: packages/contract/src/errors.ts. Its tests import it as `@sanjeevani/contract`, which
     // resolves outside Stryker's sandbox copy, so no mutant of it would ever run.
     // redact.ts is also run alone, with the redaction tests: `pnpm test:mutate:redact`.
     // Further targets (run on demand with `-m <path>`):

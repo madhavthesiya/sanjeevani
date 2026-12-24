@@ -1,4 +1,4 @@
-import { type AgentStep } from '@adamant/desktop-contract'
+import { type AgentStep } from '@sanjeevani/desktop-contract'
 
 /** What a step did, whichever harness reported it: the tool names differ, the families do not. */
 export type StepFamily =

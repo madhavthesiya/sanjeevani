@@ -1,5 +1,10 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts).
-import type { ChangeStatus, ChangedFile, DirectoryEntry, Worktree } from '@adamant/desktop-contract'
+import type {
+  ChangeStatus,
+  ChangedFile,
+  DirectoryEntry,
+  Worktree,
+} from '@sanjeevani/desktop-contract'
 
 /**
  * The rules behind the workspace view's read-only file and git layer, kept free of Electron, the
@@ -383,7 +388,7 @@ export function sweepVerdict(facts: SweepFacts): SweepVerdict {
   const { worktree, defaultBranch } = facts
   const keep = (reason: string): SweepVerdict => ({ removable: false, reason })
   if (worktree.isMain) return keep('The main checkout is never removed.')
-  if (!worktree.managed) return keep('Adamant did not create this worktree.')
+  if (!worktree.managed) return keep('Sanjeevani did not create this worktree.')
   if (worktree.locked) return keep('Locked. Unlock it with git first.')
   if (worktree.prunable) {
     return facts.folderExists

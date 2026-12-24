@@ -16,12 +16,12 @@ import {
 import { ensureJobQueueSchema } from '../../server/api/services/jobs.ts'
 import { createPostgresWebhookStore } from '../../server/api/services/webhookStore.ts'
 
-/** Skips cleanly when `ADAMANT_TEST_DATABASE_URL` is unset (e.g. local Windows dev). */
-const url = process.env.ADAMANT_TEST_DATABASE_URL
+/** Skips cleanly when `SANJEEVANI_TEST_DATABASE_URL` is unset (e.g. local Windows dev). */
+const url = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 describe(
   'daily heal limit on Postgres',
-  { skip: url ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: url ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []

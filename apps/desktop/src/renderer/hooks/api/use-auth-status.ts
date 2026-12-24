@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type ApiUser, type AuthStatus } from '@adamant/desktop-contract'
+import { type ApiUser, type AuthStatus } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { accountQueryRoots, mutationKeys, queryKeys } from '@/lib/query-keys'
 
@@ -90,7 +90,7 @@ export function useAuthStartGithubMutation() {
     mutationFn: async (): Promise<AuthStatus> => {
       const bridge = desktopBridge()
       if (!bridge) {
-        throw new Error('Sign in from the Adamant desktop app.')
+        throw new Error('Sign in from the Sanjeevani desktop app.')
       }
       return bridge.startGithubSignIn()
     },
@@ -149,7 +149,7 @@ export function useDeleteAccountMutation() {
     mutationKey: mutationKeys.deleteAccount(),
     mutationFn: async (githubLogin: string): Promise<AuthStatus> => {
       const bridge = desktopBridge()
-      if (!bridge) throw new Error('Account deletion needs the Adamant app.')
+      if (!bridge) throw new Error('Account deletion needs the Sanjeevani app.')
       return bridge.deleteAccount(githubLogin)
     },
     onSuccess: (status) => {

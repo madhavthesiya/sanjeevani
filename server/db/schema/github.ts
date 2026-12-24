@@ -12,7 +12,7 @@ import {
   check,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
-import { type HealModelSettings } from '@adamant/contract'
+import { type HealModelSettings } from '@sanjeevani/contract'
 
 /**
  * One table per concept (installation, repository), not one combined table, because
@@ -28,7 +28,7 @@ export const githubInstallations = pgTable(
     accountLogin: text('account_login').notNull(),
     /**
      * GitHub's numeric id for the account. It is what links an installation to the
-     * Adamant user who signed in with that account (user_identities.provider_user_id);
+     * Sanjeevani user who signed in with that account (user_identities.provider_user_id);
      * a login can be renamed. Null on rows written before it was recorded.
      */
     accountGithubId: bigint('account_github_id', { mode: 'number' }),

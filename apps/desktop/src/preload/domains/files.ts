@@ -1,7 +1,7 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type DirectoryListing,
   type FileSearchResult,
   type WorkspaceDiff,
@@ -14,10 +14,10 @@ import {
   type WorkspaceFolder,
   type WorkspaceStatus,
   type WorktreeSweep,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const filesApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'getWorkspaceFolder'
   | 'getWorkspaceStatus'
   | 'getWorkspaceDiff'

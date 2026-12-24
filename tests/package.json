@@ -1,9 +1,9 @@
 {
-  "name": "@adamant/tests",
+  "name": "@sanjeevani/tests",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@adamant/contract": "workspace:*",
+    "@sanjeevani/contract": "workspace:*",
     "@langchain/core": "^1.3.6",
     "@langchain/langgraph-checkpoint": "^1.2.1",
     "@openai/agents": "0.21.0",

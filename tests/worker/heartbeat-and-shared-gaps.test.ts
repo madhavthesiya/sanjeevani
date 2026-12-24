@@ -156,7 +156,7 @@ describe('server/shared process and openrouter helpers', () => {
     )
     assert.throws(
       () => launchPlan('C:\\tools\\bad.cmd', [], 'win32', () => 'bad'),
-      /not a script Adamant knows/,
+      /not a script Sanjeevani knows/,
     )
 
     const fakeChild = Object.assign(new EventEmitter(), { pid: undefined })

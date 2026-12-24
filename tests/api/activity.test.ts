@@ -59,7 +59,7 @@ describe('Activity SSE Stream', () => {
     try {
       const app = authenticatedApp()
       const res = await app.request('/activity', {
-        headers: { ADAMANT_SESSION: SESSION },
+        headers: { SANJEEVANI_SESSION: SESSION },
         signal: controller.signal,
       })
       assert.equal(res.status, 200)
@@ -73,7 +73,7 @@ describe('Activity SSE Stream', () => {
     try {
       const app = authenticatedApp()
       const res = await app.request('/activity', {
-        headers: { ADAMANT_SESSION: SESSION },
+        headers: { SANJEEVANI_SESSION: SESSION },
         signal: controller.signal,
       })
       assert.equal(res.status, 200)
@@ -97,7 +97,7 @@ describe('Activity SSE Stream', () => {
     try {
       const app = authenticatedApp(undefined, { activityService })
       const res = await app.request('/activity', {
-        headers: { ADAMANT_SESSION: SESSION },
+        headers: { SANJEEVANI_SESSION: SESSION },
         signal: controller.signal,
       })
 
@@ -122,7 +122,7 @@ describe('Activity SSE Stream', () => {
     const controller = new AbortController()
     try {
       const res = await app.request('/activity', {
-        headers: { ADAMANT_SESSION: SESSION },
+        headers: { SANJEEVANI_SESSION: SESSION },
         signal: controller.signal,
       })
 
@@ -162,7 +162,7 @@ describe('Activity SSE Stream', () => {
 
     const controller = new AbortController()
     const res = await app.request('/activity', {
-      headers: { ADAMANT_SESSION: SESSION },
+      headers: { SANJEEVANI_SESSION: SESSION },
       signal: controller.signal,
     })
 
@@ -205,7 +205,7 @@ describe('Activity SSE Stream', () => {
       // Reconnect with Last-Event-ID: evt_2
       const res = await app.request('/activity', {
         headers: {
-          ADAMANT_SESSION: SESSION,
+          SANJEEVANI_SESSION: SESSION,
           'Last-Event-ID': 'evt_2',
         },
         signal: controller.signal,
@@ -251,7 +251,7 @@ describe('Activity SSE Stream', () => {
       // Reconnect after evt_a: should still replay evt_b with identical timestamp
       const res = await app.request('/activity', {
         headers: {
-          ADAMANT_SESSION: SESSION,
+          SANJEEVANI_SESSION: SESSION,
           'Last-Event-ID': 'evt_a',
         },
         signal: controller.signal,
@@ -342,7 +342,7 @@ describe('Activity SSE Stream', () => {
 
     try {
       const resPromise = app.request('/activity', {
-        headers: { ADAMANT_SESSION: SESSION },
+        headers: { SANJEEVANI_SESSION: SESSION },
         signal: controller.signal,
       })
 

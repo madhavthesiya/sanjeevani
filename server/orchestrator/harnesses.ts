@@ -1,5 +1,5 @@
 import { dirname } from 'node:path'
-import { HEAL_PROVIDERS, type HealProvider } from '@adamant/contract'
+import { HEAL_PROVIDERS, type HealProvider } from '@sanjeevani/contract'
 import { findCli } from '../agent/providers/cli.ts'
 import { createMemoryLimitStore, ProviderUnavailableError } from '../agent/providers/limits.ts'
 import { attachmentStore } from './attachments.ts'

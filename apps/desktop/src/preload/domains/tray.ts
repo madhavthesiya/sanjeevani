@@ -1,7 +1,7 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
-import { IpcChannel, type AdamantApi, type TrayCommand } from '@adamant/desktop-contract'
+import { IpcChannel, type SanjeevaniApi, type TrayCommand } from '@sanjeevani/desktop-contract'
 
-export const trayApi: Pick<AdamantApi, 'setTrayState' | 'onTrayCommand'> = {
+export const trayApi: Pick<SanjeevaniApi, 'setTrayState' | 'onTrayCommand'> = {
   setTrayState: (state) => ipcRenderer.invoke(IpcChannel.TraySetState, state) as Promise<void>,
   onTrayCommand: (callback) => {
     const listener = (_event: IpcRendererEvent, command: TrayCommand) => callback(command)

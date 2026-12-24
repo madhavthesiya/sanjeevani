@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import type { DirectoryListing, SweepEntry, Worktree } from '@adamant/desktop-contract'
+import type { DirectoryListing, SweepEntry, Worktree } from '@sanjeevani/desktop-contract'
 import { installBrowserStubs } from '../../helpers/renderer-env.ts'
 import type { FileTreeRow } from '../../../apps/desktop/src/renderer/lib/workspace/file-tree-rows.ts'
 
@@ -292,7 +292,7 @@ describe('sharing: the summary', () => {
       status: 'Needs review',
       repository: 'acme/app',
       sourceSha: '1234abc',
-      branch: 'adamant/run-1',
+      branch: 'sanjeevani/run-1',
       pullRequest: { number: 12, url: 'https://github.com/acme/app/pull/12' },
       files: [
         { path: 'src/a.ts', additions: 3, deletions: 1 },

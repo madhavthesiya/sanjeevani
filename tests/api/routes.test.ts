@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { type RunSummary } from '@adamant/contract'
+import { type RunSummary } from '@sanjeevani/contract'
 import { createAuthMiddleware } from '../../server/api/middleware/auth.ts'
 import { createRunsRoute } from '../../server/api/routes/runs.ts'
 import {
@@ -15,7 +15,7 @@ const run: RunSummary = {
   id: 'run-1',
   repositoryId: 'repo-1',
   sourceSha: 'abc',
-  targetBranch: 'adamant/run-1',
+  targetBranch: 'sanjeevani/run-1',
   status: 'queued',
   kind: 'ci',
   version: 1,
@@ -57,7 +57,7 @@ describe('CLI run routes', () => {
     const route = routeFor(store)
     assert.equal((await route.request('/')).status, 401)
     assert.equal((await route.request('/run-1/stop', { method: 'POST' })).status, 401)
-    const headers = { ADAMANT_SESSION: session }
+    const headers = { SANJEEVANI_SESSION: session }
     assert.equal((await route.request('/', { headers })).status, 200)
     assert.equal(
       (
@@ -102,7 +102,7 @@ describe('CLI run routes', () => {
       const response = await route.request('/', {
         method: 'POST',
         headers: {
-          ADAMANT_SESSION: session,
+          SANJEEVANI_SESSION: session,
           'content-type': 'application/json',
           'idempotency-key': `key-${sourceSha}`,
         },
@@ -136,7 +136,7 @@ describe('CLI run routes', () => {
       const response = await route.request('/', {
         method: 'POST',
         headers: {
-          ADAMANT_SESSION: session,
+          SANJEEVANI_SESSION: session,
           'content-type': 'application/json',
           'idempotency-key': key,
         },
@@ -166,7 +166,7 @@ describe('CLI run routes', () => {
     } satisfies RunApiStore
     const route = routeFor(store)
     const headers = {
-      ADAMANT_SESSION: session,
+      SANJEEVANI_SESSION: session,
       'content-type': 'application/json',
       'idempotency-key': 'key',
     }
@@ -211,7 +211,7 @@ describe('CLI run routes', () => {
     const longKey = await route.request('/', {
       method: 'POST',
       headers: {
-        ADAMANT_SESSION: session,
+        SANJEEVANI_SESSION: session,
         'content-type': 'application/json',
         'idempotency-key': 'k'.repeat(256),
       },
@@ -222,7 +222,7 @@ describe('CLI run routes', () => {
     const oversized = await route.request('/', {
       method: 'POST',
       headers: {
-        ADAMANT_SESSION: session,
+        SANJEEVANI_SESSION: session,
         'content-type': 'application/json',
         'idempotency-key': 'key',
       },
@@ -252,7 +252,7 @@ describe('CLI run routes', () => {
     const response = await route.request('/', {
       method: 'POST',
       headers: {
-        ADAMANT_SESSION: session,
+        SANJEEVANI_SESSION: session,
         'content-type': 'application/json',
         'idempotency-key': 'k',
       },
@@ -297,7 +297,7 @@ describe('CLI run routes', () => {
       route.request('/', {
         method: 'POST',
         headers: {
-          ADAMANT_SESSION: who,
+          SANJEEVANI_SESSION: who,
           'content-type': 'application/json',
           'idempotency-key': key,
         },
@@ -315,7 +315,10 @@ describe('CLI run routes', () => {
     })
     assert.ok(Number(refused.headers.get('retry-after')) > 0)
     assert.equal(created, 10, 'the refused start never reached the store')
-    assert.equal((await route.request('/', { headers: { ADAMANT_SESSION: 'alice' } })).status, 200)
+    assert.equal(
+      (await route.request('/', { headers: { SANJEEVANI_SESSION: 'alice' } })).status,
+      200,
+    )
     assert.equal((await start('bob', 'key-b')).status, 202, 'another user has their own budget')
   })
 
@@ -347,7 +350,7 @@ describe('CLI run routes', () => {
 
     const res = await route.request('/run-1/publish', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: session },
+      headers: { SANJEEVANI_SESSION: session },
       body: JSON.stringify({
         patch: 'diff --git a/a b/a\n--- a/a\n+++ b/a\n',
         candidateHash: 'a'.repeat(64),
@@ -388,7 +391,7 @@ describe('CLI run routes', () => {
 
     const res = await route.request('/run-1/publish', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: session },
+      headers: { SANJEEVANI_SESSION: session },
       body: JSON.stringify({
         patch: 'diff --git a/a b/a\n--- a/a\n+++ b/a\n',
         candidateHash: 'a'.repeat(64),
@@ -429,7 +432,7 @@ describe('CLI run routes', () => {
 
     const res = await route.request('/run-1/publish', {
       method: 'POST',
-      headers: { ADAMANT_SESSION: session },
+      headers: { SANJEEVANI_SESSION: session },
       body: JSON.stringify({
         patch: 'diff --git a/a b/a\n--- a/a\n+++ b/a\n',
         candidateHash: 'a'.repeat(64),

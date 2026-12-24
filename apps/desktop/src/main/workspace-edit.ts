@@ -8,7 +8,7 @@ import {
   type AgentPromptTurn,
   type AgentStep,
   type ProviderId,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   AGENT_MODE_POLICIES,
   sessionSettingsForMode,

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import { ResourceMonitorPopover } from '@/components/resources/resource-monitor-popover'
-import { AdamantStatusSegment } from '@/components/status/adamant-status-segment'
+import { SanjeevaniStatusSegment } from '@/components/status/sanjeevani-status-segment'
 import { StatusBarUsageCluster } from '@/components/usage/status-bar-usage-cluster'
 import {
   STATUS_BAR_MENU_EXEMPT_ATTRIBUTE,
@@ -15,8 +15,8 @@ import {
 
 /**
  * The app's bottom strip: two clusters, one at each end, holding whichever of
- * the usage cluster and the Adamant segment named this bar and that side. It
- * ships with usage on the left and the Adamant segment on the right, and it is
+ * the usage cluster and the Sanjeevani segment named this bar and that side. It
+ * ships with usage on the left and the Sanjeevani segment on the right, and it is
  * on screen for as long as either of the two is still here.
  */
 export function AppStatusBar(): ReactNode {
@@ -34,7 +34,7 @@ export function AppStatusBar(): ReactNode {
       {...{ [STATUS_BAR_MENU_EXEMPT_ATTRIBUTE]: '' }}
       className="flex shrink-0 items-center gap-1"
     >
-      <AdamantStatusSegment />
+      <SanjeevaniStatusSegment />
       <span aria-hidden className="h-3 w-px shrink-0 bg-border" />
       <ResourceMonitorPopover placement="status-bar" />
     </span>

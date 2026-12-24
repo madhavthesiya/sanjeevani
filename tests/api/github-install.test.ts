@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { INSTALL_CONFIRMATION_NEEDS_DATABASE } from '@adamant/contract'
+import { INSTALL_CONFIRMATION_NEEDS_DATABASE } from '@sanjeevani/contract'
 import { createAuthMiddleware } from '../../server/api/middleware/auth.ts'
 import {
   APP_SLUG_INVALID,
@@ -34,7 +34,7 @@ describe('GitHub App install routes', () => {
   it('rejects a missing session', async () => {
     const app = routeFor(
       async () => null,
-      () => 'adamant',
+      () => 'sanjeevani',
     )
     assert.equal((await app.request('/install')).status, 401)
     assert.equal((await app.request('/installations/status?owner=acme&name=eval')).status, 401)
@@ -60,10 +60,10 @@ describe('GitHub App install routes', () => {
   it('rejects a slug that is not one path segment', async () => {
     for (const slug of [
       '../evil',
-      'adamant/extra',
-      'adamant?x',
-      'Adamant',
-      '-adamant',
+      'sanjeevani/extra',
+      'sanjeevani?x',
+      'Sanjeevani',
+      '-sanjeevani',
       'a..b',
       '.',
     ]) {
@@ -80,12 +80,12 @@ describe('GitHub App install routes', () => {
   it('returns the public install URL for a valid slug', async () => {
     const app = routeFor(
       async () => null,
-      () => 'adamant-app',
+      () => 'sanjeevani-app',
     )
     const response = await app.request('/install', { headers: authed })
     assert.equal(response.status, 200)
     assert.deepEqual(await response.json(), {
-      url: 'https://github.com/apps/adamant-app/installations/new',
+      url: 'https://github.com/apps/sanjeevani-app/installations/new',
     })
   })
 
@@ -99,7 +99,7 @@ describe('GitHub App install routes', () => {
         assert.equal(userId, seedUserId)
         return calls === 1 ? null : { owner, name, defaultBranch: 'develop' }
       },
-      () => 'adamant',
+      () => 'sanjeevani',
     )
 
     const missing = await app.request('/installations/status?owner=acme&name=eval', {
@@ -123,7 +123,7 @@ describe('GitHub App install routes', () => {
     let calls = 0
     const app = routeFor(
       async () => null,
-      () => 'adamant',
+      () => 'sanjeevani',
       async (userId) => {
         calls += 1
         assert.equal(userId, seedUserId)
@@ -151,7 +151,7 @@ describe('GitHub App install routes', () => {
         calls += 1
         return null
       },
-      () => 'adamant',
+      () => 'sanjeevani',
     )
     const paths = [
       '/installations/status?owner=*&name=eval',
@@ -185,7 +185,7 @@ describe('install routes without a database', () => {
   it('says confirmation needs Postgres and ignores the in-memory repository map', async () => {
     delete process.env.DATABASE_URL
     delete process.env.NEON_DATABASE_URL
-    process.env.GITHUB_APP_SLUG = 'adamant'
+    process.env.GITHUB_APP_SLUG = 'sanjeevani'
     const app = createServerApp(undefined, {
       authenticate: async (token) =>
         token === session ? { sessionId: 'session-1', userId: seedUserId } : null,

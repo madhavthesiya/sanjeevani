@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { DEFAULT_APP_ICON, type AppIconId } from '@adamant/desktop-contract'
+import { DEFAULT_APP_ICON, type AppIconId } from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 
 const appIconKey = ['app', 'icon'] as const

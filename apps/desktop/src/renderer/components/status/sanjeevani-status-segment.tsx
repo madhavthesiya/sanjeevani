@@ -7,11 +7,11 @@ import { cn } from '@/lib/utils'
 import { getSystemTabModalApi } from '@/stores/tabs/system-tab-modal-bridge'
 
 /**
- * Adamant's segment in the status bar, with the anatomy of the resource readout (icon, then a
+ * Sanjeevani's segment in the status bar, with the anatomy of the resource readout (icon, then a
  * short reading): Connected or Offline. It opens Settings ▸ Connection, the one place the
  * server's address and the last check are shown.
  */
-export function AdamantStatusSegment(props: ComponentProps<'button'>): ReactNode {
+export function SanjeevaniStatusSegment(props: ComponentProps<'button'>): ReactNode {
   const { className, ...rest } = props
   const health = useApiHealthQuery()
   const ok = health.data?.ok ?? null
@@ -24,7 +24,7 @@ export function AdamantStatusSegment(props: ComponentProps<'button'>): ReactNode
   const label = CONNECTION_WORD[ok === null ? 'unknown' : ok ? 'ok' : 'down']
   const tooltip =
     ok === false
-      ? "Adamant's server is not answering. Open Connection settings."
+      ? "Sanjeevani's server is not answering. Open Connection settings."
       : 'Open Connection settings.'
   return (
     <TooltipWrapper
@@ -35,8 +35,8 @@ export function AdamantStatusSegment(props: ComponentProps<'button'>): ReactNode
     >
       <button
         type="button"
-        data-testid="status-bar-adamant-segment"
-        aria-label={`Adamant: ${label}. Open Connection settings.`}
+        data-testid="status-bar-sanjeevani-segment"
+        aria-label={`Sanjeevani: ${label}. Open Connection settings.`}
         {...rest}
         onClick={() => {
           getSystemTabModalApi()?.openSettings({

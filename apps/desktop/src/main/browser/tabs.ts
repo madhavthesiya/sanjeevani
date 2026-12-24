@@ -20,7 +20,7 @@ import {
   type BrowserTabBounds,
   type BrowserTabCommand,
   type BrowserTabOpened,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { denyPermissions } from '../harden.mjs'
 import {
   browserAddress,
@@ -47,7 +47,7 @@ import {
 } from './state.mjs'
 
 /** Tabs keep their own cookies and storage across launches, apart from the app's session. */
-const PARTITION = 'persist:adamant-browser'
+const PARTITION = 'persist:sanjeevani-browser'
 
 const SNAPSHOT_JPEG_QUALITY = 88
 /** A still of a full 5K window is a few megabytes; this bounds one that is not a still. */

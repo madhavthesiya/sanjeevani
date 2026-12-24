@@ -1,6 +1,6 @@
-import { LOCAL_SETTINGS_KEYS, type LocalSettingsKey } from '@adamant/desktop-contract'
+import { LOCAL_SETTINGS_KEYS, type LocalSettingsKey } from '@sanjeevani/desktop-contract'
 
-export const PERSIST_PREFIX = 'adamant'
+export const PERSIST_PREFIX = 'sanjeevani'
 
 export const STORE_KEYS = {
   settings: 'settings',

@@ -11,9 +11,9 @@ interface TourStep {
 
 const STEPS: readonly TourStep[] = [
   {
-    title: 'Welcome to Adamant',
+    title: 'Welcome to Sanjeevani',
     description:
-      'Adamant is your AI coding workspace. This tour shows where to find your repository, ask the agent for help, review its work, and revisit previous runs.',
+      'Sanjeevani is your AI coding workspace. This tour shows where to find your repository, ask the agent for help, review its work, and revisit previous runs.',
   },
   {
     title: 'Navigate your workspace',
@@ -24,7 +24,7 @@ const STEPS: readonly TourStep[] = [
   {
     title: 'Tell the agent what you need',
     description:
-      'Describe a bug, failing test, refactor, or question in the composer. Adamant gives the agent a controlled repository snapshot to work from.',
+      'Describe a bug, failing test, refactor, or question in the composer. Sanjeevani gives the agent a controlled repository snapshot to work from.',
     target: 'composer',
   },
   {
@@ -134,8 +134,8 @@ export function OnboardingTour(props: OnboardingTourProps): ReactNode {
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="adamant-tour-title"
-      aria-describedby="adamant-tour-description"
+      aria-labelledby="sanjeevani-tour-title"
+      aria-describedby="sanjeevani-tour-description"
       className="fixed inset-0 z-[100]"
     >
       <div
@@ -164,7 +164,7 @@ export function OnboardingTour(props: OnboardingTourProps): ReactNode {
               <BookOpen aria-hidden className="size-4" />
             </span>
             <p className="text-ui-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Adamant introduction
+              Sanjeevani introduction
             </p>
           </div>
           <Button
@@ -179,10 +179,10 @@ export function OnboardingTour(props: OnboardingTourProps): ReactNode {
           </Button>
         </div>
         <div className="flex flex-col gap-2">
-          <h2 id="adamant-tour-title" className="text-lg font-semibold tracking-tight">
+          <h2 id="sanjeevani-tour-title" className="text-lg font-semibold tracking-tight">
             {step.title}
           </h2>
-          <p id="adamant-tour-description" className="text-sm leading-6 text-muted-foreground">
+          <p id="sanjeevani-tour-description" className="text-sm leading-6 text-muted-foreground">
             {step.description}
           </p>
         </div>

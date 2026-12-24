@@ -4,7 +4,11 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { FileDiff, FolderOpen, FolderTree, Globe, Share2, SquareTerminal } from 'lucide-react'
-import { type BrowserTab, type TerminalInfo, type WorkspaceFolder } from '@adamant/desktop-contract'
+import {
+  type BrowserTab,
+  type TerminalInfo,
+  type WorkspaceFolder,
+} from '@sanjeevani/desktop-contract'
 import { BrowserPane } from '@/components/browser/browser-pane'
 import { BrowsersPanel } from '@/components/browser/browsers-panel'
 import { TerminalPane } from '@/components/terminal/terminal-pane'
@@ -466,7 +470,7 @@ function dirtyPathsKey(paths: ReadonlySet<string>): string {
 }
 
 /**
- * "Ask Adamant" in an editor of this workspace: the selection, as the buffer holds it, goes into
+ * "Ask Sanjeevani" in an editor of this workspace: the selection, as the buffer holds it, goes into
  * the workspace's agent prompt after whatever is drafted there, and the prompt takes focus.
  */
 function useEditorAskHandler(workspaceKey: string): void {

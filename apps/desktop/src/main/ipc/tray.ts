@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron'
 import { handle } from './handle'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import { setTrayState, trayRendererReady } from '../tray'
 import { parseTrayState } from '../tray-menu.mjs'
 

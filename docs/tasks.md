@@ -9,27 +9,27 @@ One TypeScript repo. The GitHub App stays on. The CLI shows everything.
 
 1. Failed Actions → webhook → run in Postgres → LangGraph heals → merge our PR
 2. Any merged PR → webhook stored (and our run marked `succeeded` if it is ours)
-3. `adamant watch` on your laptop, connected to the hosted API
+3. `sanjeevani watch` on your laptop, connected to the hosted API
 
-It may merge **only** `adamant/{run_id}` after a passing sandbox.
+It may merge **only** `sanjeevani/{run_id}` after a passing sandbox.
 
 Wiring: [backend-architecture.md](backend-architecture.md). Tables:
 [database.md](database.md). Calendar: [mid-eval-backend-plan.md](mid-eval-backend-plan.md).
 
-**Later:** Electron Heal, OAuth, HITL, fingerprints, `.adamant.yml`.
+**Later:** Electron Heal, OAuth, HITL, fingerprints, `.sanjeevani.yml`.
 
 ## Pieces
 
-| Piece             | Where                                      | Done when                                                  |
-| ----------------- | ------------------------------------------ | ---------------------------------------------------------- |
-| **1. Database**   | `server/db` in `@adamant/server` + Compose | migrate; insert a `queued` run                             |
-| **2. LangGraph**  | `server/agent` + `server/worker`           | worker `invoke`s, `thread_id = run_id`                     |
-| **3. GitHub App** | `server/api`                               | App installed; failed CI starts a run; merges are recorded |
-| **4. Healing**    | tools + `server/sandbox` + OpenAI          | red CI → sandbox pass → our PR **merged**                  |
+| Piece             | Where                                         | Done when                                                  |
+| ----------------- | --------------------------------------------- | ---------------------------------------------------------- |
+| **1. Database**   | `server/db` in `@sanjeevani/server` + Compose | migrate; insert a `queued` run                             |
+| **2. LangGraph**  | `server/agent` + `server/worker`              | worker `invoke`s, `thread_id = run_id`                     |
+| **3. GitHub App** | `server/api`                                  | App installed; failed CI starts a run; merges are recorded |
+| **4. Healing**    | tools + `server/sandbox` + OpenAI             | red CI → sandbox pass → our PR **merged**                  |
 
 `server/api` does **not** import `server/agent`. No `/agent` route.
 
-Already done: Electron shell, `@adamant/server` (API, schema, worker, agent
+Already done: Electron shell, `@sanjeevani/server` (API, schema, worker, agent
 graph, sandbox), this repo’s CI. A failed `workflow_run` now inserts a
 `queued` run and enqueues `graph_step`; the worker claims it and runs the
 heal loop end to end (log triage → diagnose → patch → sandbox → PR → merge)
@@ -50,7 +50,7 @@ against the GitHub App. The CLI, `POST /runs`, and `/activity` SSE are implement
 
 | ID  | Who   | Task                                                            | Done when                                      |
 | --- | ----- | --------------------------------------------------------------- | ---------------------------------------------- |
-| 2.1 | R10   | `@adamant/contract` zod                                         | API, worker, CLI share types                   |
+| 2.1 | R10   | `@sanjeevani/contract` zod                                      | API, worker, CLI share types                   |
 | 2.2 | R7    | Graph: retrieve → Deep Agents repair → sandbox → openPr → merge | statuses update                                |
 | 2.3 | R1+R7 | Worker `compileDeepHealGraph(...).invoke(...)`                  | webhook or `POST /runs` reaches `running`      |
 | 2.4 | R7    | OpenAI in the **worker**                                        | key not in CLI, Electron, checkpoints, or logs |
@@ -70,15 +70,15 @@ Do not poll GitHub.
 
 ### 4. Healing
 
-| ID  | Who | Task                                                      | Done when                              |
-| --- | --- | --------------------------------------------------------- | -------------------------------------- |
-| 4.1 | R9  | Eval repo + 3 broken commits                              | failing log saved                      |
-| 4.2 | R9  | Log parser (`file:line`, first error, tests)              | model does not get the raw dump        |
-| 4.3 | R5  | git allowlist; push only `adamant/{run_id}` after sandbox | force-push and `main` push denied      |
-| 4.4 | R6  | Token per call; open **and merge** this run's PR          | no other PR is merged                  |
-| 4.5 | R8  | Sandbox pass/fail, destroy container                      | unpatched = fail, patched = pass       |
-| 4.6 | R7  | Real diagnose + patch                                     | one live or scripted heal, one give-up |
-| 4.7 | R10 | PR body: cause, evidence, fix, verified, not checked      | no secrets                             |
+| ID  | Who | Task                                                         | Done when                              |
+| --- | --- | ------------------------------------------------------------ | -------------------------------------- |
+| 4.1 | R9  | Eval repo + 3 broken commits                                 | failing log saved                      |
+| 4.2 | R9  | Log parser (`file:line`, first error, tests)                 | model does not get the raw dump        |
+| 4.3 | R5  | git allowlist; push only `sanjeevani/{run_id}` after sandbox | force-push and `main` push denied      |
+| 4.4 | R6  | Token per call; open **and merge** this run's PR             | no other PR is merged                  |
+| 4.5 | R8  | Sandbox pass/fail, destroy container                         | unpatched = fail, patched = pass       |
+| 4.6 | R7  | Real diagnose + patch                                        | one live or scripted heal, one give-up |
+| 4.7 | R10 | PR body: cause, evidence, fix, verified, not checked         | no secrets                             |
 
 Eval repo: App may merge (contents + pull-requests write; no blocking reviews for that App).
 
@@ -100,6 +100,6 @@ Eval repo: App may merge (contents + pull-requests write; no blocking reviews fo
 ## Done when
 
 Hosted API stays up. Fail a check on the eval repo → sandbox fail-then-pass →
-our PR merged, visible in `adamant watch` on a laptop pointed at that
+our PR merged, visible in `sanjeevani watch` on a laptop pointed at that
 host. Merge any other PR → it shows in `watch`. Duplicate webhooks do not
 start a second run. We did not merge a PR we did not open.

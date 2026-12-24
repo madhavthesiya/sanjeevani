@@ -46,13 +46,13 @@ export type AuthenticatedSession = {
 }
 
 /**
- * A verified provider email that already belongs to another Adamant user who
+ * A verified provider email that already belongs to another Sanjeevani user who
  * cannot be shown to own it too. Linking would hand that account to whoever
  * controls the email at this provider today.
  */
 export class OAuthAccountConflictError extends Error {
   constructor() {
-    super('The email belongs to another Adamant account')
+    super('The email belongs to another Sanjeevani account')
   }
 }
 
@@ -334,7 +334,7 @@ export async function upsertOAuthIdentity(
       const winner = await findIdentityUser(tx, input)
       if (winner) return { userId: winner }
       const owner = normalizedEmail && (await findEmailOwner(tx, input, normalizedEmail))
-      if (!owner) throw new Error('Failed to create or find Adamant user')
+      if (!owner) throw new Error('Failed to create or find Sanjeevani user')
       if (!owner.linkable) throw new OAuthAccountConflictError()
       const userId = await attachIdentity(tx, owner.userId, input, normalizedEmail)
       if (!userId) throw new Error('Failed to create or find OAuth identity')

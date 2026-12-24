@@ -11,7 +11,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   resolve: {
     alias: {
-      '@adamant/desktop-contract': fileURLToPath(
+      '@sanjeevani/desktop-contract': fileURLToPath(
         new URL('../../packages/desktop-contract/src/index.ts', import.meta.url),
       ),
     },

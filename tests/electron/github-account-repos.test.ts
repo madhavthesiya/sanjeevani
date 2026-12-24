@@ -15,7 +15,7 @@ describe('parseGhRepo', () => {
         id: 1367024500,
         owner: 'vaishcodescape',
         owner_id: 42,
-        name: 'adamant',
+        name: 'sanjeevani',
         private: true,
         admin: true,
       }),
@@ -23,7 +23,7 @@ describe('parseGhRepo', () => {
         id: '1367024500',
         owner: 'vaishcodescape',
         ownerId: '42',
-        name: 'adamant',
+        name: 'sanjeevani',
         private: true,
         admin: true,
       },
@@ -78,22 +78,25 @@ describe('parseGhRepoLines', () => {
 describe('installPermissionsUrl', () => {
   it('preselects the account and the repository', () => {
     assert.equal(
-      installPermissionsUrl('adamant-ci', '42', '7'),
-      'https://github.com/apps/adamant-ci/installations/new/permissions?suggested_target_id=42&repository_ids%5B%5D=7',
+      installPermissionsUrl('sanjeevani-ci', '42', '7'),
+      'https://github.com/apps/sanjeevani-ci/installations/new/permissions?suggested_target_id=42&repository_ids%5B%5D=7',
     )
   })
 
   it('refuses a slug or an id that would change the URL', () => {
-    assert.equal(installPermissionsUrl('Adamant', '42', '7'), null)
+    assert.equal(installPermissionsUrl('Sanjeevani', '42', '7'), null)
     assert.equal(installPermissionsUrl('../apps', '42', '7'), null)
-    assert.equal(installPermissionsUrl('adamant-ci', '42', '7&x=1'), null)
+    assert.equal(installPermissionsUrl('sanjeevani-ci', '42', '7&x=1'), null)
   })
 })
 
 describe('connectedRepositoryId', () => {
   it('matches the full name without caring about case', () => {
-    const connected = new Map([['octocat/adamant', 'repo-1']])
-    assert.equal(connectedRepositoryId({ owner: 'Octocat', name: 'Adamant' }, connected), 'repo-1')
+    const connected = new Map([['octocat/sanjeevani', 'repo-1']])
+    assert.equal(
+      connectedRepositoryId({ owner: 'Octocat', name: 'Sanjeevani' }, connected),
+      'repo-1',
+    )
     assert.equal(connectedRepositoryId({ owner: 'octocat', name: 'other' }, connected), null)
   })
 })

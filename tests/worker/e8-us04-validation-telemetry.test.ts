@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { ValidationTelemetrySummarySchema } from '@adamant/contract'
+import { ValidationTelemetrySummarySchema } from '@sanjeevani/contract'
 import {
   parseValidationOutputCounts,
   parseValidationTelemetry,

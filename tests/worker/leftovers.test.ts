@@ -8,7 +8,7 @@ import { removeStaleDirs } from '../../server/worker/leftovers.ts'
 const DAY = 24 * 60 * 60_000
 
 async function root() {
-  const dir = await mkdtemp(path.join(tmpdir(), 'adamant-leftovers-test-'))
+  const dir = await mkdtemp(path.join(tmpdir(), 'sanjeevani-leftovers-test-'))
   const make = async (name: string, ageMs: number) => {
     const folder = path.join(dir, name)
     await mkdir(folder)
@@ -39,12 +39,12 @@ describe('abandoned folders', () => {
   it('touches only folders with the given prefix in a shared directory', async () => {
     const { dir, make } = await root()
     try {
-      await make('adamant-cli-abc', 3 * DAY)
+      await make('sanjeevani-cli-abc', 3 * DAY)
       await make('someone-elses', 3 * DAY)
 
-      const removed = await removeStaleDirs(dir, { maxAgeMs: DAY, prefix: 'adamant-cli-' })
+      const removed = await removeStaleDirs(dir, { maxAgeMs: DAY, prefix: 'sanjeevani-cli-' })
 
-      assert.deepEqual(removed, ['adamant-cli-abc'])
+      assert.deepEqual(removed, ['sanjeevani-cli-abc'])
       assert.deepEqual(await readdir(dir), ['someone-elses'])
     } finally {
       await rm(dir, { recursive: true, force: true })
@@ -53,7 +53,7 @@ describe('abandoned folders', () => {
 
   it('does nothing when the directory does not exist', async () => {
     assert.deepEqual(
-      await removeStaleDirs(path.join(tmpdir(), 'adamant-no-such-dir'), { maxAgeMs: DAY }),
+      await removeStaleDirs(path.join(tmpdir(), 'sanjeevani-no-such-dir'), { maxAgeMs: DAY }),
       [],
     )
   })

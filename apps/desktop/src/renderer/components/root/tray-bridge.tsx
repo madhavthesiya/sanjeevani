@@ -1,7 +1,7 @@
 import { useConnectReposStore } from '@/stores/github/connect-repos-store'
 import { useEffect, useMemo, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { type TrayCommand } from '@adamant/desktop-contract'
+import { type TrayCommand } from '@sanjeevani/desktop-contract'
 import { useApiHealthQuery } from '@/hooks/api/use-app'
 import { useAuthStartGithubMutation, useSession } from '@/hooks/api/use-auth-status'
 import { desktopBridge } from '@/lib/api/data-client'
@@ -44,7 +44,7 @@ export function TrayBridge(): ReactNode {
     const bridge = desktopBridge()
     if (bridge === null) return
     bridge.setTrayState(state).catch((error: unknown) => {
-      console.error('[adamant] could not update the menu-bar menu', error)
+      console.error('[sanjeevani] could not update the menu-bar menu', error)
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `serialized` stands for `state`
   }, [serialized])

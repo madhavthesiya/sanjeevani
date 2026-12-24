@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { AGENT_MODES, type AgentMode } from '@adamant/desktop-contract'
+import { AGENT_MODES, type AgentMode } from '@sanjeevani/desktop-contract'
 import { useFocusComposerEditor } from '@/components/home/composer/composer-focus-context'
 import { AGENT_MODE_OPTIONS, findAgentModeOption } from '@/components/home/data/composer-options'
 import { MenuOptionBody } from '@/components/home/pickers/menu-option-body'

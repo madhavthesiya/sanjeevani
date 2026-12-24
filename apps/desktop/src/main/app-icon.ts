@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { app, BrowserWindow, nativeImage } from 'electron'
-import { DEFAULT_APP_ICON, type AppIconId } from '@adamant/desktop-contract'
+import { DEFAULT_APP_ICON, type AppIconId } from '@sanjeevani/desktop-contract'
 import { savedAppIconId } from './app-icon-id.mjs'
 
 /**

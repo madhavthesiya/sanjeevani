@@ -8,7 +8,7 @@ const { seedLocalSettings } = await import(`${SRC}/lib/persist/local-settings-st
 // Seeded before the store module loads, as main.tsx does. The saved value is deliberately bad.
 seedLocalSettings(
   {
-    'adamant:usage': JSON.stringify({
+    'sanjeevani:usage': JSON.stringify({
       state: { hiddenProviderIds: ['cursor', 'bogus', 7, 'cursor'], activeTab: 'not-a-tab' },
       version: 1,
     }),

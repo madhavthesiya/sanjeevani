@@ -101,7 +101,7 @@ function migrateLibraryBorders(themes: unknown): unknown {
     // Only a theme with a non-null `syntax` was ever imported from VS Code -
     // that is the provenance marker `createThemeFromPreset` hardcodes to
     // `null`. The repair targets imported themes whose borders collapsed
-    // against Adamant's surfaces; the built-in presets sit intentionally
+    // against Sanjeevani's surfaces; the built-in presets sit intentionally
     // below the 1.3 floor for those tokens, so they must never be "repaired".
     if (parsed.data.syntax === null) return entry
     const overrides = ensureVisibleThemeBorders(parsed.data.colors)

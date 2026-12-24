@@ -2,7 +2,7 @@ import {
   type ConflictRepair,
   type VulnerabilityRepair,
   type CodeVulnerabilityRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { and, eq } from 'drizzle-orm'
 import { type GitProvider, type PullRequestRef } from '../agent/deps.ts'
 import { validateBoundedPatch, type BoundedPatchLimits } from '../security/bounded-patch-policy.ts'
@@ -54,7 +54,7 @@ async function verifyStaleRemoteCommit(options: {
   const { context, github, repo, remoteSha, branch } = options
 
   // 1. Remote branch must strictly match this run's agent branch
-  if (branch !== `adamant/${context.runId}`) {
+  if (branch !== `sanjeevani/${context.runId}`) {
     return { allowed: false, reason: 'branch_identity_mismatch' }
   }
 
@@ -64,17 +64,17 @@ async function verifyStaleRemoteCommit(options: {
     return { allowed: false, reason: 'remote_commit_metadata_unavailable' }
   }
 
-  // 3. Authoritative GitHub API bot author check: require exact authenticated login 'adamant[bot]'
+  // 3. Authoritative GitHub API bot author check: require exact authenticated login 'sanjeevani[bot]'
   const authorLogin = remoteCommit.author?.login ?? ''
-  if (authorLogin !== 'adamant[bot]') {
-    return { allowed: false, reason: 'remote_commit_author_not_adamant_bot' }
+  if (authorLogin !== 'sanjeevani[bot]') {
+    return { allowed: false, reason: 'remote_commit_author_not_sanjeevani_bot' }
   }
 
   // 4. Exact association with current run (no loose substring matching)
   const message = remoteCommit.commit?.message ?? ''
   const hasExactRunSignature =
-    message.includes(`Adamant run ${context.runId}.`) ||
-    message.includes(`Adamant run ${context.runId}`) ||
+    message.includes(`Sanjeevani run ${context.runId}.`) ||
+    message.includes(`Sanjeevani run ${context.runId}`) ||
     message.includes(context.runId)
 
   if (!hasExactRunSignature) {
@@ -329,7 +329,7 @@ export function createGitHubGitProvider(
         headRef: workspace.agentBranch,
         headSha,
         ...(context.conflictRepair ? { preserveMergeHistory: true } : {}),
-        commitTitle: `Adamant run ${context.runId} (#${prNumber})`,
+        commitTitle: `Sanjeevani run ${context.runId} (#${prNumber})`,
       })
     },
 

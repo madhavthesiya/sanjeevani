@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, readFileSync, renameSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { app } from 'electron'
-import { type LogTail } from '@adamant/desktop-contract'
+import { type LogTail } from '@sanjeevani/desktop-contract'
 
 const MAX_BYTES = 1024 * 1024
 const TAIL_LINES = 400
@@ -40,7 +40,7 @@ export function installLogFile(): void {
       write(level, parts)
     }
   }
-  write('info', [`Adamant ${app.getVersion()} started`])
+  write('info', [`Sanjeevani ${app.getVersion()} started`])
 }
 
 export function readLogTail(): LogTail {

@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { GitBranch, MessageSquareText } from 'lucide-react'
-import { type AgentPromptTurn, type WorkspaceFolder } from '@adamant/desktop-contract'
+import { type AgentPromptTurn, type WorkspaceFolder } from '@sanjeevani/desktop-contract'
 import { focusWorkspaceAgentComposer } from '@/components/workspace/workspace-agent-composer'
 import { Button } from '@/components/ui/button'
 import { StartTruncatedText } from '@/components/ui/start-truncated-text'

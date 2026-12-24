@@ -555,7 +555,7 @@ New file (~200 lines). Implements `runWorkerReproductionCheck()` as described in
 Depends on:
 
 - `DockerSandboxProvider` (or the Docker client directly)
-- `CodeVulnerabilityRepair` from `@adamant/contract`
+- `CodeVulnerabilityRepair` from `@sanjeevani/contract`
 - `detectSandboxSettings()` from `sandbox-profile.ts` (for entry-point detection)
 - `DEV_INPUTS` from `oracle.ts` (re-exported for use here; never logged to agent)
 
@@ -573,7 +573,7 @@ Depends on:
 - `security_findings_cwe_idx`
 
 > [!IMPORTANT]
-> Run `pnpm --filter @adamant/server db:generate` before any implementation commit. Must report "No schema changes, nothing to migrate 😴". If it generates a new file, something is wrong with schema drift.
+> Run `pnpm --filter @sanjeevani/server db:generate` before any implementation commit. Must report "No schema changes, nothing to migrate 😴". If it generates a new file, something is wrong with schema drift.
 
 ---
 
@@ -738,4 +738,4 @@ End-to-end tests using `createMemorySecurityStore()` and mock oracle/sandbox:
 - [ ] `tests/security/integration.test.ts`
 - [ ] `pnpm test` → 0 regressions
 - [ ] `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → all exit 0
-- [ ] `pnpm --filter @adamant/server db:generate` → "No schema changes"
+- [ ] `pnpm --filter @sanjeevani/server db:generate` → "No schema changes"

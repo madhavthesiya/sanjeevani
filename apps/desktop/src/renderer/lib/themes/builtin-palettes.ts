@@ -181,11 +181,11 @@ export const builtinPalettes: Partial<
       'term-ansi-bright-white': '#ededed',
     },
   },
-  // Adamant's own theme, in the colours of the claws' owner: the yellow of the suit as the one
+  // Sanjeevani's own theme, in the colours of the claws' owner: the yellow of the suit as the one
   // accent, on blue-black. Yellow is a light colour, so in the dark theme it is used at full
   // strength with dark ink on it, and in the light theme it deepens to gold so that it still
   // reads as text and as a line on white.
-  adamant: {
+  sanjeevani: {
     light: {
       background: '#f7f7f2',
       foreground: '#0f1115',

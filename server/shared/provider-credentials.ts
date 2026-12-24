@@ -6,7 +6,7 @@ import { providerCredentials, type Db } from '../db/client.ts'
  * The provider keys users set in the desktop app, sealed at rest. The API seals one when it is
  * saved; the worker opens it for a heal it runs for that user. Neither ever logs or returns it.
  */
-export const CREDENTIALS_KEY_ENV = 'ADAMANT_CREDENTIALS_KEY'
+export const CREDENTIALS_KEY_ENV = 'SANJEEVANI_CREDENTIALS_KEY'
 
 export const CREDENTIAL_PROVIDERS = ['cursor', 'codex', 'claude'] as const
 export type CredentialProvider = (typeof CREDENTIAL_PROVIDERS)[number]
@@ -18,9 +18,9 @@ export type CredentialProvider = (typeof CREDENTIAL_PROVIDERS)[number]
 export const SUBSCRIPTION_ENV = {
   cursor: 'CURSOR_API_KEY',
   claude: 'CLAUDE_CODE_OAUTH_TOKEN',
-  codexToken: 'ADAMANT_CODEX_ACCESS_TOKEN',
-  codexAccount: 'ADAMANT_CODEX_ACCOUNT_ID',
-  codexModel: 'ADAMANT_CODEX_MODEL',
+  codexToken: 'SANJEEVANI_CODEX_ACCESS_TOKEN',
+  codexAccount: 'SANJEEVANI_CODEX_ACCOUNT_ID',
+  codexModel: 'SANJEEVANI_CODEX_MODEL',
 } as const
 
 /**

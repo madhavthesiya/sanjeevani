@@ -59,7 +59,7 @@ jobs:
     # For the SSH settings only; reviewers belong on production-migrations.
     environment: production
     env:
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '~/adamant' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '~/sanjeevani' }}
     outputs:
       sha: ${{ steps.plan.outputs.sha }}
       deploy: ${{ steps.plan.outputs.deploy }}
@@ -107,9 +107,9 @@ jobs:
             exit 0
           fi
 
-          # deploy.sh records the running image as adamant-server:<12-char sha>.
+          # deploy.sh records the running image as sanjeevani-server:<12-char sha>.
           # A failed SSH connection fails here; a missing record (first deploy) does not.
-          deployed="$(ssh vps "cat $DEPLOY_PATH/.adamant/deployed-image 2>/dev/null || true")"
+          deployed="$(ssh vps "cat $DEPLOY_PATH/.sanjeevani/deployed-image 2>/dev/null || true")"
           deployed="${deployed##*:}"
           echo "Deployed: ${deployed:-nothing recorded}; candidate: $sha"
 
@@ -168,7 +168,7 @@ jobs:
       name: production
       url: ${{ vars.DEPLOY_HEALTH_URL }}
     env:
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '~/adamant' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '~/sanjeevani' }}
     steps:
       - name: Check out
         uses: actions/checkout@v7

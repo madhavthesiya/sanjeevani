@@ -6,26 +6,26 @@
 #   deploy/deploy.sh --current             rebuild and restart what is checked out, no fetch
 #   deploy/deploy.sh --rollback            go back to the image deployed before this one
 #
-# Each commit gets its own image, adamant-server:<sha>. The script runs the migrations,
+# Each commit gets its own image, sanjeevani-server:<sha>. The script runs the migrations,
 # restarts the API and worker on the new image, and waits for the API to be healthy.
 # If it is not, the previous image is started again. Migrations are not undone, so a
 # deploy must stay compatible with the code before it.
 #
 # Environment:
-#   ADAMANT_DEPLOY_HEALTH_TIMEOUT   seconds to wait for a healthy API (default 120)
-#   ADAMANT_DEPLOY_WORKER_SETTLE    seconds the new worker must stay up, unrestarted (default 30)
-#   ADAMANT_DEPLOY_REMOTE           git remote to fetch from (default origin)
+#   SANJEEVANI_DEPLOY_HEALTH_TIMEOUT   seconds to wait for a healthy API (default 120)
+#   SANJEEVANI_DEPLOY_WORKER_SETTLE    seconds the new worker must stay up, unrestarted (default 30)
+#   SANJEEVANI_DEPLOY_REMOTE           git remote to fetch from (default origin)
 
 set -euo pipefail
 
-STATE_DIR=.adamant
+STATE_DIR=.sanjeevani
 CURRENT_FILE="$STATE_DIR/deployed-image"
 PREVIOUS_FILE="$STATE_DIR/previous-image"
-IMAGE_REPO=adamant-server
-WORKSPACE_ROOT=/var/lib/adamant/workspaces
-HEALTH_TIMEOUT="${ADAMANT_DEPLOY_HEALTH_TIMEOUT:-120}"
-WORKER_SETTLE="${ADAMANT_DEPLOY_WORKER_SETTLE:-30}"
-REMOTE="${ADAMANT_DEPLOY_REMOTE:-origin}"
+IMAGE_REPO=sanjeevani-server
+WORKSPACE_ROOT=/var/lib/sanjeevani/workspaces
+HEALTH_TIMEOUT="${SANJEEVANI_DEPLOY_HEALTH_TIMEOUT:-120}"
+WORKER_SETTLE="${SANJEEVANI_DEPLOY_WORKER_SETTLE:-30}"
+REMOTE="${SANJEEVANI_DEPLOY_REMOTE:-origin}"
 
 log() { printf '\033[1m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[33mwarning:\033[0m %s\n' "$*" >&2; }
@@ -37,7 +37,7 @@ die() {
 compose() {
   local image="$1"
   shift
-  ADAMANT_IMAGE="$image" docker compose "$@"
+  SANJEEVANI_IMAGE="$image" docker compose "$@"
 }
 
 env_value() {
@@ -55,7 +55,7 @@ preflight() {
   local missing=()
   [[ -n "$(env_value NEON_DATABASE_URL)$(env_value DATABASE_URL)" ]] || missing+=(NEON_DATABASE_URL)
   local name
-  for name in ADAMANT_DOMAIN GITHUB_WEBHOOK_SECRET GITHUB_APP_ID GITHUB_APP_PRIVATE_KEY; do
+  for name in SANJEEVANI_DOMAIN GITHUB_WEBHOOK_SECRET GITHUB_APP_ID GITHUB_APP_PRIVATE_KEY; do
     [[ -n "$(env_value "$name")" ]] || missing+=("$name")
   done
   ((${#missing[@]} == 0)) || die "set these in .env: ${missing[*]}"
@@ -223,7 +223,7 @@ prune() {
 
 check_public() {
   local domain
-  domain="$(env_value ADAMANT_DOMAIN)"
+  domain="$(env_value SANJEEVANI_DOMAIN)"
   if command -v curl >/dev/null && ! curl -fsS --max-time 10 "https://$domain/health" >/dev/null; then
     warn "https://$domain/health did not answer; check DNS and 'docker compose logs caddy'"
   fi

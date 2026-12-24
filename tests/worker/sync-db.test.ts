@@ -18,14 +18,14 @@ import { ensureJobQueueSchema } from '../../server/api/services/jobs.ts'
 import { createPostgresWebhookStore } from '../../server/api/services/webhookStore.ts'
 import { createPostgresSyncStore } from '../../server/worker/sync.ts'
 
-/** Skips cleanly when `ADAMANT_TEST_DATABASE_URL` is unset (e.g. local Windows dev). */
-const url = process.env.ADAMANT_TEST_DATABASE_URL
+/** Skips cleanly when `SANJEEVANI_TEST_DATABASE_URL` is unset (e.g. local Windows dev). */
+const url = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 const SCANNED = 'd'.repeat(40)
 
 describe(
   'sync store on Postgres: automatic vulnerability heals',
-  { skip: url ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: url ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []
@@ -117,7 +117,7 @@ describe(
         id,
         repositoryId,
         sourceSha: SCANNED,
-        targetBranch: `adamant/${id}`,
+        targetBranch: `sanjeevani/${id}`,
         idempotencyKey,
         status,
         kind: 'security',

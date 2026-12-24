@@ -1,4 +1,4 @@
-import { type HealProvider } from '@adamant/contract'
+import { type HealProvider } from '@sanjeevani/contract'
 import { type ApiAdapter, type ProviderAdapter } from './adapter.ts'
 import { claude } from './adapters/claude.ts'
 import { codex } from './adapters/codex.ts'

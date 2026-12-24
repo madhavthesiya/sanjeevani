@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { ExternalLink, GitMerge, GitPullRequest } from 'lucide-react'
-import { externalUrl, type PrPublication, type RunStatus } from '@adamant/desktop-contract'
+import { externalUrl, type PrPublication, type RunStatus } from '@sanjeevani/desktop-contract'
 import { HealReviewPacketView } from '@/components/heals/heal-review-packet'
 import { HEAL_TONE_CLASS, type HealTone } from '@/components/heals/heal-status'
 import { pullRequestStateLabel, shortSha } from '@/components/heals/heal-timeline'
@@ -15,7 +15,7 @@ interface HealPullRequestPaneProps {
   readonly publication: PrPublication | null
   readonly status: RunStatus
   readonly repository: { readonly owner: string; readonly name: string } | null
-  /** The branch the agent pushed, `adamant/{run_id}`. */
+  /** The branch the agent pushed, `sanjeevani/{run_id}`. */
   readonly branch: string
   readonly packet?: ReviewPacket | undefined
   readonly onOpenPane?: ((pane: HealPaneId, target?: string | null) => void) | undefined
@@ -58,7 +58,7 @@ export function HealPullRequestPane(props: HealPullRequestPaneProps): ReactNode 
         <div className="text-center">
           <p className="text-ui-sm font-medium">No pull request yet</p>
           <p className="text-ui-xs text-muted-foreground">
-            Adamant opens one once a patch has passed the sandbox.
+            Sanjeevani opens one once a patch has passed the sandbox.
           </p>
         </div>
         {packet ? (

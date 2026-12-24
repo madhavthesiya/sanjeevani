@@ -50,7 +50,7 @@ describe('provider definitions', () => {
 
 describe('API adapters', () => {
   // A home with no Codex login, so only the keys and the gateway decide.
-  const bare = { CODEX_HOME: '/nonexistent/adamant-codex' }
+  const bare = { CODEX_HOME: '/nonexistent/sanjeevani-codex' }
 
   it('reaches Codex by its key, and says what is missing when there is none', () => {
     const codex = apiAdapter('codex')

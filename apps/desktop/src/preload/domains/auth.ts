@@ -1,8 +1,8 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
-import { IpcChannel, type AdamantApi, type AuthStatus } from '@adamant/desktop-contract'
+import { IpcChannel, type SanjeevaniApi, type AuthStatus } from '@sanjeevani/desktop-contract'
 
 export const authApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'getAuthStatus'
   | 'startGithubSignIn'
   | 'cancelSignIn'

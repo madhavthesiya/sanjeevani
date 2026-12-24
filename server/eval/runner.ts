@@ -331,7 +331,7 @@ export async function createTempGitRepo(files: Readonly<Record<string, string>>)
   repoDir: string
   baseSha: string
 }> {
-  const repoDir = await mkdtemp(join(tmpdir(), 'adamant-us11-'))
+  const repoDir = await mkdtemp(join(tmpdir(), 'sanjeevani-us11-'))
   try {
     for (const [relPath, content] of Object.entries(files)) {
       const full = resolve(repoDir, relPath)
@@ -341,8 +341,8 @@ export async function createTempGitRepo(files: Readonly<Record<string, string>>)
       await writeFile(full, content, 'utf8')
     }
     gitSync(repoDir, ['init'])
-    gitSync(repoDir, ['config', 'user.email', 'eval@adamant.local'])
-    gitSync(repoDir, ['config', 'user.name', 'Adamant Eval'])
+    gitSync(repoDir, ['config', 'user.email', 'eval@sanjeevani.local'])
+    gitSync(repoDir, ['config', 'user.name', 'Sanjeevani Eval'])
     gitSync(repoDir, ['add', '.'])
     gitSync(repoDir, ['commit', '-m', 'baseline failing commit'])
     const baseSha = gitSync(repoDir, ['rev-parse', 'HEAD']).trim()
@@ -385,7 +385,7 @@ async function runSingleGitE2ECase(item: GitE2EBenchmarkCase): Promise<GitE2ECas
       push: async () => gitSync(repoDir, ['rev-parse', 'HEAD']).trim(),
       openPr: async () => {
         prOpened = true
-        return { number: 1, url: 'https://github.com/adamant/eval-local/pull/1' }
+        return { number: 1, url: 'https://github.com/sanjeevani/eval-local/pull/1' }
       },
       mergePr: async () => {
         throw new Error('mergePr must not be invoked when autoMerge is false')
@@ -455,7 +455,7 @@ async function runSingleGitE2ECase(item: GitE2EBenchmarkCase): Promise<GitE2ECas
     const finalState = await graph.invoke({
       runId: `eval-${item.id}`,
       repository: {
-        owner: 'adamant',
+        owner: 'sanjeevani',
         name: 'eval-local',
         installationId: 'eval-inst',
         defaultBranch: 'main',

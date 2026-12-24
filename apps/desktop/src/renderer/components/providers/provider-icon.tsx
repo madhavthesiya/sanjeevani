@@ -1,5 +1,5 @@
 import { type ReactNode, type SVGProps } from 'react'
-import { type ProviderId } from '@adamant/desktop-contract'
+import { type ProviderId } from '@sanjeevani/desktop-contract'
 import { cn } from '@/lib/utils'
 
 const CLAUDE_PATH =

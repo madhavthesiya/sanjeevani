@@ -5,7 +5,7 @@ import {
   type RunControlRequest,
   type RunListPage,
   type RunListQuery,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useDataClient } from '@/hooks/api/use-data-client'
 import { mutationKeys, queryKeys } from '@/lib/query-keys'

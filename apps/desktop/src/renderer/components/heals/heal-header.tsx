@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { GitPullRequest } from 'lucide-react'
-import { externalUrl, type RunKind, type RunStatus } from '@adamant/desktop-contract'
+import { externalUrl, type RunKind, type RunStatus } from '@sanjeevani/desktop-contract'
 import { DeployEnvironmentChip } from '@/components/heals/heal-deploy-panel'
 import { HealKindBadge, HealStatusBadge } from '@/components/heals/heal-status-badge'
 import { type DeployOutcome } from '@/lib/heals/deploy-journey'

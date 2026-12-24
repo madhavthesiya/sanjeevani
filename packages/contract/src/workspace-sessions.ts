@@ -19,7 +19,7 @@ export const SessionSettings = z.object({
 })
 export type SessionSettings = z.infer<typeof SessionSettings>
 
-/** How the composer asks the agent to work. Mirrored by `AgentMode` in `@adamant/desktop-contract`. */
+/** How the composer asks the agent to work. Mirrored by `AgentMode` in `@sanjeevani/desktop-contract`. */
 export const AgentMode = z.enum(['agent', 'plan', 'debug', 'multi-task'])
 export type AgentMode = z.infer<typeof AgentMode>
 

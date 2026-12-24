@@ -14,7 +14,7 @@ import {
   Split,
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { type Workspace, type WorkspaceFolder, type Worktree } from '@adamant/desktop-contract'
+import { type Workspace, type WorkspaceFolder, type Worktree } from '@sanjeevani/desktop-contract'
 import { useCopyText } from '@/components/auth/use-copy-text'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'

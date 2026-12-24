@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { HealModelIdSchema, HealEffortSchema, type HealProvider } from '@adamant/contract'
+import { HealModelIdSchema, HealEffortSchema, type HealProvider } from '@sanjeevani/contract'
 import { attachmentLines, type PromptAttachment } from './attachments.ts'
 
 export const MAX_TASK_PATCH_LENGTH = 200_000

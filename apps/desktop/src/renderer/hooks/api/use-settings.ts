@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useDataClient } from '@/hooks/api/use-data-client'
 import { mutationKeys, queryKeys } from '@/lib/query-keys'
 
-/** The account's settings on the API (today: whether Adamant merges its own PRs). */
+/** The account's settings on the API (today: whether Sanjeevani merges its own PRs). */
 export function useSettingsQuery() {
   const client = useDataClient()
   return useQuery({

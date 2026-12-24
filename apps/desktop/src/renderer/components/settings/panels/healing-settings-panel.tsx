@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { type Repository, type RepositoryHealStatus } from '@adamant/desktop-contract'
+import { type Repository, type RepositoryHealStatus } from '@sanjeevani/desktop-contract'
 import { HealLimitStepper, healLimitSummary } from '@/components/repositories/heal-limit'
 import { SettingsGroup } from '@/components/settings/settings-group'
 import { SettingsPanelShell } from '@/components/settings/settings-panel-shell'
@@ -60,7 +60,7 @@ export function HealingSettingsPanel(): ReactNode {
         >
           {!signedIn ? (
             <p className="px-3 py-4 text-ui-sm text-muted-foreground">
-              Sign in to the Adamant API to manage automatic healing.
+              Sign in to the Sanjeevani API to manage automatic healing.
             </p>
           ) : policies.isPending ? (
             <div aria-hidden className="flex flex-col gap-2 px-3 py-3">

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { type ActivityEvent } from '../../server/api/services/activityService.ts'
-import { PATCH_DIFF_MAX_LENGTH, PR_BODY_MAX_LENGTH, RunDetailSchema } from '@adamant/contract'
+import { PATCH_DIFF_MAX_LENGTH, PR_BODY_MAX_LENGTH, RunDetailSchema } from '@sanjeevani/contract'
 import { createMemoryRunApiStore, RUN_LIST_LIMIT } from '../../server/api/services/runStore.ts'
 
 // ---------------------------------------------------------------------------
@@ -84,11 +84,11 @@ describe('createMemoryRunApiStore', () => {
   })
 
   // 2. Generated target branch and version
-  it('sets targetBranch to adamant/{id} and version to 1', async () => {
+  it('sets targetBranch to sanjeevani/{id} and version to 1', async () => {
     const store = createMemoryRunApiStore()
     const { run } = await store.create(makeInput())
 
-    assert.equal(run.targetBranch, `adamant/${run.id}`)
+    assert.equal(run.targetBranch, `sanjeevani/${run.id}`)
     assert.equal(run.version, 1)
   })
 

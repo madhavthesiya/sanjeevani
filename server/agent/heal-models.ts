@@ -1,4 +1,4 @@
-import { HEAL_PROVIDERS, type HealProvider, type HealProviderCatalog } from '@adamant/contract'
+import { HEAL_PROVIDERS, type HealProvider, type HealProviderCatalog } from '@sanjeevani/contract'
 import { runCli, type CliRunner } from './providers/cli.ts'
 import { type ProviderLimitStore } from './providers/limits.ts'
 import { providerReach } from './providers/reach.ts'

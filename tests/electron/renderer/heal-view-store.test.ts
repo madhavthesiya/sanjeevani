@@ -216,7 +216,7 @@ describe('heal view: what is remembered', () => {
   it('saves the panel and the layouts, and not the scroll request', () => {
     store().togglePanel('sandbox')
     store().openPane('r1', 'changes', 'a.py')
-    const saved = JSON.parse(localSettingsStorage.getItem('adamant:heal-view')).state
+    const saved = JSON.parse(localSettingsStorage.getItem('sanjeevani:heal-view')).state
     assert.deepEqual(Object.keys(saved).sort(), ['layouts', 'panel', 'recent'])
     assert.equal(saved.panel, 'sandbox')
     assert.deepEqual(saved.recent, ['r1'])

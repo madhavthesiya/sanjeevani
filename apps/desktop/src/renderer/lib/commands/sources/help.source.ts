@@ -1,7 +1,7 @@
 import { type CommandItem, type ReactCommandSource } from '@/lib/commands/types'
 import { isSettingsSectionVisible } from '@/lib/settings-sections'
 
-const REPOSITORY_URL = 'https://github.com/vaishcodescape/adamant'
+const REPOSITORY_URL = 'https://github.com/madhavthesiya/sanjeevani'
 
 export const helpSource: ReactCommandSource = {
   id: 'help',

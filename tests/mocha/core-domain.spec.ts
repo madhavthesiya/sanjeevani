@@ -75,8 +75,8 @@ describe('Mocha Core Domain & Security Invariants', function () {
       (
         await app.request('/private', {
           headers: {
-            ADAMANT_SESSION: 'bad_token',
-            Cookie: 'adamant_session=good_token',
+            SANJEEVANI_SESSION: 'bad_token',
+            Cookie: 'sanjeevani_session=good_token',
           },
         })
       ).status,

@@ -14,7 +14,7 @@ export type AuthVariables = {
   sessionId: string
 }
 
-export const SESSION_COOKIE_NAME = 'adamant_session'
+export const SESSION_COOKIE_NAME = 'sanjeevani_session'
 
 export type AuthMiddlewareOptions = {
   database?: Db
@@ -31,13 +31,13 @@ const SESSION_TOKEN_PATTERN = /^[A-Za-z0-9_-]{1,512}$/
  *
  * Never the query string: a URL is written to every access log, proxy and
  * browser history between the client and this process. The first credential
- * present wins (ADAMANT_SESSION, then Authorization: Bearer, then the cookie),
+ * present wins (SANJEEVANI_SESSION, then Authorization: Bearer, then the cookie),
  * and a present but bad one never falls through to the next, so a wrong
  * explicit token is a 401 rather than whoever owns the browser's cookie.
  */
 export function readSessionToken(c: Context): string | undefined {
   // An empty header is a client sending an unset variable, not a credential.
-  const header = c.req.header('ADAMANT_SESSION') || undefined
+  const header = c.req.header('SANJEEVANI_SESSION') || undefined
   const bearer = header ? undefined : c.req.header('Authorization')?.match(/^Bearer(?:\s+(.*))?$/i)
   const token = header ?? (bearer ? (bearer[1] ?? '') : getCookie(c, SESSION_COOKIE_NAME))
   if (token === undefined) return undefined

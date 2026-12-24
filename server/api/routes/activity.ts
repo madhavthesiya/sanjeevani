@@ -13,7 +13,7 @@ const DEFAULT_HEARTBEAT_MS = 20_000
 
 // Ids already sent are kept so a live event that was also in the history
 // replay goes out once. That overlap is at most a replay's worth of events;
-// remembering every id for the life of an `adamant watch` grew without bound.
+// remembering every id for the life of an `sanjeevani watch` grew without bound.
 const DEFAULT_DEDUPE_WINDOW = 2_000
 
 export type ActivityRouteOptions = {

@@ -1,5 +1,5 @@
 import { contextBridge } from 'electron'
-import { type AdamantApi } from '@adamant/desktop-contract'
+import { type SanjeevaniApi } from '@sanjeevani/desktop-contract'
 import { activityApi } from './domains/activity'
 import { appApi } from './domains/app'
 import { authApi } from './domains/auth'
@@ -20,9 +20,9 @@ import { localHostApi } from './domains/local-host'
  * The only bridge between the renderer and Node. Each method is an explicit,
  * typed call — `ipcRenderer` itself is deliberately never handed across, and
  * listeners receive the payload, never the IPC event. One file per domain;
- * `AdamantApi` makes a missing method a type error here.
+ * `SanjeevaniApi` makes a missing method a type error here.
  */
-const api: AdamantApi = {
+const api: SanjeevaniApi = {
   ...appApi,
   ...authApi,
   ...runsApi,
@@ -40,4 +40,4 @@ const api: AdamantApi = {
   ...localHostApi,
 }
 
-contextBridge.exposeInMainWorld('adamant', api)
+contextBridge.exposeInMainWorld('sanjeevani', api)

@@ -842,7 +842,7 @@ function repairSystemTabs(systemTabs: SystemTabs): SystemTabs {
   }
 }
 
-/** Adamant has no ephemeral sample tab to drop, so the layout passes through. */
+/** Sanjeevani has no ephemeral sample tab to drop, so the layout passes through. */
 export function withoutSampleWorkspace(
   layout: PersistedTabStripLayout,
   _homeEnabled: boolean,

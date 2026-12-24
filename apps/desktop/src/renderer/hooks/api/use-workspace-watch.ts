@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { type WorkspaceFilesChange } from '@adamant/desktop-contract'
+import { type WorkspaceFilesChange } from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 import { queryClient } from '@/lib/query-client'
 import { filesQueryKeys } from '@/lib/query-keys/files'

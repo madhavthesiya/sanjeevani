@@ -3,7 +3,7 @@
 // rest belongs to the workspace view: its open panel, and each folder's canvas layout.
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { type DiffScope } from '@adamant/desktop-contract'
+import { type DiffScope } from '@sanjeevani/desktop-contract'
 import { basePersistOptions, localSettingsStorage, persistKey, STORE_KEYS } from '@/lib/persist'
 import {
   closeOtherPanes,

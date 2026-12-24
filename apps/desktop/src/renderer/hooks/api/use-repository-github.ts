@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type MergeMethod } from '@adamant/desktop-contract'
+import { type MergeMethod } from '@sanjeevani/desktop-contract'
 import { useSignedIn } from '@/hooks/api/use-auth-status'
 import { invalidateListsAndFolders } from '@/hooks/api/use-workspaces'
 import { desktopBridge } from '@/lib/api/data-client'

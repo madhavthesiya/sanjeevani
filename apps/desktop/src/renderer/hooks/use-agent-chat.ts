@@ -4,7 +4,7 @@ import {
   type AgentPromptContext,
   type AgentPromptHistoryTurn,
   type AgentPromptTurn,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { queryClient } from '@/lib/query-client'
 import { filesQueryKeys } from '@/lib/query-keys/files'

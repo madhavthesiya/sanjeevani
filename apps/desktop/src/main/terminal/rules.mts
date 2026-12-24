@@ -21,9 +21,9 @@ export const MAX_WRITE_LENGTH = 65_536
 const ENV_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/
 
 // The app's own plumbing, which a shell and everything started from it would otherwise inherit:
-// Adamant's configuration, the dev server address the dev script injects, and the switches
+// Sanjeevani's configuration, the dev server address the dev script injects, and the switches
 // that change how a child Electron or Node process starts.
-const OWN_PREFIX = 'ADAMANT_'
+const OWN_PREFIX = 'SANJEEVANI_'
 const OWN_NAMES = [
   'VITE_DEV_SERVER_URL',
   'DEBUG_DEVTOOLS',
@@ -205,7 +205,7 @@ export function terminalEnvironment(input: TerminalEnvironmentInput): Record<str
   }
 
   env.COLORTERM = 'truecolor'
-  env.TERM_PROGRAM = 'Adamant'
+  env.TERM_PROGRAM = 'Sanjeevani'
   env.TERM_PROGRAM_VERSION = input.appVersion
   // An app opened from the Dock or a launcher has no locale, and a shell without one prints
   // anything outside ASCII as escapes.

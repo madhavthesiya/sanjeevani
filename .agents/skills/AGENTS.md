@@ -1,6 +1,6 @@
-# Adamant: notes for coding agents
+# Sanjeevani: notes for coding agents
 
-Adamant diagnoses a red CI build, proves a fix in a sandbox, opens a pull
+Sanjeevani diagnoses a red CI build, proves a fix in a sandbox, opens a pull
 request, and merges **that** PR. It does not merge anyone else's work.
 
 The primary architecture is a local desktop host: Electron supervises a utility
@@ -24,9 +24,9 @@ Read before larger changes:
 ## Layout
 
 ```
-contract/           @adamant/contract shared zod schemas
+contract/           @sanjeevani/contract shared zod schemas
 electron/           desktop + local host supervision
-server/             @adamant/server   one package.json and one tsconfig.json
+server/             @sanjeevani/server   one package.json and one tsconfig.json
   orchestrator/     local SQLite scheduler, task DAGs, inboxes, harness adapters
   api/              Hono (webhooks + CLI)
   db/               Drizzle; drizzle.config.ts lives here
@@ -59,11 +59,11 @@ passed if you didn't run it.
 
 - TypeScript strict mode, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. Don't
   use `any`, non-null `!` or `@ts-ignore` to get around them.
-- Type-only imports use the inline form: `import { type AppInfo } from '@adamant/shared'`.
+- Type-only imports use the inline form: `import { type AppInfo } from '@sanjeevani/shared'`.
 - Named exports. Default exports only where a tool requires them (Vite configs).
 - Prettier: no semicolons, single quotes, 100 columns, trailing commas.
 - Comments explain _why_, not what. Match the density of the surrounding file.
-- `@adamant/shared` is source-only; it has no build step.
+- `@sanjeevani/shared` is source-only; it has no build step.
 
 ## Security rules (don't break these)
 
@@ -72,9 +72,9 @@ Electron:
 - The renderer is untrusted. Keep `contextIsolation: true`, `nodeIntegration: false`,
   `sandbox: true`.
 - Never expose `ipcRenderer`, IPC event objects or arbitrary channel names to the renderer. Every
-  bridge method is explicit and typed in `@adamant/shared`. Use the `add-ipc-method` skill.
+  bridge method is explicit and typed in `@sanjeevani/shared`. Use the `add-ipc-method` skill.
 - Validate arguments in main-process IPC handlers; the renderer can send anything.
-- Don't loosen the Content-Security-Policy in `electron/adamant/index.html` or allow remote code.
+- Don't loosen the Content-Security-Policy in `electron/sanjeevani/index.html` or allow remote code.
 - The Electron renderer does not call the backend directly; main does, and the session token stays
   in main. The **web** build (Vercel) is the exception: it may call the hosted API with a Bearer
   token in `sessionStorage`, and may talk to a loopback host when the desktop app is running.
@@ -109,7 +109,7 @@ Local orchestrator:
 
 Legacy CI healer (from docs/backend-architecture.md):
 
-- The agent force-pushes nowhere and pushes only `refs/heads/adamant/{run_id}`.
+- The agent force-pushes nowhere and pushes only `refs/heads/sanjeevani/{run_id}`.
   It may merge **only** the PR for that run, after a passing `sandbox_results`
   row. Use the `add-agent-tool` skill for `merge_pull_request`.
 - Every agent tool is allowlisted, logged to `tool_invocations` / `audit_events` with `run_id`, and
@@ -138,7 +138,7 @@ Task-specific instructions live in `.agents/skills/` (read by Claude Code, Codex
 
 ## Git and pull requests
 
-- Never commit to `main`. Branch as `feat/…`, `fix/…`, `docs/…` or `chore/…`. `adamant/*` is
+- Never commit to `main`. Branch as `feat/…`, `fix/…`, `docs/…` or `chore/…`. `sanjeevani/*` is
   reserved for the agent.
 - Follow `.github/pull_request_template.md` and the `write-pull-request` skill: short, specific,
   only claims you verified.

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type RepositoryVulnerabilities } from '@adamant/desktop-contract'
+import { type RepositoryVulnerabilities } from '@sanjeevani/desktop-contract'
 
 const EMPTY: RepositoryVulnerabilities = { findings: [], scan: null }
 
@@ -8,7 +8,7 @@ export function useRepositoryVulnerabilities(repositoryId: string | undefined) {
     queryKey: ['repositories', repositoryId, 'vulnerabilities'],
     queryFn: () =>
       repositoryId
-        ? window.adamant.getRepositoryVulnerabilities(repositoryId)
+        ? window.sanjeevani.getRepositoryVulnerabilities(repositoryId)
         : Promise.resolve(EMPTY),
     enabled: Boolean(repositoryId),
     // Poll only while a scan is queued or running. A finished empty scan stays put.
@@ -27,7 +27,7 @@ export function useFixVulnerability(repositoryId: string | undefined) {
   return useMutation<{ runId: string; status: string }, Error, string>({
     mutationFn: (findingId: string) => {
       if (!repositoryId) throw new Error('Repository ID is required')
-      return window.adamant.fixRepositoryVulnerability(repositoryId, findingId)
+      return window.sanjeevani.fixRepositoryVulnerability(repositoryId, findingId)
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({
@@ -44,7 +44,7 @@ export function useScanVulnerabilities(repositoryId: string | undefined) {
   return useMutation<void, Error, void>({
     mutationFn: () => {
       if (!repositoryId) throw new Error('Repository ID is required')
-      return window.adamant.scanRepositoryVulnerabilities(repositoryId)
+      return window.sanjeevani.scanRepositoryVulnerabilities(repositoryId)
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({

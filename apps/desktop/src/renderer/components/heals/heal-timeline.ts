@@ -2,8 +2,8 @@
 // each stage stands, and the sentences the transcript prints. No React and no DOM, so node:test
 // loads it as it is.
 
-import { publicMessage, scrubEndpoints } from '@adamant/contract/errors'
-import { type AuditEvent, type RunStatus } from '@adamant/desktop-contract'
+import { publicMessage, scrubEndpoints } from '@sanjeevani/contract/errors'
+import { type AuditEvent, type RunStatus } from '@sanjeevani/desktop-contract'
 import { HEAL_STAGES, HEAL_STAGE_VERBS, healTone } from '@/components/heals/heal-status'
 
 /**

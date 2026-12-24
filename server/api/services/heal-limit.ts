@@ -4,7 +4,7 @@ import {
   RepositoryHealSettingsSchema,
   healAllowance,
   type RepositoryHealSettings,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { and, eq, gt, sql, type SQL } from 'drizzle-orm'
 import { repositoryHealSettings, runs, type Db } from '../../db/client.ts'
 

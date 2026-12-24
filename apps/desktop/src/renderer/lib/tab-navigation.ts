@@ -24,7 +24,7 @@ export type TabActivationIntent = TabNavigationIntent
 export interface TabNavigationOptions {
   readonly replace?: boolean
   readonly search?: NavigateOptions['search']
-  /** Called when the activation was refused; Adamant never refuses one. */
+  /** Called when the activation was refused; Sanjeevani never refuses one. */
   readonly onRejected?: () => void
 }
 

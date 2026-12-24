@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { HealSurface } from '@/components/heals/heal-surface'
 import { renderWithProviders } from './test-utils'
 
@@ -23,7 +23,7 @@ function makeHitlDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
       id: 'run-hitl-e11',
       repositoryId: 'repo-1',
       sourceSha: 'deadbeef1234567890',
-      targetBranch: 'adamant/run-hitl-e11',
+      targetBranch: 'sanjeevani/run-hitl-e11',
       status: 'awaiting_hitl',
       kind: 'security',
       version: 5,
@@ -44,7 +44,7 @@ function makeHitlDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
     ],
     prPublication: {
       number: 91,
-      url: 'https://github.com/vaishcodescape/adamant/pull/91',
+      url: 'https://github.com/vaishcodescape/sanjeevani/pull/91',
       headSha: 'beef999111',
       body: '## Summary\nFixes CWE-22 issue',
     },
@@ -82,7 +82,7 @@ describe('GUI: E11 US-07 Controlled Human Review Workflow', () => {
       bridge: {
         getAuthStatus: vi.fn(async () => signedInUser),
         listRepositories: vi.fn(async () => [
-          { id: 'repo-1', owner: 'vaishcodescape', name: 'adamant', defaultBranch: 'main' },
+          { id: 'repo-1', owner: 'vaishcodescape', name: 'sanjeevani', defaultBranch: 'main' },
         ]),
         getRun: vi.fn(async () => makeHitlDetail()),
         hitlDecision,
@@ -130,7 +130,7 @@ describe('GUI: E11 US-07 Controlled Human Review Workflow', () => {
       bridge: {
         getAuthStatus: vi.fn(async () => signedInUser),
         listRepositories: vi.fn(async () => [
-          { id: 'repo-1', owner: 'vaishcodescape', name: 'adamant', defaultBranch: 'main' },
+          { id: 'repo-1', owner: 'vaishcodescape', name: 'sanjeevani', defaultBranch: 'main' },
         ]),
         getRun: vi.fn(async () => makeHitlDetail()),
         hitlDecision,

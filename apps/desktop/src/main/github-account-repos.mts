@@ -1,7 +1,7 @@
 /**
  * The user's GitHub repositories, as the terminal lists them: `gh` sees private and
  * organization repositories and keeps its token, and the public profile is the fallback.
- * Nothing here opens a URL or talks to the Adamant API.
+ * Nothing here opens a URL or talks to the Sanjeevani API.
  */
 
 export interface ParsedGhRepo {
@@ -101,7 +101,7 @@ export function installPermissionsUrl(
   return `https://github.com/apps/${slug}/installations/new/permissions?suggested_target_id=${ownerId}&repository_ids%5B%5D=${repoId}`
 }
 
-/** The Adamant repository id for a GitHub full name, compared without case. */
+/** The Sanjeevani repository id for a GitHub full name, compared without case. */
 export function connectedRepositoryId(
   repo: Pick<ParsedGhRepo, 'owner' | 'name'>,
   connected: ReadonlyMap<string, string>,

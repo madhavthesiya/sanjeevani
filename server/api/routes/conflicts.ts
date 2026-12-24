@@ -1,7 +1,7 @@
 import { Hono, type MiddlewareHandler } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
-import { ConflictSettingsSchema, ResolveConflictRequestSchema } from '@adamant/contract'
+import { ConflictSettingsSchema, ResolveConflictRequestSchema } from '@sanjeevani/contract'
 import { type AuthVariables } from '../middleware/auth.ts'
 import { createRateLimit } from '../middleware/rateLimit.ts'
 import { type ConflictStore } from '../services/conflictStore.ts'

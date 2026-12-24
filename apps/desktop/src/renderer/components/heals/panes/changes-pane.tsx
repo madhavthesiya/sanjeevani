@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { type LatestPatch } from '@adamant/desktop-contract'
+import { type LatestPatch } from '@sanjeevani/desktop-contract'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {

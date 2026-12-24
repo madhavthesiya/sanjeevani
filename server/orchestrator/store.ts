@@ -1,5 +1,5 @@
 import { randomUUID, createHash } from 'node:crypto'
-import { publicMessage } from '@adamant/contract'
+import { publicMessage } from '@sanjeevani/contract'
 import { Pool, Client, type PoolClient } from 'pg'
 import { z } from 'zod'
 import { redact, redactText } from '../agent/recorder.ts'
@@ -65,7 +65,7 @@ export class PostgresStore {
       await store.lock.connect()
       const ownership = await store.lock.query(
         'SELECT pg_try_advisory_lock(hashtextextended($1, 0)) AS locked',
-        [`adamant-host:${store.hostId}`],
+        [`sanjeevani-host:${store.hostId}`],
       )
       if (!ownership.rows[0]?.locked) throw new Error('Another process already owns this host')
       const host = await store.pool.query(

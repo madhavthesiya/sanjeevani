@@ -25,8 +25,8 @@ export const prPublications = pgTable(
     candidateHash: text('candidate_hash').notNull(),
     /**
      * The commit the worker pushed after the sandbox passed. The merge is pinned to
-     * it, so a later push to `adamant/{run_id}` is never merged untested. Null on
-     * rows written before it was recorded; those runs are not merged by Adamant.
+     * it, so a later push to `sanjeevani/{run_id}` is never merged untested. Null on
+     * rows written before it was recorded; those runs are not merged by Sanjeevani.
      */
     headSha: text('head_sha'),
     /**

@@ -1,7 +1,7 @@
 import { isAbsolute } from 'node:path'
 import { BrowserWindow } from 'electron'
 import { handle } from './handle'
-import { IpcChannel, type CreateWorktreeRequest } from '@adamant/desktop-contract'
+import { IpcChannel, type CreateWorktreeRequest } from '@sanjeevani/desktop-contract'
 import {
   addWorkspace,
   createWorktree,

@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { type RunKind, type RunStatus } from '@adamant/desktop-contract'
+import { type RunKind, type RunStatus } from '@sanjeevani/desktop-contract'
 import {
   HEAL_STATUS_LABEL,
   HEAL_TONE_CLASS,

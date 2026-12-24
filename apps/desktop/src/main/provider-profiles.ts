@@ -1,5 +1,5 @@
 // Provider accounts: the Terminal account Claude Code and Codex are signed in to on their own,
-// plus managed accounts Adamant signs in separately. Cursor has no Terminal account: it runs on an
+// plus managed accounts Sanjeevani signs in separately. Cursor has no Terminal account: it runs on an
 // API key set here, never on a `cursor-agent login` left on the machine. A managed Claude Code or Codex account is a config folder
 // of its own (CLAUDE_CONFIG_DIR / CODEX_HOME) whose skills, settings and instructions link back
 // to the user's folder; a managed Cursor account is an API key kept encrypted with safeStorage.
@@ -21,7 +21,7 @@ import {
   type ProviderProfilePatch,
   type ProviderProfilesSnapshot,
   type ProviderSignIn,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   ACCENT_COLORS,
   apiKey as requireApiKey,
@@ -472,7 +472,7 @@ async function syncCursorKey(startup = false): Promise<void> {
     // Signed out or offline: tried again on the next change or refresh.
     syncedCursorKey = undefined
     console.error(
-      'The Cursor key did not reach the Adamant API',
+      'The Cursor key did not reach the Sanjeevani API',
       error instanceof Error ? error.message : error,
     )
   }
@@ -585,7 +585,7 @@ async function syncOneSubscription(provider: 'claude' | 'codex', startup: boolea
     if (provider === 'codex') syncedCodex = undefined
     else syncedClaude = undefined
     console.error(
-      `The ${provider} login did not reach the Adamant API`,
+      `The ${provider} login did not reach the Sanjeevani API`,
       error instanceof Error ? error.message : error,
     )
   }
@@ -864,7 +864,7 @@ export async function removeProviderProfile(profileId: unknown): Promise<Provide
     delete secrets[record.id]
     await writeSecrets(secrets)
   }
-  // Only ever a folder Adamant made under its own accounts root. Removing the folder unlinks the
+  // Only ever a folder Sanjeevani made under its own accounts root. Removing the folder unlinks the
   // shared entries; what they point at in the user's own CLI folder is untouched.
   const dir = profileDir(record)
   const inside = relative(accountsRoot(), dir)

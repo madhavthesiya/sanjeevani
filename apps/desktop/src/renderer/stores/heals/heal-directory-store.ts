@@ -4,7 +4,7 @@ import {
   type RunKind,
   type RunStatus,
   type RunSummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { TAB_COLORS } from '@/stores/tabs/tab-groups'
 
 /**

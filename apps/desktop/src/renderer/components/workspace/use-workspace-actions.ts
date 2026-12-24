@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { toast } from 'sonner'
-import { type DiffScope } from '@adamant/desktop-contract'
+import { type DiffScope } from '@sanjeevani/desktop-contract'
 import { browserAvailable, useBrowserTabCreate } from '@/hooks/api/use-browser-tabs'
 import { terminalsAvailable, useTerminalCreate } from '@/hooks/api/use-terminals'
 import {

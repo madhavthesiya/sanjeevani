@@ -54,7 +54,7 @@ describe('DockerSandbox', () => {
   it('rejects an absolute workspace that does not exist', async () => {
     const sandbox = new DockerSandbox()
     const result = await sandbox.run({
-      workspacePath: path.join(os.tmpdir(), `adamant-missing-${Date.now()}`),
+      workspacePath: path.join(os.tmpdir(), `sanjeevani-missing-${Date.now()}`),
       command: 'true',
     })
 
@@ -115,7 +115,7 @@ describe('DockerSandbox', () => {
 
     const label = capturedArgs.indexOf('--label')
     assert.notStrictEqual(label, -1)
-    assert.strictEqual(capturedArgs[label + 1], 'adamant.run=eval-42')
+    assert.strictEqual(capturedArgs[label + 1], 'sanjeevani.run=eval-42')
   })
 
   it('force-removes the containers still running for a run', async () => {
@@ -134,7 +134,7 @@ describe('DockerSandbox', () => {
     await sandbox.removeRunContainers('eval-42')
 
     assert.deepEqual(calls, [
-      ['ps', '-aq', '--filter', 'label=adamant.run=eval-42'],
+      ['ps', '-aq', '--filter', 'label=sanjeevani.run=eval-42'],
       ['rm', '-f', 'abc123', 'def456'],
     ])
   })
@@ -180,7 +180,7 @@ describe('DockerSandbox', () => {
     ])
   })
 
-  it('mounts a package cache read-write at /adamant-cache when given one', async () => {
+  it('mounts a package cache read-write at /sanjeevani-cache when given one', async () => {
     let capturedArgs: string[] = []
     const mockSpawn: SpawnFunction = (_cmd, args) => {
       capturedArgs = args
@@ -191,12 +191,12 @@ describe('DockerSandbox', () => {
     await sandbox.run({
       workspacePath: process.cwd(),
       command: 'npm ci',
-      cacheDir: '/var/adamant/cache/repo-1',
+      cacheDir: '/var/sanjeevani/cache/repo-1',
     })
 
     assert.ok(
       capturedArgs.includes(
-        `type=bind,src=${path.resolve('/var/adamant/cache/repo-1')},dst=/adamant-cache`,
+        `type=bind,src=${path.resolve('/var/sanjeevani/cache/repo-1')},dst=/sanjeevani-cache`,
       ),
     )
   })
@@ -508,7 +508,7 @@ describe('DockerSandbox', () => {
   })
 
   it('rejects a workspacePath that is a file rather than a directory', async () => {
-    const tmpFile = path.join(os.tmpdir(), `adamant-file-${Date.now()}.tmp`)
+    const tmpFile = path.join(os.tmpdir(), `sanjeevani-file-${Date.now()}.tmp`)
     fs.writeFileSync(tmpFile, 'test')
 
     try {
@@ -554,7 +554,7 @@ describe('DockerSandbox', () => {
   })
 
   it('shadows the repository with a read-only mount so the container cannot rewrite it', async () => {
-    const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'adamant-sb-git-'))
+    const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'sanjeevani-sb-git-'))
     fs.mkdirSync(path.join(workspace, '.git'))
     let capturedArgs: string[] = []
     const mockSpawn: SpawnFunction = (_cmd, args) => {
@@ -626,7 +626,7 @@ describe('DockerSandbox', () => {
   })
 
   it('mounts cache readonly when readOnlyCache is set', async () => {
-    const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'adamant-cache-test-'))
+    const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sanjeevani-cache-test-'))
     let capturedArgs: string[] = []
     const mockSpawn: SpawnFunction = (_cmd, args) => {
       capturedArgs = args
@@ -640,8 +640,8 @@ describe('DockerSandbox', () => {
         cacheDir,
         readOnlyCache: true,
       })
-      const cacheMount = capturedArgs.find((arg) => arg.includes('dst=/adamant-cache'))
-      assert.strictEqual(cacheMount, `type=bind,src=${cacheDir},dst=/adamant-cache,readonly`)
+      const cacheMount = capturedArgs.find((arg) => arg.includes('dst=/sanjeevani-cache'))
+      assert.strictEqual(cacheMount, `type=bind,src=${cacheDir},dst=/sanjeevani-cache,readonly`)
     } finally {
       fs.rmSync(cacheDir, { recursive: true, force: true })
     }
@@ -672,16 +672,16 @@ describe('DockerSandbox', () => {
     await validSandbox.run({
       workspacePath: process.cwd(),
       command: 'true',
-      containerName: 'adamant-app-run1-12345',
-      networkContainer: 'adamant-target-container',
+      containerName: 'sanjeevani-app-run1-12345',
+      networkContainer: 'sanjeevani-target-container',
     })
-    assert.ok(capturedArgs.includes('adamant-app-run1-12345'))
-    assert.ok(capturedArgs.includes('container:adamant-target-container'))
+    assert.ok(capturedArgs.includes('sanjeevani-app-run1-12345'))
+    assert.ok(capturedArgs.includes('container:sanjeevani-target-container'))
   })
 
   it('validates and enforces extraMounts security boundaries', async () => {
     const sandbox = new DockerSandbox()
-    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'adamant-extra-test-'))
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sanjeevani-extra-test-'))
 
     try {
       // 1. Rejects unapproved container destination
@@ -697,7 +697,7 @@ describe('DockerSandbox', () => {
       const writableCanary = await sandbox.run({
         workspacePath: process.cwd(),
         command: 'true',
-        extraMounts: [{ hostPath: tempDir, containerPath: '/adamant-canary', readonly: false }],
+        extraMounts: [{ hostPath: tempDir, containerPath: '/sanjeevani-canary', readonly: false }],
       })
       assert.strictEqual(writableCanary.reason, 'INVALID_MOUNT')
       assert.match(writableCanary.stderr, /must be readonly/)
@@ -722,10 +722,10 @@ describe('DockerSandbox', () => {
       await validSandbox.run({
         workspacePath: process.cwd(),
         command: 'true',
-        extraMounts: [{ hostPath: tempDir, containerPath: '/adamant-canary', readonly: true }],
+        extraMounts: [{ hostPath: tempDir, containerPath: '/sanjeevani-canary', readonly: true }],
       })
-      const canaryMount = capturedArgs.find((arg) => arg.includes('dst=/adamant-canary'))
-      assert.strictEqual(canaryMount, `type=bind,src=${realTemp},dst=/adamant-canary,readonly`)
+      const canaryMount = capturedArgs.find((arg) => arg.includes('dst=/sanjeevani-canary'))
+      assert.strictEqual(canaryMount, `type=bind,src=${realTemp},dst=/sanjeevani-canary,readonly`)
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true })
     }

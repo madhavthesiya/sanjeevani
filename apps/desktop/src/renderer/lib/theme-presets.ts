@@ -1,6 +1,6 @@
 export type ThemePreset =
   | 'neutral'
-  | 'adamant'
+  | 'sanjeevani'
   | 'evergreen'
   | 'amoled'
   | 'dracula'
@@ -35,8 +35,8 @@ export const THEME_PRESETS: ReadonlyArray<ThemePresetOption> = [
     accent: 'oklch(0.205 0 0)',
   },
   {
-    id: 'adamant',
-    label: 'Adamant',
+    id: 'sanjeevani',
+    label: 'Sanjeevani',
     swatch: '#141822',
     fg: '#FFFFFF',
     accent: '#FFC914',
@@ -155,7 +155,7 @@ export const THEME_PRESETS: ReadonlyArray<ThemePresetOption> = [
   },
 ]
 
-export const DEFAULT_THEME_PRESET: ThemePreset = 'adamant'
+export const DEFAULT_THEME_PRESET: ThemePreset = 'sanjeevani'
 
 const PRESET_BY_ID: ReadonlyMap<ThemePreset, ThemePresetOption> = new Map(
   THEME_PRESETS.map((preset) => [preset.id, preset]),

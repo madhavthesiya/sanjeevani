@@ -2,7 +2,7 @@
 // divider between them. Another rail icon still replaces this with that panel alone.
 import { useRef, type ReactNode, type RefObject } from 'react'
 import { ChevronRight } from 'lucide-react'
-import { type WorkspaceFolder } from '@adamant/desktop-contract'
+import { type WorkspaceFolder } from '@sanjeevani/desktop-contract'
 import {
   inFlowPointerDragHandleAxisClassName,
   usePointerDragCommit,

@@ -5,7 +5,7 @@ import { copyFile, mkdir, rm, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 
 /** Where a turn finds its attachments, relative to the checkout. */
-export const ATTACHMENTS_DIR = '.adamant/attachments'
+export const ATTACHMENTS_DIR = '.sanjeevani/attachments'
 export const MAX_ATTACHMENTS = 8
 export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
 const MAX_NAME_LENGTH = 120

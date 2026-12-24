@@ -5,7 +5,7 @@ import {
   healAllowance,
   type RepositoryHealSettings,
   type RepositoryHealStatus,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { repositories, repositoryHealSettings, runs, type Db } from '../../db/client.ts'
 import { countsTowardHealLimit, healSettingsOf } from './heal-limit.ts'
 import { accessibleRepositories } from './repositoryAccess.ts'

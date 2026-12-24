@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { Hono } from 'hono'
-import { type HitlDecisionBody, type HitlDecisionResponse } from '@adamant/contract'
+import { type HitlDecisionBody, type HitlDecisionResponse } from '@sanjeevani/contract'
 import {
   RunDecisionForbiddenError,
   RunNotAwaitingHitlError,

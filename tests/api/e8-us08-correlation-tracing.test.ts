@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, it } from 'node:test'
-import { RunObservabilitySummarySchema } from '@adamant/contract'
+import { RunObservabilitySummarySchema } from '@sanjeevani/contract'
 import { createAuthMiddleware } from '../../server/api/middleware/auth.ts'
 import { createRunsRoute } from '../../server/api/routes/runs.ts'
 import { buildRunObservabilitySummary } from '../../server/api/services/run-observability.ts'
@@ -39,7 +39,7 @@ describe('E8 US-08 — Run Tracing & Correlation Propagation', () => {
     assert.equal(deriveWebhookCorrelationId('delivery-9988', null), 'gh-delivery-9988')
   })
 
-  it('propagates x-adamant-correlation-id from POST /runs into run.queued audit events and buildRunObservabilitySummary', async () => {
+  it('propagates x-sanjeevani-correlation-id from POST /runs into run.queued audit events and buildRunObservabilitySummary', async () => {
     const store = createMemoryRunApiStore()
     const route = createRunsRoute(
       store,

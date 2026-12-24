@@ -1,11 +1,11 @@
 // Settings ▸ Providers ▸ Accounts: the Terminal account the CLI is signed in to on its own, and
-// the accounts Adamant signs in separately so one provider can run on several subscriptions.
+// the accounts Sanjeevani signs in separately so one provider can run on several subscriptions.
 // Signing in happens in the CLI itself (browser or device code). Cursor has no Terminal account:
-// it runs only on an API key added here, which heals on the Adamant API use as well.
+// it runs only on an API key added here, which heals on the Sanjeevani API use as well.
 // Main keeps every credential; this page only sees who an account is and how its sign-in is going.
 import { useState, type ReactNode } from 'react'
 import { ExternalLink, Plus, RefreshCw, Trash2 } from 'lucide-react'
-import { type ProviderId, type ProviderProfile } from '@adamant/desktop-contract'
+import { type ProviderId, type ProviderProfile } from '@sanjeevani/desktop-contract'
 import { AccountDot } from '@/components/providers/provider-account-switch'
 import { PROVIDERS } from '@/components/settings/panels/providers-settings.definitions'
 import { SettingsGroup } from '@/components/settings/settings-group'

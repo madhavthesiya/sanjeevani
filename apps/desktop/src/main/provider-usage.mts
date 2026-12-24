@@ -5,7 +5,7 @@ import type {
   ProviderModelActivity,
   ProviderModelUsage,
   ProviderUsageWindow,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 /**
  * The parsers behind the usage reading: text the CLIs wrote in, numbers out. Both inputs are
@@ -521,7 +521,7 @@ export function codexLimitsFromRateLimits(
 const LEDGER_MODEL_DAYS = 30
 
 /**
- * What Adamant's own Cursor runs spent, from the ledger the host writes one JSON line per run
+ * What Sanjeevani's own Cursor runs spent, from the ledger the host writes one JSON line per run
  * to: models over the last month, largest first, and the last `USAGE_DAILY_DAYS` days ending
  * today, oldest first, each run a session. Null when it holds no Cursor run in that time. Cursor
  * keeps an API key's usage on its servers, out of reach, so this counts only runs made here.

@@ -4,7 +4,7 @@ import {
   ConflictRepairSchema,
   type ConflictRefusalReason,
   type ConflictRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { z } from 'zod'
 import { conflictResolutions, githubInstallations, repositories, type Db } from '../db/client.ts'
 import { explainQueueRefusal } from '../api/services/queueRefusal.ts'
@@ -68,7 +68,7 @@ export function conflictIdempotencyKey(repair: ConflictRepair): string {
   return `conflict:branches:${branches}:${repair.sourceSha}:${repair.targetSha}`
 }
 
-const ownHealBranch = (name: string) => name.startsWith('adamant/')
+const ownHealBranch = (name: string) => name.startsWith('sanjeevani/')
 
 async function readPullRequest(
   github: ConflictRequestGitHub,

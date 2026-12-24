@@ -50,7 +50,7 @@ import { createGithubWebhookRoute } from './webhooks/github.ts'
  * With a database, /runs is the Postgres-backed router and the in-memory
  * schema CRUD is not mounted: its rows never reach Postgres, its maps grow
  * without bound, and its POST /audit-events would publish forged events to
- * every `adamant watch`. Without a database the CRUD is the local stand-in,
+ * every `sanjeevani watch`. Without a database the CRUD is the local stand-in,
  * except /runs, which keeps the CLI's contract through an in-memory store.
  */
 export type ServerOptions = {
@@ -96,7 +96,7 @@ const DB_CONNECTION_TIMEOUT_MS = 10_000
 const DB_QUERY_TIMEOUT_MS = 30_000
 
 function apiPoolOptions() {
-  const max = Number(process.env.ADAMANT_API_DB_POOL_MAX)
+  const max = Number(process.env.SANJEEVANI_API_DB_POOL_MAX)
   return {
     ...(Number.isInteger(max) && max > 0 ? { maxConnections: max } : {}),
     connectionTimeoutMs: DB_CONNECTION_TIMEOUT_MS,
@@ -236,7 +236,7 @@ export function createServerApp(runStore?: RunApiStore, options: ServerOptions =
         authBaseUrl: process.env.NEON_AUTH_BASE_URL,
         jwksUrl: process.env.NEON_AUTH_JWKS_URL,
         databaseName: decodeURIComponent(
-          new URL(url ?? 'postgres://localhost/adamant').pathname.slice(1),
+          new URL(url ?? 'postgres://localhost/sanjeevani').pathname.slice(1),
         ),
         ...(secret ? { realtimeSecret: secret } : {}),
       }),

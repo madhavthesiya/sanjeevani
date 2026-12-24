@@ -13,7 +13,7 @@ const unavailable = (): never => {
 const clients = new Map<string, Promise<BaseChatModel>>()
 
 function modelId(model: string | undefined, env: NodeJS.ProcessEnv): string {
-  const value = model && model !== 'default' ? model : env.ADAMANT_OPENROUTER_MODEL
+  const value = model && model !== 'default' ? model : env.SANJEEVANI_OPENROUTER_MODEL
   if (!value || !OPENROUTER_MODEL_ID.test(value))
     throw new Error('Choose an OpenRouter model in the model picker.')
   return value
@@ -62,7 +62,7 @@ export const openrouter: ProviderAdapter = {
             model,
             configuration: {
               baseURL: OPENROUTER_BASE_URL,
-              defaultHeaders: { 'X-OpenRouter-Title': 'Adamant' },
+              defaultHeaders: { 'X-OpenRouter-Title': 'Sanjeevani' },
             },
             useResponsesApi: false,
             streamUsage: false,

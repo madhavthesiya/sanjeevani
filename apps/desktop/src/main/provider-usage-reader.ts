@@ -3,7 +3,7 @@ import { lstat, open, readdir } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import { PROVIDER_IDS, type ProviderId, type ProviderUsage } from '@adamant/desktop-contract'
+import { PROVIDER_IDS, type ProviderId, type ProviderUsage } from '@sanjeevani/desktop-contract'
 import {
   PROVIDER_BINARIES,
   detectProviders,
@@ -34,7 +34,7 @@ import {
  * The filesystem side of the usage reading. It opens three kinds of file and no others: Codex's
  * session rollouts (`sessions/YYYY/MM/DD/rollout-*.jsonl`), Claude Code's `stats-cache.json`,
  * Cursor's `ai-tracking/ai-code-tracking.db`, read-only and through two aggregate queries
- * that return counts and model names, never code or file names, and the token ledger Adamant's
+ * that return counts and model names, never code or file names, and the token ledger Sanjeevani's
  * own host writes for its Cursor runs. It never opens a credential
  * file, a keychain item, Cursor's `state.vscdb` or a config, never follows a symlink to get
  * somewhere else, never calls a provider, and never logs what it read.
@@ -325,7 +325,7 @@ async function readLedgerTail(): Promise<string | null> {
 
 /**
  * Cursor keeps its token and request counts on its servers, behind the editor's session, out of
- * an API key's reach. What this computer has is the tokens Adamant's own Cursor runs reported,
+ * an API key's reach. What this computer has is the tokens Sanjeevani's own Cursor runs reported,
  * and the editor's log of the lines its agent and Tab wrote, by model, with how much of each
  * commit was AI-written. Either is a reading.
  */

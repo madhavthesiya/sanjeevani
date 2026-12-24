@@ -8,7 +8,7 @@ import {
   type RunStatus,
   type RunTriageEvidence,
   type ValidationCompleteness,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { HEAL_STATUS_LABEL, SANDBOX_VERDICT_LABEL } from '@/components/heals/heal-status'
 import { pullRequestStateLabel } from '@/components/heals/heal-timeline'
 import { buildObservabilityDigest } from '@/lib/heals/observability'
@@ -19,7 +19,7 @@ import {
   type AvailableRunControls,
 } from '@/lib/heals/supervision'
 
-/** Maximum patch footprint aligned with Adamant bounded-patch policy (`D-02` / `patch-policy.ts`). */
+/** Maximum patch footprint aligned with Sanjeevani bounded-patch policy (`D-02` / `patch-policy.ts`). */
 export const REVIEW_BOUNDED_MAX_FILES = 3
 export const REVIEW_BOUNDED_MAX_LINES = 150
 

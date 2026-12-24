@@ -147,7 +147,7 @@ export const ALLOWED_SOURCE_EXTENSIONS: readonly string[] = [
  * within these directories and have an allowed source extension.
  */
 export const PRODUCTION_SOURCE_PATTERNS: readonly RegExp[] = [
-  // Adamant Monorepo production paths
+  // Sanjeevani Monorepo production paths
   /^server\/(api|orchestrator|shared|neon)\//i,
   /^packages\/(contract|desktop-contract)\/src\//i,
   /^apps\/desktop\/src\//i,

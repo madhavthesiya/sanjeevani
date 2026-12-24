@@ -1,14 +1,14 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type TerminalDataEvent,
   type TerminalInfo,
   type TerminalSnapshot,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const terminalApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'listTerminals'
   | 'createTerminal'
   | 'killTerminal'

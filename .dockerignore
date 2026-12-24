@@ -5,7 +5,7 @@
 .github
 .claude
 .agents
-.adamant
+.sanjeevani
 .env
 .env.*
 !.env.example

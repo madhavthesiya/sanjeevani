@@ -26,7 +26,7 @@ notifications, and parallel candidate patches are later.
 - Parse the CI log in code first (first error, `file:line`, test names). Do
   not send the raw dump to the model.
 - Download only the failed jobs' logs.
-- Push `adamant/{run_id}` **once**, after the sandbox passes — not on every
+- Push `sanjeevani/{run_id}` **once**, after the sandbox passes — not on every
   attempt.
 - Cap `diagnose_attempts`.
 - While retrying, run only the failing tests; run the full suite once before
@@ -59,11 +59,11 @@ notifications, and parallel candidate patches are later.
 `git worktree add --detach`. Evict unused mirrors when disk is low.
 
 **Install cache:** one directory per repository under the workspace root
-(`ADAMANT_SANDBOX_CACHE_ROOT`), mounted at `/adamant-cache` into the install
+(`SANJEEVANI_SANDBOX_CACHE_ROOT`), mounted at `/sanjeevani-cache` into the install
 container only, with npm, pnpm, yarn and pip pointed at it. A warm install
 reads from disk and the registry only confirms. It is scoped per repository
 so one repository's install never reads what another's wrote, and a cache no
-install has touched for `ADAMANT_SANDBOX_CACHE_MAX_AGE_DAYS` (14) is removed
+install has touched for `SANJEEVANI_SANDBOX_CACHE_MAX_AGE_DAYS` (14) is removed
 when the worker boots. A lockfile-tagged image can still come later. Tests
 run with the network off and without the mount.
 
@@ -119,7 +119,7 @@ individual sandbox attempt durations and exit codes, and model token usage.
 ## Later
 
 Local mode (same `server/agent` on the developer's checkout; model calls
-through the API). Failure fingerprints. `/adamant approve`. Parallel
+through the API). Failure fingerprints. `/sanjeevani approve`. Parallel
 candidate patches. A timing UI over the rows above. A lockfile-tagged image.
 Cache eviction by disk pressure (today it is by age, at boot).
 

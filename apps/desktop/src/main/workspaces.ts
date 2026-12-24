@@ -22,7 +22,7 @@ import {
   type WorkspaceWorktrees,
   type Worktree,
   type WorktreeListing,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   countStatusLines,
   describeGitFailure,
@@ -254,7 +254,7 @@ export function registeredWorkspacePaths(): string[] {
 }
 
 function worktreesRoot(): string {
-  return join(homedir(), '.adamant', 'worktrees')
+  return join(homedir(), '.sanjeevani', 'worktrees')
 }
 
 /** The root as written and as the filesystem resolves it; git may report either spelling. */
@@ -459,7 +459,7 @@ function registerWorkspace(path: string): Promise<Workspace> {
 }
 
 // Where people keep their clones. Each is looked at for `<name>` and `<any>/<name>`, so
-// ~/Developer/adamant and ~/code/work/adamant are both found without walking the disk.
+// ~/Developer/sanjeevani and ~/code/work/sanjeevani are both found without walking the disk.
 const CODE_FOLDERS = [
   'Developer',
   'Projects',
@@ -618,7 +618,7 @@ export async function createWorktree(request: CreateWorktreeRequest): Promise<Wo
   const carry = request.carryChanges === true
   if (!isValidBranchName(branch)) throw new Error('That branch name is not valid.')
   if (isReservedBranchName(branch)) {
-    throw new Error('Branches under adamant/ are reserved for Adamant’s own heal runs.')
+    throw new Error('Branches under sanjeevani/ are reserved for Sanjeevani’s own heal runs.')
   }
   if (baseRef !== null && !isValidBaseRef(baseRef)) {
     throw new Error('That base branch or commit is not valid.')
@@ -639,17 +639,17 @@ export async function createWorktree(request: CreateWorktreeRequest): Promise<Wo
       : baseRef
   const target = managedWorktreeDir(root, workspace, branch)
   if (!isPathInside(root, target)) {
-    throw new Error('That worktree would land outside Adamant’s worktrees folder.')
+    throw new Error('That worktree would land outside Sanjeevani’s worktrees folder.')
   }
   const parent = dirname(target)
   try {
     mkdirSync(parent, { recursive: true })
   } catch {
-    throw new Error('Adamant could not create its worktrees folder.')
+    throw new Error('Sanjeevani could not create its worktrees folder.')
   }
   // A symbolic link planted under the root must not carry the new worktree out of it.
   if (!isReallyInsideRoot(parent)) {
-    throw new Error('That worktree would land outside Adamant’s worktrees folder.')
+    throw new Error('That worktree would land outside Sanjeevani’s worktrees folder.')
   }
   if (pathExists(target)) throw new Error('The folder for that worktree already exists.')
 
@@ -766,7 +766,7 @@ async function findListedWorktree(
 export async function removeWorktree(path: string): Promise<void> {
   const roots = managedRoots()
   if (!roots.some((root) => isPathInside(root, path))) {
-    throw new Error('Adamant only removes worktrees it created.')
+    throw new Error('Sanjeevani only removes worktrees it created.')
   }
   const found = await findListedWorktree(path)
   if (found === null) throw new Error('That worktree is not in your list.')
@@ -788,7 +788,7 @@ export async function removeWorktree(path: string): Promise<void> {
   // A directory that is still there must really be under the root, links resolved. One that is
   // already gone has only git's own record left to drop.
   if (pathExists(worktree.path) && !isReallyInsideRoot(worktree.path)) {
-    throw new Error('Adamant only removes worktrees it created.')
+    throw new Error('Sanjeevani only removes worktrees it created.')
   }
 
   // No `--force`: git itself refuses a worktree with modified or untracked files, or a lock.

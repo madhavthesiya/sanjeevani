@@ -1,4 +1,4 @@
-# Adamant backend: one image for the API, the worker and the migration job.
+# Sanjeevani backend: one image for the API, the worker and the migration job.
 # The server runs its TypeScript directly (node --experimental-strip-types), so
 # there is no build step: install the server's dependencies, copy the source.
 
@@ -17,7 +17,7 @@ ENV PNPM_HOME=/pnpm \
 RUN corepack enable && corepack prepare pnpm@10.12.1 --activate
 
 # Every workspace manifest, so the frozen lockfile matches. Only the server and
-# what it depends on (@adamant/contract) are installed: no Electron, no desktop.
+# what it depends on (@sanjeevani/contract) are installed: no Electron, no desktop.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY server/package.json server/
 COPY packages/contract/package.json packages/contract/
@@ -26,7 +26,7 @@ COPY apps/desktop/package.json apps/desktop/
 COPY tests/package.json tests/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm config set store-dir /pnpm/store && \
-    pnpm install --frozen-lockfile --filter "@adamant/server..."
+    pnpm install --frozen-lockfile --filter "@sanjeevani/server..."
 
 FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app

@@ -8,7 +8,7 @@ import {
   healAllowance,
   type RepositoryHealSettings,
   type RepositoryHealStatus,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { type AuthVariables } from '../../server/api/middleware/auth.ts'
 import { createRepositoryHealSettingsRoute } from '../../server/api/routes/repositoryHealSettings.ts'
 import { type createRepositoryHealSettingsStore } from '../../server/api/services/repositoryHealSettings.ts'

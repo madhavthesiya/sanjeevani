@@ -2,7 +2,7 @@ import '@/styles/auth-arrival.css'
 import { type ReactNode } from 'react'
 import { BRAND_DARK_GROUND_CLASS, BRAND_DARK_TOKENS_CLASS } from '@/components/auth/brand-surface'
 import { BrandMark, PhotoBloom } from '@/components/auth/cinematic-backdrop'
-import { AdamantLockup } from '@/components/brand/adamant-mark'
+import { SanjeevaniLockup } from '@/components/brand/sanjeevani-mark'
 import { SignInControls } from '@/components/auth/sign-in-controls'
 import { useApiReach } from '@/components/auth/user-profile-card'
 import { DRAG_STYLE } from '@/components/layout/header/title-bar-drag'
@@ -55,7 +55,7 @@ export function AuthLandingPage(): ReactNode {
           <BrandMark className="brand-entrance-mark h-auto w-[clamp(3.75rem,8vw,5.4rem)] drop-shadow-[0_1.5rem_2.5rem_rgba(0,0,0,0.42)]" />
           <div className="brand-entrance-copy flex flex-col items-center gap-2">
             <h1 className="text-[clamp(2rem,5vw,2.75rem)] leading-[clamp(2.25rem,5.5vw,3rem)] font-semibold tracking-tight">
-              Welcome to Adamant
+              Welcome to Sanjeevani
             </h1>
             <p className="max-w-[min(88vw,28rem)] font-sans text-ui-sm leading-relaxed text-balance text-white/70">
               Heal your code as you ship your code.
@@ -68,14 +68,14 @@ export function AuthLandingPage(): ReactNode {
                 className="mt-3 font-sans text-ui-xs leading-relaxed text-balance text-white/55"
                 data-testid="auth-landing-preview-note"
               >
-                Worktrees, terminals and local agents need Adamant running on this computer.
+                Worktrees, terminals and local agents need Sanjeevani running on this computer.
               </p>
             )}
           </div>
         </div>
       </section>
 
-      {/* Pinned to the bottom edge: whether Adamant answers on the left, the lockup in the middle, the
+      {/* Pinned to the bottom edge: whether Sanjeevani answers on the left, the lockup in the middle, the
           build on the right. Three equal columns, so the lockup stays on the window's axis
           whatever the two beside it say. */}
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 grid grid-cols-3 items-center gap-4 px-[clamp(1.25rem,4vw,4rem)] pb-[max(clamp(1rem,3vh,2rem),var(--safe-area-inset-bottom))] font-mono text-overline text-white/[0.42]">
@@ -83,7 +83,10 @@ export function AuthLandingPage(): ReactNode {
         <span data-testid="auth-landing-connection" className="truncate">
           {hasDesktopBridge ? connection.label : ''}
         </span>
-        <AdamantLockup className="justify-self-center text-ui-sm text-white/55" optical="small" />
+        <SanjeevaniLockup
+          className="justify-self-center text-ui-sm text-white/55"
+          optical="small"
+        />
         <span className="justify-self-end">
           {appInfo.data === undefined ? '' : `v${appInfo.data.version}`}
         </span>

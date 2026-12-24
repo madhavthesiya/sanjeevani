@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { type Repository } from '@adamant/desktop-contract'
+import { type Repository } from '@sanjeevani/desktop-contract'
 import { ChevronDown, ChevronRight, RefreshCw, ShieldAlert, WifiOff } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

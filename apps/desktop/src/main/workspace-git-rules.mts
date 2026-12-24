@@ -1,5 +1,5 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts).
-import type { GitBranch, GitHunk } from '@adamant/desktop-contract'
+import type { GitBranch, GitHunk } from '@sanjeevani/desktop-contract'
 
 /**
  * The rules behind the Changes panel's git writes, kept free of Electron and child processes so

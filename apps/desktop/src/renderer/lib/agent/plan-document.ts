@@ -1,5 +1,5 @@
 /** Where saved plans live in a repository; committed or ignored as the team chooses. */
-export const PLANS_DIRECTORY = '.adamant/plans'
+export const PLANS_DIRECTORY = '.sanjeevani/plans'
 
 /** A plan's file name: the day it was saved and a slug of what was asked, e.g. `2026-11-13-add-rate-limits.md`. */
 export function planFileName(request: string, savedAt: Date): string {

@@ -99,7 +99,7 @@ export class DuplicateDeliveryError extends Error {
 /**
  * The heal PR is built on `head_sha` and merged into the default branch, so a
  * failure anywhere else would merge someone else's commits along with the fix:
- * a fork's pull request, a feature branch, or one of our own `adamant/*` PRs
+ * a fork's pull request, a feature branch, or one of our own `sanjeevani/*` PRs
  * (which would also heal itself in a loop). Missing fields fail closed.
  */
 function failedOnDefaultBranch(payload: EventPayload): boolean {
@@ -280,7 +280,7 @@ export function createWebhookService(deps: WebhookDependencies) {
 
     if (!created) return awaitingCdRunId
 
-    // The feed carries no repository rows; the name lets `adamant watch` say where.
+    // The feed carries no repository rows; the name lets `sanjeevani watch` say where.
     await store.recordAudit(created, 'run.queued', {
       deliveryId,
       sourceSha: headSha,

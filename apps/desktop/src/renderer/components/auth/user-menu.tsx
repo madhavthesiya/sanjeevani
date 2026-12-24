@@ -1,6 +1,6 @@
 import { useState, type ReactElement, type ReactNode } from 'react'
 import { Keyboard, LogOut, Monitor, Moon, Settings, Sun, SunMoon, UserRound } from 'lucide-react'
-import { type ApiUser } from '@adamant/desktop-contract'
+import { type ApiUser } from '@sanjeevani/desktop-contract'
 import { PersonAvatar } from '@/components/auth/person-avatar'
 import { UserProfileCard } from '@/components/auth/user-profile-card'
 import { useColumnOverlayPlacement } from '@/components/layout/column-edge-context'

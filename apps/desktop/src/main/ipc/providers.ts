@@ -5,7 +5,7 @@ import {
   type ProviderId,
   type ProviderUsage,
   type SlashCommand,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { readProviderUsage } from '../provider-usage-reader'
 import { listSlashCommands } from '../slash-commands'
 import { getWorkspaceFolder } from '../workspace-files'

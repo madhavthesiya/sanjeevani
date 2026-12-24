@@ -7,7 +7,7 @@ import {
   type HealModelChoice,
   type HealModelSettings,
   type HealProviderCatalog,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   defaultHealProvider,
   HealModelPicker,

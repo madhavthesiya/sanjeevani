@@ -18,7 +18,7 @@ interface TestFixture {
 async function createFixtureWorkspace(
   type: 'vulnerable' | 'fixed' | 'broken' | 'unsupported',
 ): Promise<TestFixture> {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), `adamant-docker-test-${type}-`))
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), `sanjeevani-docker-test-${type}-`))
 
   await fs.writeFile(
     path.join(dir, 'package.json'),
@@ -160,7 +160,7 @@ async function createFixtureWorkspace(
 }
 
 describe('AUDIT-P3-04 — Real Linux Docker Dual-Container Security Oracle Verification', async () => {
-  const requireDocker = process.env.ADAMANT_REQUIRE_DOCKER === '1'
+  const requireDocker = process.env.SANJEEVANI_REQUIRE_DOCKER === '1'
   const docker = new DockerSandbox({ daemonWaitMs: 15000 })
   const unavailableReason = await docker.unavailable()
 
@@ -168,7 +168,7 @@ describe('AUDIT-P3-04 — Real Linux Docker Dual-Container Security Oracle Verif
     if (requireDocker) {
       it('fails hard when live Docker daemon is required but unavailable in CI', () => {
         assert.fail(
-          `AUDIT-P3-04: Live Docker daemon is required by ADAMANT_REQUIRE_DOCKER=1 but unavailable: ${unavailableReason}`,
+          `AUDIT-P3-04: Live Docker daemon is required by SANJEEVANI_REQUIRE_DOCKER=1 but unavailable: ${unavailableReason}`,
         )
       })
     } else {
@@ -278,7 +278,7 @@ describe('AUDIT-P3-04 — Real Linux Docker Dual-Container Security Oracle Verif
     const fixture = await createFixtureWorkspace('vulnerable')
     const wsStat = await fs.stat(fixture.dir)
     const expectedUser = selectNonOwnerUser(wsStat.uid)
-    const inspectContainerName = `adamant-inspect-${Date.now()}`
+    const inspectContainerName = `sanjeevani-inspect-${Date.now()}`
 
     try {
       // 1. Run a detached container to inspect Docker engine mount configuration directly
@@ -411,7 +411,7 @@ describe('AUDIT-P3-04 — Real Linux Docker Dual-Container Security Oracle Verif
       // Confirm no running or stopped containers for this runId exist
       const checkPs = await docker.run({
         workspacePath: fixture.dir,
-        command: `docker ps -a --filter label=adamant.run=${runId} -q`,
+        command: `docker ps -a --filter label=sanjeevani.run=${runId} -q`,
       })
 
       assert.strictEqual(checkPs.stdout.trim(), '')

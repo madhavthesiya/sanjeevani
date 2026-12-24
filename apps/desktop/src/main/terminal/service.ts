@@ -7,7 +7,7 @@ import {
   type TerminalDataEvent,
   type TerminalInfo,
   type TerminalSnapshot,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   FLOW_HIGH_WATER,
   FLOW_LOW_WATER,

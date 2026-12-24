@@ -113,7 +113,7 @@ describe('buildPrTitle', () => {
 describe('buildCommitMessage', () => {
   it('includes the run ID in the commit message body', () => {
     const msg = buildCommitMessage(failure({ firstError: 'boom' }), 'run-xyz')
-    assert.ok(msg.includes('Adamant run run-xyz.'), 'run ID line must be present')
+    assert.ok(msg.includes('Sanjeevani run run-xyz.'), 'run ID line must be present')
   })
 
   it('includes the MADE_WITH constant', () => {
@@ -130,7 +130,7 @@ describe('buildCommitMessage', () => {
 
   it('uses blank lines to separate the title, run ID, and footer', () => {
     const msg = buildCommitMessage(failure({ firstError: 'err' }), 'run-3')
-    assert.equal(msg, ['fix: err', '', 'Adamant run run-3.', '', MADE_WITH].join('\n'))
+    assert.equal(msg, ['fix: err', '', 'Sanjeevani run run-3.', '', MADE_WITH].join('\n'))
   })
 })
 

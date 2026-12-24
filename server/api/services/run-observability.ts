@@ -13,7 +13,7 @@ import {
   type RunUsageSummary,
   type ValidationCompleteness,
   type ValidationTelemetrySummary,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { normalizeCorrelationId } from '../../shared/correlation.ts'
 import { REDACTED, redactTelemetryText } from '../../shared/redact.ts'
 import { aggregateRunUsage } from './run-telemetry.ts'
@@ -1012,7 +1012,7 @@ export function extractGitPublicationTelemetry(
   }
 
   if (!branch && (commitCreated || prNumber !== null || pushedHeadSha !== null) && input.run?.id) {
-    branch = scrubTelemetryText(`adamant/${input.run.id}`, 256)
+    branch = scrubTelemetryText(`sanjeevani/${input.run.id}`, 256)
   }
 
   return {

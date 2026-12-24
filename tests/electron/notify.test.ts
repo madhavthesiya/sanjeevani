@@ -14,12 +14,12 @@ describe('parseDesktopNotification', () => {
     assert.deepEqual(
       parseDesktopNotification({
         title: 'Pull request needs review',
-        body: 'adamant · 3f2a1bc is waiting for your review.',
+        body: 'sanjeevani · 3f2a1bc is waiting for your review.',
         runId: 'run-1',
       }),
       {
         title: 'Pull request needs review',
-        body: 'adamant · 3f2a1bc is waiting for your review.',
+        body: 'sanjeevani · 3f2a1bc is waiting for your review.',
         runId: 'run-1',
       },
     )
@@ -53,11 +53,11 @@ describe('parseDesktopNotification', () => {
   })
 
   it('allows a notification with no body, and none with no title', () => {
-    assert.equal(parseDesktopNotification({ title: 'Adamant' }).body, '')
-    assert.equal(parseDesktopNotification({ title: 'Adamant', body: 7 }).body, '')
+    assert.equal(parseDesktopNotification({ title: 'Sanjeevani' }).body, '')
+    assert.equal(parseDesktopNotification({ title: 'Sanjeevani', body: 7 }).body, '')
     assert.throws(() => parseDesktopNotification({ title: '   ', body: 'x' }), /title/)
     assert.throws(() => parseDesktopNotification({ body: 'x' }), /title/)
-    assert.throws(() => parseDesktopNotification('Adamant'), /Invalid notification/)
+    assert.throws(() => parseDesktopNotification('Sanjeevani'), /Invalid notification/)
     assert.throws(() => parseDesktopNotification(null), /Invalid notification/)
   })
 

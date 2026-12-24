@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { Outlet, useRouterState } from '@tanstack/react-router'
 import { AuthLandingPage } from '@/components/auth/auth-landing-page'
-import { AdamantMark } from '@/components/brand/adamant-mark'
+import { SanjeevaniMark } from '@/components/brand/sanjeevani-mark'
 import { CommandPalette } from '@/components/command-palette/command-palette'
 import { AppShell } from '@/components/layout/app-shell'
 import { SystemTabModalHost } from '@/components/layout/dialogs/system-tab-modal-host'
@@ -117,7 +117,7 @@ function BootScreen(): ReactNode {
       data-boot-ground
       className="flex h-safe-dvh w-full flex-col items-center justify-center gap-4 bg-canvas text-canvas-foreground"
     >
-      <AdamantMark className="size-8 text-primary" />
+      <SanjeevaniMark className="size-8 text-primary" />
       <AgentSpinningDots
         className={undefined}
         testId="boot-spinner"

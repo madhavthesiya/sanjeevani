@@ -16,7 +16,7 @@ export function shouldFailStrictBenchmark(
 
 export function formatBenchmarkMarkdown(report: BenchmarkRunReport): string {
   const lines: string[] = [
-    '# Adamant US-11 — Honest System Benchmark Results',
+    '# Sanjeevani US-11 — Honest System Benchmark Results',
     '',
     `- **Benchmark Version:** \`${report.benchmarkVersion}\``,
     `- **Generated At:** \`${report.generatedAt}\``,

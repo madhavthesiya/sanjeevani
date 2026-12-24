@@ -17,7 +17,7 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 import * as http from 'node:http'
-import { type OracleResult, type OracleInputResult } from '@adamant/contract'
+import { type OracleResult, type OracleInputResult } from '@sanjeevani/contract'
 
 // ---------------------------------------------------------------------------
 // Containment algorithm (two-phase: lexical then canonical)

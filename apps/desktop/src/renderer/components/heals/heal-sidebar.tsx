@@ -155,7 +155,7 @@ function DeployPanel(props: { readonly detail: RunDetail }): ReactNode {
 
 /**
  * Who can see a heal: the person signed in here, and, once there is a pull request, anyone who
- * can see it on GitHub. That is all of it; Adamant has no way to share a heal yet.
+ * can see it on GitHub. That is all of it; Sanjeevani has no way to share a heal yet.
  */
 function HealSharingPanel(props: { readonly detail: RunDetail }): ReactNode {
   const { detail } = props

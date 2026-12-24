@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { createGitHubGitProvider } from '../../server/worker/git-provider.ts'
-import { type ConflictRepair } from '@adamant/contract'
+import { type ConflictRepair } from '@sanjeevani/contract'
 import { type GitWorkspace } from '../../server/worker/git.ts'
 import { type GitHubClient } from '../../server/worker/github.ts'
 

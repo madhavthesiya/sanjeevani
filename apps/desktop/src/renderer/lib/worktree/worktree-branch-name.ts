@@ -7,12 +7,12 @@ const MAX_LENGTH = 200
 const ALLOWED_CHARACTERS = /^[A-Za-z0-9._/-]+$/
 
 /**
- * `adamant/*` is where the heal agent pushes (`adamant/{run_id}`), so a local worktree never
+ * `sanjeevani/*` is where the heal agent pushes (`sanjeevani/{run_id}`), so a local worktree never
  * takes a name there.
  */
 export function isReservedWorktreeBranch(value: string): boolean {
   const lower = value.toLowerCase()
-  return lower === 'adamant' || lower.startsWith('adamant/')
+  return lower === 'sanjeevani' || lower.startsWith('sanjeevani/')
 }
 
 /** Why `value` cannot be a new worktree branch, or null when it can. */
@@ -36,7 +36,7 @@ export function worktreeBranchNameError(value: string): string | null {
     if (part.endsWith('.lock')) return `Branch name part "${part}" can't end with ".lock".`
   }
   if (isReservedWorktreeBranch(value)) {
-    return 'Branches under adamant/ are reserved for Adamant’s own heal runs.'
+    return 'Branches under sanjeevani/ are reserved for Sanjeevani’s own heal runs.'
   }
   return null
 }

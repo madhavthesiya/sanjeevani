@@ -144,7 +144,7 @@ describe('NFR Security & Fuzzing: Fail-closed boundary enforcement', () => {
       assert.doesNotMatch(redacted, /github_pat_11|eyJhbGci|sk-proj-/)
     }
 
-    const dbErr = 'postgres://admin:SuperSecretPass99@prod-db.internal:5432/adamant'
+    const dbErr = 'postgres://admin:SuperSecretPass99@prod-db.internal:5432/sanjeevani'
     const scrubbed = publicMessage(dbErr)
     assert.doesNotMatch(scrubbed, /prod-db\.internal|SuperSecretPass99/)
   })

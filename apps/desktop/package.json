@@ -1,5 +1,5 @@
 {
-  "name": "@adamant/desktop",
+  "name": "@sanjeevani/desktop",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,8 +10,8 @@
     "preview": "vite preview --config vite.renderer.config.mts"
   },
   "dependencies": {
-    "@adamant/contract": "workspace:*",
-    "@adamant/desktop-contract": "workspace:*",
+    "@sanjeevani/contract": "workspace:*",
+    "@sanjeevani/desktop-contract": "workspace:*",
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.1",
     "@codemirror/lang-css": "^6.3.1",

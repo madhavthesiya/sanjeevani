@@ -1,7 +1,7 @@
 import { toast } from 'sonner'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
-  type AdamantApi,
+  type SanjeevaniApi,
   type DiffScope,
   type FileSearchResult,
   type WorkspaceDiff,
@@ -9,7 +9,7 @@ import {
   type WorkspaceFolder,
   type WorkspaceStatus,
   type WorktreeSweep,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { isWorkspaceFolderWatched } from '@/hooks/api/use-workspace-watch'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { queryKeys } from '@/lib/query-keys'
@@ -27,7 +27,7 @@ async function fromMain<T>(call: Promise<T>, fallback: string): Promise<T> {
 }
 
 // `async` so a missing bridge rejects the query instead of throwing out of `queryFn`.
-async function requireBridge(): Promise<AdamantApi> {
+async function requireBridge(): Promise<SanjeevaniApi> {
   const bridge = desktopBridge()
   if (bridge === null) throw new Error(DESKTOP_ONLY)
   return bridge
@@ -182,7 +182,7 @@ function invalidateAfterSweep(queryClient: QueryClient): void {
 
 /**
  * Removes the chosen worktrees one at a time through `removeWorktree`, which checks each again
- * when it runs: no force, branches kept, nothing outside Adamant's worktrees root. One that
+ * when it runs: no force, branches kept, nothing outside Sanjeevani's worktrees root. One that
  * fails does not stop the rest; the outcome lists both.
  */
 export function useWorktreeSweepMutation() {

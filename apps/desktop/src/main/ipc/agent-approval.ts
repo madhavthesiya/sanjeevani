@@ -1,5 +1,5 @@
 import { BrowserWindow, ipcMain } from 'electron'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import { type ApprovalDecision } from '../../../../../packages/contract/src/workspace-sessions.ts'
 import { setWorkspaceApprovalAsk } from '../workspace-edit'
 

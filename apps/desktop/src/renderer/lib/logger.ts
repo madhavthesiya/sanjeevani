@@ -10,7 +10,7 @@ export type AppLogValue =
 
 export type AppLogFields = Readonly<Record<string, AppLogValue>>
 
-const PREFIX = '[adamant]'
+const PREFIX = '[sanjeevani]'
 
 function describeError(error: unknown): AppLogFields {
   if (error instanceof Error) {

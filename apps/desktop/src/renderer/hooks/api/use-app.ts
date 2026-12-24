@@ -7,7 +7,7 @@ import {
   type HardwareAcceleration,
   type LogTail,
   type ResourceUsage,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { desktopBridge } from '@/lib/api/data-client'
 import { queryKeys } from '@/lib/query-keys'
 

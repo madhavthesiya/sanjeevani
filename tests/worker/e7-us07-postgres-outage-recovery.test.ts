@@ -47,7 +47,7 @@ describe('E7 US-07 — PostgreSQL Outage Classification & Bounded Recovery', () 
         publicRunReason(driverErr),
         code === 'ECONNREFUSED'
           ? 'A service this heal needs could not be reached. The heal will try again.'
-          : "Adamant's database was unavailable. The heal will try again.",
+          : "Sanjeevani's database was unavailable. The heal will try again.",
       )
       const redacted = redactDatabaseError(drizzleErr) as Error
       assert.equal(redacted.message.includes('ghp_1234567890abcdef123456'), false)
@@ -212,11 +212,11 @@ describe('E7 US-07 — PostgreSQL Outage Classification & Bounded Recovery', () 
   })
 })
 
-const testDbUrl = process.env.ADAMANT_TEST_DATABASE_URL
+const testDbUrl = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 describe(
   'E7 US-07 — Live PostgreSQL Outage & Recovery Integration (CI / Live DB)',
-  { skip: testDbUrl ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: testDbUrl ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []
@@ -281,7 +281,7 @@ describe(
           id: runId,
           repositoryId: repo.id,
           sourceSha: 'a'.repeat(40),
-          targetBranch: `adamant/${runId}`,
+          targetBranch: `sanjeevani/${runId}`,
           idempotencyKey: `e7:pg:${runId}`,
           status: 'queued',
           execution: 'worker',

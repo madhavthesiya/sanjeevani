@@ -7,7 +7,7 @@ const actionsLog = [
   '2024-05-01T10:00:00.1234567Z pnpm test',
   '2024-05-01T10:00:00.1234567Z ##[endgroup]',
   '2024-05-01T10:00:01.1234567Z ',
-  '2024-05-01T10:00:01.1234567Z > adamant@0.1.0 test',
+  '2024-05-01T10:00:01.1234567Z > sanjeevani@0.1.0 test',
   '2024-05-01T10:00:02.1234567Z not ok 1 - adds two numbers',
   '2024-05-01T10:00:02.1234567Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal',
   '2024-05-01T10:00:02.1234567Z       at Object.<anonymous> (src/sum.ts:7:10)',

@@ -181,7 +181,7 @@ export function computeBreakdown({ run, auditEvents = [], sandboxResults = [] })
 export function formatReport(breakdown) {
   const lines = []
   lines.push('================================================================================')
-  lines.push('                      Adamant Heal Timings Breakdown')
+  lines.push('                      Sanjeevani Heal Timings Breakdown')
   lines.push('================================================================================')
   lines.push(`Run ID:          ${breakdown.runId}`)
   lines.push(`Kind:            ${breakdown.kind}`)

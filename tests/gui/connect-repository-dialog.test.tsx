@@ -1,7 +1,7 @@
 import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { type GithubAccountRepo } from '@adamant/desktop-contract'
+import { type GithubAccountRepo } from '@sanjeevani/desktop-contract'
 import { ConnectRepositoryDialog } from '@/components/github/connect-repository-dialog'
 import { useConnectReposStore } from '@/stores/github/connect-repos-store'
 import { renderWithProviders } from './test-utils'
@@ -22,7 +22,7 @@ const repo = (name: string, repositoryId: string | null, isPrivate = false): Git
 })
 
 const repos = [
-  repo('adamant-test-repo', 'repo-1', true),
+  repo('sanjeevani-test-repo', 'repo-1', true),
   repo('portfolio', null),
   repo('notes-app', null),
 ]
@@ -52,7 +52,7 @@ describe('GUI: ConnectRepositoryDialog', () => {
     openDialog()
     expect(await screen.findByText('Which repository?')).toBeInTheDocument()
     expect(
-      await screen.findByTestId('connect-repository-madhav-adamant-test-repo'),
+      await screen.findByTestId('connect-repository-madhav-sanjeevani-test-repo'),
     ).toBeInTheDocument()
     expect(screen.getByTestId('connect-repository-madhav-portfolio')).toBeInTheDocument()
     expect(screen.getByText('Private')).toBeInTheDocument()
@@ -72,7 +72,7 @@ describe('GUI: ConnectRepositoryDialog', () => {
   it('opens an already-connected repository and closes the dialog', async () => {
     const user = userEvent.setup()
     const { connectGithubAccountRepo } = openDialog()
-    await user.click(await screen.findByTestId('connect-repository-madhav-adamant-test-repo'))
+    await user.click(await screen.findByTestId('connect-repository-madhav-sanjeevani-test-repo'))
     await waitFor(() => expect(useConnectReposStore.getState().open).toBe(false))
     expect(connectGithubAccountRepo).not.toHaveBeenCalled()
   })

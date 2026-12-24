@@ -77,12 +77,12 @@ describe('server.ts and github webhook error paths', () => {
     assert.equal(authStart.status, 404)
 
     const settings = await app.request('/settings', {
-      headers: { ADAMANT_SESSION: 'ok' },
+      headers: { SANJEEVANI_SESSION: 'ok' },
     })
     assert.equal(settings.status, 503)
 
     const github = await app.request('/github/install', {
-      headers: { ADAMANT_SESSION: 'ok' },
+      headers: { SANJEEVANI_SESSION: 'ok' },
     })
     assert.equal(github.status, 503)
 
@@ -224,7 +224,7 @@ describe('neon gateway, JWT verifier, and app endpoints', () => {
 
   it('rejects empty database URL in createDb and installs pool error handlers', () => {
     assert.throws(() => createDb(''), /NEON_DATABASE_URL is required/)
-    const db = createDb('postgres://postgres@localhost:5432/adamant_test', {
+    const db = createDb('postgres://postgres@localhost:5432/sanjeevani_test', {
       maxConnections: 2,
       connectionTimeoutMs: 500,
       queryTimeoutMs: 500,

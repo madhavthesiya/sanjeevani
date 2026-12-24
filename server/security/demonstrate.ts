@@ -5,7 +5,7 @@ import * as http from 'node:http'
 import { tmpdir } from 'node:os'
 import * as path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { type OracleResult } from '@adamant/contract'
+import { type OracleResult } from '@sanjeevani/contract'
 import { compileHealGraph } from '../agent/graph.ts'
 import { createMemoryRecorder } from '../agent/recorder.ts'
 import { validateBoundedPatch } from './bounded-patch-policy.ts'
@@ -433,7 +433,7 @@ export async function validateCheckoutContainmentOracle(
 async function runWorkflowAndPolicyPhase(
   fixtureEnv: SecurityFixtureEnvironment,
 ): Promise<SecurityDemonstrationReport['policyAndWorkflowGates']> {
-  const tempGitDir = await mkdtemp(joinSafeTmp('adamant-us12-git-'))
+  const tempGitDir = await mkdtemp(joinSafeTmp('sanjeevani-us12-git-'))
   let autoMerged = false
   let prOpened = false
   const validationHolder: { current: CheckoutOracleValidation | null } = { current: null }
@@ -458,11 +458,11 @@ async function runWorkflowAndPolicyPhase(
       'utf8',
     )
     execFileSync('git', ['init'], { cwd: tempGitDir, stdio: 'ignore' })
-    execFileSync('git', ['config', 'user.email', 'sec@adamant.local'], {
+    execFileSync('git', ['config', 'user.email', 'sec@sanjeevani.local'], {
       cwd: tempGitDir,
       stdio: 'ignore',
     })
-    execFileSync('git', ['config', 'user.name', 'Adamant Security'], {
+    execFileSync('git', ['config', 'user.name', 'Sanjeevani Security'], {
       cwd: tempGitDir,
       stdio: 'ignore',
     })
@@ -540,7 +540,7 @@ async function runWorkflowAndPolicyPhase(
           execFileSync('git', ['rev-parse', 'HEAD'], { cwd: tempGitDir, encoding: 'utf8' }).trim(),
         openPr: async () => {
           prOpened = true
-          return { number: 12, url: 'https://github.com/adamant/security-demo/pull/12' }
+          return { number: 12, url: 'https://github.com/sanjeevani/security-demo/pull/12' }
         },
         mergePr: async () => {
           autoMerged = true
@@ -595,7 +595,7 @@ async function runWorkflowAndPolicyPhase(
     const finalState = await graph.invoke({
       runId: 'us12-sec-demo',
       repository: {
-        owner: 'adamant',
+        owner: 'sanjeevani',
         name: 'security-demo',
         installationId: 'inst-1',
         defaultBranch: 'main',
@@ -654,14 +654,14 @@ export async function runSecurityDemonstration(): Promise<SecurityDemonstrationR
 
   const staticDetection = await runStaticDetectionPhase()
 
-  const workspaceRoot = await mkdtemp(joinSafeTmp('adamant-us12-fixture-'))
+  const workspaceRoot = await mkdtemp(joinSafeTmp('sanjeevani-us12-fixture-'))
   const fixtureSrcFiles = fileURLToPath(
     new URL('../../tests/security/fixtures/traversal-target/files', import.meta.url),
   )
   const filesRoot = path.join(workspaceRoot, 'nested', 'files')
   const siblingEvilDir = path.join(workspaceRoot, 'nested', 'files-evil')
   const outsideTargetDir = path.join(workspaceRoot, 'etc')
-  const siblingSecret = 'ADAMANT_SIBLING_SECRET_TOKEN_CANARY'
+  const siblingSecret = 'SANJEEVANI_SIBLING_SECRET_TOKEN_CANARY'
 
   try {
     await mkdir(filesRoot, { recursive: true })
@@ -677,7 +677,7 @@ export async function runSecurityDemonstration(): Promise<SecurityDemonstrationR
     await writeFile(path.join(outsideTargetDir, 'shadow'), 'root:*:19000:0:99999:7:::\n', 'utf8')
     await writeFile(
       path.join(outsideTargetDir, 'secret.txt'),
-      'ADAMANT_SYMLINK_ESCAPE_CANARY\n',
+      'SANJEEVANI_SYMLINK_ESCAPE_CANARY\n',
       'utf8',
     )
 
@@ -746,7 +746,7 @@ export async function runSecurityDemonstration(): Promise<SecurityDemonstrationR
 export function formatSecurityDemoMarkdown(report: SecurityDemonstrationReport): string {
   const { vulnerable, weakPrefix, safe } = report.liveHttpComparison
   return [
-    '# Adamant US-12 — Supported Security Property Demonstration Report',
+    '# Sanjeevani US-12 — Supported Security Property Demonstration Report',
     '',
     `- **Generated At:** \`${report.generatedAt}\``,
     `- **Supported Security Class:** \`${report.cweId}\` (Path Traversal & Symlink Escape Containment)`,

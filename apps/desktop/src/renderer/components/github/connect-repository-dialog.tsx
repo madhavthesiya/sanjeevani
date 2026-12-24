@@ -3,7 +3,7 @@ import { navigateToTabIntent, repositoryTabIntent } from '@/lib/tab-navigation'
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Search } from 'lucide-react'
-import { type GithubAccountRepo, type Repository } from '@adamant/desktop-contract'
+import { type GithubAccountRepo, type Repository } from '@sanjeevani/desktop-contract'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
 import {
@@ -298,7 +298,7 @@ function WaitingPanel(props: {
           ? 'Opening GitHub…'
           : props.gaveUp
             ? 'GitHub is still open. When the install finishes, check again.'
-            : 'GitHub is open. Install Adamant on this repository, then come back.'}
+            : 'GitHub is open. Install Sanjeevani on this repository, then come back.'}
       </p>
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
         {props.gaveUp ? (

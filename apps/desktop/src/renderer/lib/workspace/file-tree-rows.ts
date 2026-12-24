@@ -1,6 +1,6 @@
 // The rows a lazy file tree draws, from the directory listings read so far. Pure and free of
 // runtime imports, so node:test loads it as it is.
-import type { DirectoryEntry, DirectoryListing } from '@adamant/desktop-contract'
+import type { DirectoryEntry, DirectoryListing } from '@sanjeevani/desktop-contract'
 
 export type FileTreeRow =
   | {

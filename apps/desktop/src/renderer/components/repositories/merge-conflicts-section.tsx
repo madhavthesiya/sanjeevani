@@ -9,7 +9,7 @@ import {
   type RepositoryActivity,
   type RepositoryHealStatus,
   type RunSummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { HEAL_TONE_CLASS, type HealTone } from '@/components/heals/heal-status'
 import { Button } from '@/components/ui/button'
 import { LivePulse } from '@/components/ui/live-pulse'

@@ -24,7 +24,7 @@ describe('GUI: E8 US-09 Operational Observability Panel', () => {
           {
             id: 'repo-1',
             owner: 'vaishcodescape',
-            name: 'adamant',
+            name: 'sanjeevani',
             defaultBranch: 'main',
           },
         ]),
@@ -33,7 +33,7 @@ describe('GUI: E8 US-09 Operational Observability Panel', () => {
             id: 'run-obs-1',
             repositoryId: 'repo-1',
             sourceSha: 'deadbeef1234567890',
-            targetBranch: 'adamant/run-obs-1',
+            targetBranch: 'sanjeevani/run-obs-1',
             status: 'failed' as const,
             version: 2,
             createdAt: '2026-11-30T10:00:00.000Z',
@@ -116,7 +116,7 @@ describe('GUI: E8 US-09 Operational Observability Panel', () => {
               failureSummary: 'Timeout running integration spec',
             },
             gitPublication: {
-              branch: 'adamant/run-obs-1',
+              branch: 'sanjeevani/run-obs-1',
               patchApplied: true,
               commitCreated: false,
               pushedHeadSha: null,

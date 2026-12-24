@@ -1,6 +1,6 @@
 // Local folders and their worktrees in the palette, each opening its workspace tab.
 import { useMemo } from 'react'
-import { type Workspace, type WorkspaceWorktrees } from '@adamant/desktop-contract'
+import { type Workspace, type WorkspaceWorktrees } from '@sanjeevani/desktop-contract'
 import { useWorkspacesQuery, useWorktreesQuery } from '@/hooks/api/use-workspaces'
 import {
   type CommandContext,

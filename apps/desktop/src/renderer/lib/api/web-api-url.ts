@@ -1,14 +1,14 @@
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
 
-/** Same default as main: the hosted Adamant API. */
-export const DEFAULT_WEB_API_URL = 'https://srv2150203.hstgr.cloud'
+/** Same default as main: the local API. */
+export const DEFAULT_WEB_API_URL = 'http://localhost:8787'
 
 /**
- * API origin for the browser build, from `VITE_ADAMANT_API_URL`. Same rules as main's
+ * API origin for the browser build, from `VITE_SANJEEVANI_API_URL`. Same rules as main's
  * `resolveApiUrl`: https, or http only on loopback; no credentials, path, query or fragment.
  */
 export function resolveWebApiUrl(
-  raw: string | undefined = import.meta.env.VITE_ADAMANT_API_URL,
+  raw: string | undefined = import.meta.env.VITE_SANJEEVANI_API_URL,
 ): string {
   if (!raw) return DEFAULT_WEB_API_URL
 
@@ -16,18 +16,18 @@ export function resolveWebApiUrl(
   try {
     parsed = new URL(raw)
   } catch {
-    throw new Error('VITE_ADAMANT_API_URL must be a valid absolute URL.')
+    throw new Error('VITE_SANJEEVANI_API_URL must be a valid absolute URL.')
   }
 
   const local = LOOPBACK_HOSTS.has(parsed.hostname)
   if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && local)) {
-    throw new Error('VITE_ADAMANT_API_URL must start with https:// (or http:// for localhost).')
+    throw new Error('VITE_SANJEEVANI_API_URL must start with https:// (or http:// for localhost).')
   }
   if (parsed.username || parsed.password) {
-    throw new Error('VITE_ADAMANT_API_URL must not contain credentials.')
+    throw new Error('VITE_SANJEEVANI_API_URL must not contain credentials.')
   }
   if (parsed.pathname !== '/' || parsed.search || parsed.hash) {
-    throw new Error('VITE_ADAMANT_API_URL must be an origin without a path, query, or fragment.')
+    throw new Error('VITE_SANJEEVANI_API_URL must be an origin without a path, query, or fragment.')
   }
 
   return parsed.origin

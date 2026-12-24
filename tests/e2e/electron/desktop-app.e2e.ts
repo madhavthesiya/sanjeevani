@@ -43,7 +43,7 @@ function startMockApiServer(): Promise<{ server: Server; url: string }> {
 
 test.describe('Electron Desktop App Real Binary E2E', () => {
   test('launches securely, enforces contextIsolation/sandbox, renders Auth landing, and keeps keyboard focus reachable', async () => {
-    const userDataDir = mkdtempSync(join(tmpdir(), 'adamant-e2e-userdata-'))
+    const userDataDir = mkdtempSync(join(tmpdir(), 'sanjeevani-e2e-userdata-'))
     const { server, url: apiUrl } = await startMockApiServer()
 
     const executablePath =
@@ -66,7 +66,7 @@ test.describe('Electron Desktop App Real Binary E2E', () => {
         args: ['.', `--user-data-dir=${userDataDir}`],
         env: {
           ...cleanEnv,
-          ADAMANT_API_URL: apiUrl,
+          SANJEEVANI_API_URL: apiUrl,
           ELECTRON_ENABLE_LOGGING: '1',
         },
         timeout: 45_000,
@@ -77,20 +77,20 @@ test.describe('Electron Desktop App Real Binary E2E', () => {
       page.on('pageerror', (err) => pageErrors.push(err.message))
 
       await page.waitForSelector('[data-testid="auth-landing-page"]', { timeout: 25_000 })
-      await expect(page.getByRole('heading', { name: /welcome to adamant/i })).toBeVisible()
+      await expect(page.getByRole('heading', { name: /welcome to sanjeevani/i })).toBeVisible()
       await expect(page.getByTestId('signin-button')).toBeVisible()
 
       // Security boundary check: contextBridge only, zero Node / ipcRenderer globals in renderer
       const bridgeAudit = await page.evaluate(() => {
         const w = globalThis as unknown as Record<string, unknown>
         return {
-          hasBridge: typeof w.adamant === 'object' && w.adamant !== null,
+          hasBridge: typeof w.sanjeevani === 'object' && w.sanjeevani !== null,
           hasRequire: typeof w.require !== 'undefined',
           hasProcess: typeof w.process !== 'undefined',
           hasIpcRendererInBridge:
-            typeof w.adamant === 'object' &&
-            w.adamant !== null &&
-            'ipcRenderer' in (w.adamant as Record<string, unknown>),
+            typeof w.sanjeevani === 'object' &&
+            w.sanjeevani !== null &&
+            'ipcRenderer' in (w.sanjeevani as Record<string, unknown>),
         }
       })
       expect(bridgeAudit).toEqual({
@@ -108,10 +108,10 @@ test.describe('Electron Desktop App Real Binary E2E', () => {
 
       // Strict CSP check: script-src 'self' rejects inline script execution
       await expect(
-        page.addScriptTag({ content: 'window.__adamantXssProbe = true' }),
+        page.addScriptTag({ content: 'window.__sanjeevaniXssProbe = true' }),
       ).rejects.toThrow(/Content Security Policy/i)
       const xssProbe = await page.evaluate(
-        () => (globalThis as unknown as Record<string, unknown>).__adamantXssProbe,
+        () => (globalThis as unknown as Record<string, unknown>).__sanjeevaniXssProbe,
       )
       expect(xssProbe).toBeUndefined()
 

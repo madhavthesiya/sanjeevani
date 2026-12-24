@@ -1,15 +1,15 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
 import {
   IpcChannel,
-  type AdamantApi,
+  type SanjeevaniApi,
   type ProviderModelList,
   type ProviderProfilesSnapshot,
   type ProviderUsage,
   type SlashCommand,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 export const providersApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   | 'getProviderUsage'
   | 'listSlashCommands'
   | 'listProviderModels'

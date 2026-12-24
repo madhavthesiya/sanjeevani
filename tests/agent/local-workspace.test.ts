@@ -23,7 +23,7 @@ function jwt(exp: number, email = 'user@example.com', plan = 'plus'): string {
 
 describe('LocalGitWorkspaceManager', () => {
   it('creates an isolated detached worktree and cleans it up', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'adamant-wt-test-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-wt-test-'))
     const repoPath = path.join(root, 'repo')
     const workspaceRoot = path.join(root, 'worktrees')
 
@@ -81,7 +81,7 @@ describe('LocalGitWorkspaceManager', () => {
 
 describe('LocalGitProvider', () => {
   it('handles applyPatch, commit, resetToBase, and readFile in a worktree', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'adamant-provider-test-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-provider-test-'))
     const repoPath = path.join(root, 'repo')
     const workspaceRoot = path.join(root, 'worktrees')
 
@@ -122,20 +122,20 @@ describe('LocalGitProvider', () => {
       assert.equal(await provider.readFile('../repo/greeting.txt'), null)
 
       // Test applyPatch
-      const patch = `--- a/greeting.txt\n+++ b/greeting.txt\n@@ -1 +1 @@\n-hello world\n+hello adamant\n`
+      const patch = `--- a/greeting.txt\n+++ b/greeting.txt\n@@ -1 +1 @@\n-hello world\n+hello sanjeevani\n`
       await provider.applyPatch(patch)
 
       const modified = await provider.readFile('greeting.txt')
-      assert.equal(modified?.text, 'hello adamant\n')
+      assert.equal(modified?.text, 'hello sanjeevani\n')
 
       // Test commit and push
       await provider.commit('fix greeting')
-      const headSha = await provider.push('adamant/test')
+      const headSha = await provider.push('sanjeevani/test')
       assert.match(headSha, /^[0-9a-f]{40}$/)
       assert.notEqual(headSha, baseSha)
 
       // Test openPr
-      const pr = await provider.openPr('adamant/test', 'main', 'Fix greeting', 'PR body')
+      const pr = await provider.openPr('sanjeevani/test', 'main', 'Fix greeting', 'PR body')
       assert.equal(pr.number, 0)
       assert.equal(provider.published?.title, 'Fix greeting')
 
@@ -151,7 +151,7 @@ describe('LocalGitProvider', () => {
   })
 
   it('commits in a repository that sets no identity of its own', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'adamant-provider-identity-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-provider-identity-'))
     const repoPath = path.join(root, 'repo')
     const workspaceRoot = path.join(root, 'worktrees')
 
@@ -183,12 +183,12 @@ describe('LocalGitProvider', () => {
       })
       const provider = new LocalGitProvider({ worktreePath, repoPath, baseSha })
 
-      await writeFile(path.join(worktreePath, 'greeting.txt'), 'hello adamant\n')
+      await writeFile(path.join(worktreePath, 'greeting.txt'), 'hello sanjeevani\n')
       await provider.commit('fix greeting')
 
       assert.equal(
         git(worktreePath, 'log', '-1', '--format=%an <%ae>'),
-        'adamant[bot] <adamant[bot]@users.noreply.github.com>',
+        'sanjeevani[bot] <sanjeevani[bot]@users.noreply.github.com>',
       )
       await manager.removeWorktree(repoPath, worktreePath)
     } finally {
@@ -202,7 +202,7 @@ describe('checkCodexAuth', () => {
     const res = await checkCodexAuth({
       PATH: '',
       // A path that is not there, so a Codex installed on this machine is not found instead.
-      ADAMANT_CODEX_CLI: path.join(os.tmpdir(), 'adamant-no-such-codex'),
+      SANJEEVANI_CODEX_CLI: path.join(os.tmpdir(), 'sanjeevani-no-such-codex'),
     })
     assert.equal(res.status, 'missing_cli')
     assert.ok(res.reason?.includes('not installed'))
@@ -215,7 +215,7 @@ describe('checkCodexAuth', () => {
     await chmod(mockBin, 0o755).catch(() => {})
     try {
       const res = await checkCodexAuth(
-        { ADAMANT_CODEX_CLI: mockBin, CODEX_HOME: dir },
+        { SANJEEVANI_CODEX_CLI: mockBin, CODEX_HOME: dir },
         Date.now(),
         async () => false,
       )
@@ -233,7 +233,7 @@ describe('checkCodexAuth', () => {
     const asked: string[] = []
     try {
       const res = await checkCodexAuth(
-        { ADAMANT_CODEX_CLI: mockBin, CODEX_HOME: dir },
+        { SANJEEVANI_CODEX_CLI: mockBin, CODEX_HOME: dir },
         Date.now(),
         async (binary) => {
           asked.push(binary)
@@ -262,7 +262,7 @@ describe('checkCodexAuth', () => {
     try {
       const res = await checkCodexAuth(
         {
-          ADAMANT_CODEX_CLI: mockBin,
+          SANJEEVANI_CODEX_CLI: mockBin,
           CODEX_HOME: dir,
         },
         1_700_000_000_000,
@@ -284,7 +284,7 @@ describe('checkCodexAuth', () => {
     )
     try {
       const res = await checkCodexAuth({
-        ADAMANT_CODEX_CLI: mockBin,
+        SANJEEVANI_CODEX_CLI: mockBin,
         CODEX_HOME: dir,
         OPENAI_API_KEY: 'sk-not-a-subscription',
       })
@@ -311,7 +311,7 @@ describe('checkCodexAuth', () => {
     try {
       const res = await checkCodexAuth(
         {
-          ADAMANT_CODEX_CLI: mockBin,
+          SANJEEVANI_CODEX_CLI: mockBin,
           CODEX_HOME: dir,
         },
         1_700_000_000_000,

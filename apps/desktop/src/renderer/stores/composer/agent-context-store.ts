@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { type AgentPromptContext } from '@adamant/desktop-contract'
+import { type AgentPromptContext } from '@sanjeevani/desktop-contract'
 
 interface AgentContextState {
   /** What the app knows about each chat's repository, kept current by the view that shows it. */

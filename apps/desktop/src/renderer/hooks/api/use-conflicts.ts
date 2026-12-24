@@ -4,7 +4,7 @@ import {
   type ConflictSettings,
   type ConflictSettingsStatus,
   type ResolveConflictRequest,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { queryKeys } from '@/lib/query-keys'
 

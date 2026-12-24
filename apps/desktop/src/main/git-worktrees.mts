@@ -1,5 +1,5 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts).
-import type { Workspace, Worktree } from '@adamant/desktop-contract'
+import type { Workspace, Worktree } from '@sanjeevani/desktop-contract'
 
 /**
  * The rules main applies before it runs git for the renderer, kept free of Electron, the
@@ -134,13 +134,13 @@ export function parseBranchSource(reflogSubject: string): string | null {
 }
 
 /**
- * `adamant/*` is where the heal agent pushes (`refs/heads/adamant/{run_id}`), so a local
+ * `sanjeevani/*` is where the heal agent pushes (`refs/heads/sanjeevani/{run_id}`), so a local
  * worktree never takes a name there. Compared without case because a case-insensitive
- * filesystem stores `Adamant/x` and `adamant/x` as the same loose ref.
+ * filesystem stores `Sanjeevani/x` and `sanjeevani/x` as the same loose ref.
  */
 export function isReservedBranchName(name: string): boolean {
   const lower = name.toLowerCase()
-  return lower === 'adamant' || lower.startsWith('adamant/')
+  return lower === 'sanjeevani' || lower.startsWith('sanjeevani/')
 }
 
 const SLUG_PART = /^[A-Za-z0-9._-]+$/
@@ -254,7 +254,7 @@ function safeDirName(name: string, fallback: string): string {
 }
 
 /**
- * Where Adamant puts a new worktree: `<root>/<owner>__<repo>/<branch with / as ->`, or the
+ * Where Sanjeevani puts a new worktree: `<root>/<owner>__<repo>/<branch with / as ->`, or the
  * folder's own name in place of `<owner>__<repo>` for a repository with no GitHub-style origin.
  * Both names are rebuilt from a safe character set, so the result is two levels under `root`
  * whatever the remote, the folder or the branch are called.
@@ -352,7 +352,7 @@ export function worktreeAddArgs(input: {
  */
 export function worktreeRemovalRefusal(worktree: Worktree): string | null {
   if (worktree.isMain) return 'The main checkout cannot be removed.'
-  if (!worktree.managed) return 'Adamant only removes worktrees it created.'
+  if (!worktree.managed) return 'Sanjeevani only removes worktrees it created.'
   if (worktree.locked) return 'That worktree is locked. Unlock it with git first.'
   if (worktree.prunable) return null
   if (worktree.dirtyCount === null) return 'Git could not check that worktree for changes.'

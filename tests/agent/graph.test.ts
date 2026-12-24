@@ -225,7 +225,7 @@ describe('Agent System LangGraph Core', () => {
     assert.strictEqual(receivedReproduction, 'Reproduced failure: Expected 3 to equal 5')
   })
 
-  const pipDenied = "Error: [Errno 13] Permission denied: '/workspace/.adamant-venv'"
+  const pipDenied = "Error: [Errno 13] Permission denied: '/workspace/.sanjeevani-venv'"
 
   it('waits, with 0 model calls, when the unchanged code cannot be installed', async () => {
     const deps = createMockDeps()
@@ -524,7 +524,7 @@ describe('SecureGitClient Tool Boundary', () => {
     await assert.rejects(client({}).push('main'), /Unauthorized push attempt/)
   })
 
-  it('accepts push to adamant/{run_id} after a passing sandbox', async () => {
+  it('accepts push to sanjeevani/{run_id} after a passing sandbox', async () => {
     let pushedBranch = ''
     const recorder = createMemoryRecorder()
     await recorder.sandboxResult({
@@ -545,11 +545,11 @@ describe('SecureGitClient Tool Boundary', () => {
       recorder,
     )
 
-    assert.strictEqual(await gateway.push('adamant/run-123'), HEAD_SHA)
-    assert.strictEqual(pushedBranch, 'adamant/run-123')
+    assert.strictEqual(await gateway.push('sanjeevani/run-123'), HEAD_SHA)
+    assert.strictEqual(pushedBranch, 'sanjeevani/run-123')
   })
 
-  it('rejects opening a pull request from any branch other than adamant/{run_id}', async () => {
+  it('rejects opening a pull request from any branch other than sanjeevani/{run_id}', async () => {
     await assert.rejects(
       client({}).openPr('main', 'main', 'title', 'body'),
       /Unauthorized PR attempt/,
@@ -980,7 +980,7 @@ describe('Approval mode at the merge', () => {
       merged: true,
       state: 'closed',
       headSha: HEAD_SHA,
-      headRef: 'adamant/run-landed',
+      headRef: 'sanjeevani/run-landed',
       headRepoFullName: 'test/repo',
     })
     d.recorder.prPublication({
@@ -1031,7 +1031,7 @@ describe('Approval mode at the merge', () => {
     assert.deepStrictEqual(order, ['sandbox', 'mode'])
   })
 
-  it('writes a PR description with a summary, the changed files and the Made with Adamant line', async () => {
+  it('writes a PR description with a summary, the changed files and the Made with Sanjeevani line', async () => {
     const { deps: d, bodies } = deps(async () => true)
     await compileHealGraph(d).invoke({
       runId: 'run-b',
@@ -1050,6 +1050,6 @@ describe('Approval mode at the merge', () => {
       body,
       /\[failing commit 4767a01\]\(https:\/\/github.com\/test\/repo\/commit\/4767a01c0ffee\)/,
     )
-    assert.match(body, /Made with Adamant$/)
+    assert.match(body, /Made with Sanjeevani$/)
   })
 })

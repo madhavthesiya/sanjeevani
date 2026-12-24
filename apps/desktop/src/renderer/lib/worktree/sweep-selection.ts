@@ -1,5 +1,5 @@
 // What the sweep dialog offers and says. Pure and free of runtime imports.
-import type { SweepEntry } from '@adamant/desktop-contract'
+import type { SweepEntry } from '@sanjeevani/desktop-contract'
 
 export interface SweepGroups {
   /** Safe to remove, with the evidence: what the dialog offers. */

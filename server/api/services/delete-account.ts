@@ -5,7 +5,7 @@ import { type Db } from '../../db/client.ts'
 import { sessions, userIdentities, users } from '../../db/schema/index.ts'
 
 /**
- * Removes one account and the model data Adamant kept for it: prompts and task output, provider
+ * Removes one account and the model data Sanjeevani kept for it: prompts and task output, provider
  * keys, checkpoints, patch text, and the audit of model turns. Repository rows and pull requests
  * stay, with the account detached, so a shared repository does not lose its history.
  *
@@ -16,7 +16,7 @@ export async function deleteUserAccount(db: Db, userId: string): Promise<void> {
   const id = z.uuid().parse(userId)
   await db.transaction(async (tx) => {
     if (typeof tx.execute === 'function') {
-      await tx.execute(sql`select set_config('adamant.delete_user_id', ${id}, true)`)
+      await tx.execute(sql`select set_config('sanjeevani.delete_user_id', ${id}, true)`)
       await tx.execute(sql.raw(WIPE_LLM_DATA))
     }
     await tx.delete(sessions).where(eq(sessions.userId, id))
@@ -29,7 +29,7 @@ export async function deleteUserAccount(db: Db, userId: string): Promise<void> {
 const WIPE_LLM_DATA = `
 DO $body$
 DECLARE
-  uid uuid := current_setting('adamant.delete_user_id')::uuid;
+  uid uuid := current_setting('sanjeevani.delete_user_id')::uuid;
 BEGIN
   DELETE FROM orchestrator.events AS e
   USING orchestrator.workflows AS w

@@ -1,11 +1,11 @@
 import { toast } from 'sonner'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import {
-  type AdamantApi,
+  type SanjeevaniApi,
   type GitBranches,
   type GitCommitResult,
   type GitHunkRequest,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { queryClient } from '@/lib/query-client'
 import { filesQueryKeys } from '@/lib/query-keys/files'
@@ -18,7 +18,7 @@ import { filesQueryKeys } from '@/lib/query-keys/files'
 
 const branchesKey = (folder: string) => [...filesQueryKeys.ofFolder(folder), 'branches'] as const
 
-function bridge(): AdamantApi {
+function bridge(): SanjeevaniApi {
   const found = desktopBridge()
   if (found === null) throw new Error('Git is available in the desktop app.')
   return found

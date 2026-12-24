@@ -1,14 +1,14 @@
 import { type MiddlewareHandler } from 'hono'
 
-const DEFAULT_WEB_ORIGINS = ['https://adamant-alpha.vercel.app']
+const DEFAULT_WEB_ORIGINS: readonly string[] = []
 
 /**
- * Origins allowed to call the API from a browser (the Vercel web UI). Electron never needs
- * CORS: its main process is not a browser. Extra origins come from `ADAMANT_WEB_ORIGINS`
+ * Origins allowed to call the API from a browser (a hosted web UI). Electron never needs
+ * CORS: its main process is not a browser. Extra origins come from `SANJEEVANI_WEB_ORIGINS`
  * (comma-separated).
  */
 export function webCorsOrigins(env: NodeJS.ProcessEnv = process.env): ReadonlySet<string> {
-  const extra = (env.ADAMANT_WEB_ORIGINS ?? '')
+  const extra = (env.SANJEEVANI_WEB_ORIGINS ?? '')
     .split(',')
     .map((part) => part.trim())
     .filter(Boolean)

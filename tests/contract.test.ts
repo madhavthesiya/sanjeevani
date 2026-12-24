@@ -9,7 +9,7 @@ import {
   RunKindSchema,
   RunStatusSchema,
   RunSummarySchema,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { runs } from '../server/db/schema/runs.ts'
 
 /** The quoted values of a `col in ('a','b')` check, as drizzle renders it. */
@@ -31,7 +31,7 @@ const run = {
   id: 'run-1',
   repositoryId: 'repo-1',
   sourceSha: 'abc123',
-  targetBranch: 'adamant/run-1',
+  targetBranch: 'sanjeevani/run-1',
   status: 'running',
   kind: 'ci',
   version: 2,
@@ -48,7 +48,7 @@ const auditEvent = {
   createdAt: '2026-09-29T10:01:00.000Z',
 } as const
 
-describe('@adamant/contract', () => {
+describe('@sanjeevani/contract', () => {
   // toRunSummary parses every row through RunStatusSchema, so a status the
   // database accepts but the contract does not turns GET /runs into a 500.
   it('lists exactly the run statuses the runs table accepts', () => {

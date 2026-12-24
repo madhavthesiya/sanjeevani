@@ -8,7 +8,7 @@ the host derives the direct connection URL from the pooler hostname. Set
 
 ```bash
 pnpm install
-pnpm --filter @adamant/server db:migrate
+pnpm --filter @sanjeevani/server db:migrate
 pnpm dev
 ```
 
@@ -25,9 +25,9 @@ The Hono API and Graphile worker run as independent services. Set the database
 connection as above, then run:
 
 ```bash
-pnpm --filter @adamant/server db:migrate
-pnpm --filter @adamant/server dev
-pnpm --filter @adamant/server dev:worker
+pnpm --filter @sanjeevani/server db:migrate
+pnpm --filter @sanjeevani/server dev
+pnpm --filter @sanjeevani/server dev:worker
 ```
 
 The CI healer's original Docker validation adapter remains optional and requires a

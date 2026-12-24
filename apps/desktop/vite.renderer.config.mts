@@ -4,7 +4,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-const DEFAULT_API = 'https://srv2150203.hstgr.cloud'
+const DEFAULT_API = 'http://localhost:8787'
 const WEB_HOST_PORTS = [47821, 47822, 47823, 47824, 47825]
 
 function webCspPlugin(apiOrigin: string): Plugin {
@@ -22,7 +22,7 @@ function webCspPlugin(apiOrigin: string): Plugin {
   ].join('; ')
 
   return {
-    name: 'adamant-web-csp',
+    name: 'sanjeevani-web-csp',
     transformIndexHtml(html) {
       return html.replace(/content="default-src[^"]*"/, `content="${csp}"`)
     },
@@ -31,7 +31,7 @@ function webCspPlugin(apiOrigin: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const isWeb = mode === 'web'
-  const apiOrigin = process.env.VITE_ADAMANT_API_URL?.replace(/\/$/, '') || DEFAULT_API
+  const apiOrigin = process.env.VITE_SANJEEVANI_API_URL?.replace(/\/$/, '') || DEFAULT_API
 
   return {
     root: fileURLToPath(new URL('.', import.meta.url)),
@@ -50,23 +50,23 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       alias: {
-        '@adamant/desktop-contract': fileURLToPath(
+        '@sanjeevani/desktop-contract': fileURLToPath(
           new URL('../../packages/desktop-contract/src/index.ts', import.meta.url),
         ),
-        '@adamant/contract/errors': fileURLToPath(
+        '@sanjeevani/contract/errors': fileURLToPath(
           new URL('../../packages/contract/src/errors.ts', import.meta.url),
         ),
-        '@adamant/contract/providers': fileURLToPath(
+        '@sanjeevani/contract/providers': fileURLToPath(
           new URL('../../packages/contract/src/providers.ts', import.meta.url),
         ),
-        '@adamant/contract': fileURLToPath(
+        '@sanjeevani/contract': fileURLToPath(
           new URL('../../packages/contract/src/index.ts', import.meta.url),
         ),
         '@': fileURLToPath(new URL('src/renderer', import.meta.url)),
       },
     },
     define: {
-      'import.meta.env.VITE_ADAMANT_API_URL': JSON.stringify(apiOrigin),
+      'import.meta.env.VITE_SANJEEVANI_API_URL': JSON.stringify(apiOrigin),
     },
     server: {
       port: 5273,

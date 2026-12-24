@@ -1,4 +1,4 @@
-import { type DiffScope } from '@adamant/desktop-contract'
+import { type DiffScope } from '@sanjeevani/desktop-contract'
 
 /** Keys for the workspace view's reads of a folder. Every one starts with the folder's path. */
 export const filesQueryKeys = {

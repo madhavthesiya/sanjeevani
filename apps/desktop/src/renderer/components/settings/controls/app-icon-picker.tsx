@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { DEFAULT_APP_ICON } from '@adamant/desktop-contract'
+import { DEFAULT_APP_ICON } from '@sanjeevani/desktop-contract'
 import { ChoiceTile } from '@/components/ui/choice-tile'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { useAppIconQuery, useAppIconSetMutation } from '@/hooks/api/use-app-icon'

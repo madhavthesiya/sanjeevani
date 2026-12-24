@@ -18,9 +18,9 @@ if (connectionString) {
 const app = createServerApp()
 
 const server = serve({ fetch: app.fetch, port }, (info) => {
-  console.log(`@adamant/api listening on http://localhost:${info.port}`)
+  console.log(`@sanjeevani/api listening on http://localhost:${info.port}`)
 })
 
 // `pnpm dev` shortens this: an open activity stream otherwise holds every restart for the default.
-const shutdownTimeoutMs = Number(process.env.ADAMANT_API_SHUTDOWN_TIMEOUT_MS)
+const shutdownTimeoutMs = Number(process.env.SANJEEVANI_API_SHUTDOWN_TIMEOUT_MS)
 installShutdownHandlers(server, shutdownTimeoutMs > 0 ? { timeoutMs: shutdownTimeoutMs } : {})

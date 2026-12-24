@@ -1,13 +1,13 @@
 # Third-party notices
 
-The Adamant desktop renderer includes code and assets from the projects below. Each ported file
+The Sanjeevani desktop renderer includes code and assets from the projects below. Each ported file
 starts with a line naming the file it came from.
 
 ## Traycer
 
 Source: Traycer's `clients/gui-app` and `clients/desktop` (the stylesheet, theme presets and
 pipeline, UI primitives, window chrome, tab strip, command palette, keybindings, settings shell
-and sign-in page), adapted for Adamant.
+and sign-in page), adapted for Sanjeevani.
 
 ```
 MIT License

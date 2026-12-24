@@ -10,7 +10,7 @@ import {
   type MenuItemConstructorOptions,
   type WebContents,
 } from 'electron'
-import { IpcChannel, type TrayCommand, type TrayState } from '@adamant/desktop-contract'
+import { IpcChannel, type TrayCommand, type TrayState } from '@sanjeevani/desktop-contract'
 import { logFilePath } from './log-file'
 import {
   EMPTY_TRAY_STATE,

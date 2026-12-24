@@ -12,7 +12,7 @@ import {
   type RunControlBody,
   type RunListQuery,
   type RunStatus,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { createSingleFlight } from '../services/singleFlight.ts'
 import { readHealCatalog } from '../../agent/heal-models.ts'
 import { type ProviderLimitStore } from '../../agent/providers/limits.ts'
@@ -131,7 +131,7 @@ export function createRunsRoute(
     // These keys mark a run as a conflict or vulnerability repair, which only the server queues
     // with the repair it needs. Here one became a `conflict` run that was really a plain heal.
     if (RESERVED_KEY_PREFIXES.some((prefix) => key.startsWith(prefix))) {
-      return c.json({ error: 'That Idempotency-Key prefix is reserved for Adamant.' }, 400)
+      return c.json({ error: 'That Idempotency-Key prefix is reserved for Sanjeevani.' }, 400)
     }
     const modelSettings = HealModelSettingsSchema.safeParse(body?.modelSettings ?? {})
     if (!modelSettings.success)

@@ -8,7 +8,7 @@ import { parseStatusPorcelain } from '../../apps/desktop/src/main/workspace-file
 import { stashChanges, undoPaths } from '../../apps/desktop/src/main/workspace-undo.mts'
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'adamant-undo-'))
+  const root = mkdtempSync(join(tmpdir(), 'sanjeevani-undo-'))
   const git = (args: readonly string[], input?: string): string =>
     execFileSync('git', [...args], { cwd: root, encoding: 'utf8', input, windowsHide: true })
   git(['init', '--quiet'])
@@ -48,7 +48,7 @@ describe('Undo all changes', () => {
       writeFileSync(join(root, '-staged.txt'), 'edited new\n')
       writeFileSync(join(root, 'ignored.txt'), 'keep\n')
       const before = status()
-      await stashChanges(undoPaths(before), before, 'Adamant Undo all test', run)
+      await stashChanges(undoPaths(before), before, 'Sanjeevani Undo all test', run)
       assert.equal(git(['status', '--porcelain=v1', '-uall']), '')
       assert.equal(readFileSync(join(root, 'edit.txt'), 'utf8'), 'base\n')
       assert.equal(readFileSync(join(root, 'delete.txt'), 'utf8'), 'delete base\n')
@@ -57,7 +57,7 @@ describe('Undo all changes', () => {
       assert.equal(existsSync(join(root, 'new [file].txt')), false)
       assert.equal(existsSync(join(root, '-staged.txt')), false)
       assert.equal(readFileSync(join(root, 'ignored.txt'), 'utf8'), 'keep\n')
-      assert.match(git(['stash', 'list']), /Adamant Undo all test/)
+      assert.match(git(['stash', 'list']), /Sanjeevani Undo all test/)
       git(['stash', 'apply', '--index', 'stash@{0}'])
       assert.equal(readFileSync(join(root, 'edit.txt'), 'utf8'), 'unstaged\n')
       assert.equal(git(['show', ':edit.txt']), 'staged\n')

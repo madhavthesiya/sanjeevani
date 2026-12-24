@@ -152,8 +152,8 @@ describe('pull request detail', () => {
     )
   })
 
-  it('does not offer to merge Adamant’s own fix branches', async () => {
-    const { run } = fakeGh({ pull: { headRefName: 'adamant/123' } })
+  it('does not offer to merge Sanjeevani’s own fix branches', async () => {
+    const { run } = fakeGh({ pull: { headRefName: 'sanjeevani/123' } })
     const pr = await loadPullRequestDetail('acme', 'repo', 7, run)
     assert.equal(pr.canMerge, false)
     assert.match(pr.mergeBlockedReason ?? '', /heal review/)
@@ -195,8 +195,8 @@ describe('merging', () => {
     await assert.rejects(mergePullRequest('acme', 'repo', 7, 'rebase', head, run), /merge method/)
   })
 
-  it('refuses Adamant’s own fix branches, read from GitHub rather than trusted', async () => {
-    const { run, calls } = fakeGh({ pull: { headRefName: 'adamant/run-1' } })
+  it('refuses Sanjeevani’s own fix branches, read from GitHub rather than trusted', async () => {
+    const { run, calls } = fakeGh({ pull: { headRefName: 'sanjeevani/run-1' } })
     await assert.rejects(mergePullRequest('acme', 'repo', 7, 'squash', head, run), /heal review/)
     assert.ok(!calls.some((args) => args[1] === 'merge'))
   })

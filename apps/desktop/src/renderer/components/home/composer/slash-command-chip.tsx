@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Sparkles, SquareTerminal, X } from 'lucide-react'
-import { type SlashCommand } from '@adamant/desktop-contract'
+import { type SlashCommand } from '@sanjeevani/desktop-contract'
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper'
 import { cn } from '@/lib/utils'
 

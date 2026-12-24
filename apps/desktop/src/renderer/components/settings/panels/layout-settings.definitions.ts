@@ -93,7 +93,7 @@ export const LAYOUT = defineSettingsSection('layout', {
     search: { anchor: 'layout-resources' },
     label: 'Resources and API',
     description:
-      'The app’s own CPU and memory, and whether the Adamant API is answering, with the panels that open from them.',
+      'The app’s own CPU and memory, and whether the Sanjeevani API is answering, with the panels that open from them.',
     breadcrumb: 'Status readings',
     availableWhen: alwaysAvailable,
     keywords: ['cpu', 'memory', 'ram', 'resource monitor', 'api status', 'latency'],
@@ -132,7 +132,7 @@ export const LAYOUT = defineSettingsSection('layout', {
     search: { anchor: 'layout-reset-layout' },
     label: 'Reset layout',
     description:
-      'Puts the tabs, the Home tab and both readings back where Adamant ships them. Which providers the status bar lists is not changed.',
+      'Puts the tabs, the Home tab and both readings back where Sanjeevani ships them. Which providers the status bar lists is not changed.',
     availableWhen: alwaysAvailable,
     keywords: ['reset layout', 'default layout', 'restore defaults'],
   },

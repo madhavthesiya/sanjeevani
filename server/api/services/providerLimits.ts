@@ -1,4 +1,4 @@
-import { HealProviderSchema, type HealProvider } from '@adamant/contract'
+import { HealProviderSchema, type HealProvider } from '@sanjeevani/contract'
 import { gt, sql } from 'drizzle-orm'
 import { redactText } from '../../agent/recorder.ts'
 import { type ProviderLimitStore } from '../../agent/providers/limits.ts'

@@ -1,4 +1,4 @@
-import { publicMessage, scrubEndpoints } from '@adamant/contract'
+import { publicMessage, scrubEndpoints } from '@sanjeevani/contract'
 
 const NETWORK_CODES = new Set([
   'ECONNREFUSED',
@@ -52,7 +52,7 @@ function field(value: unknown, key: string): unknown {
 /** What GitHub refusing a request means for the heal, by status; never the route it called. */
 function githubReason(status: number): string {
   if (status === 401 || status === 403)
-    return 'GitHub refused access. Check that the Adamant GitHub App can still reach this repository.'
+    return 'GitHub refused access. Check that the Sanjeevani GitHub App can still reach this repository.'
   if (status === 404)
     return 'GitHub could not find something this heal needed: the repository, its checks or the pull request.'
   if (status === 409 || status === 422)
@@ -79,7 +79,7 @@ export function publicRunReason(error: unknown): string {
     /^[0-9A-Z]{5}$/.test(code) &&
     field(error, 'severity') !== undefined
   )
-    return "Adamant's database was unavailable. The heal will try again."
+    return "Sanjeevani's database was unavailable. The heal will try again."
   if (typeof code === 'string' && NETWORK_CODES.has(code))
     return 'A service this heal needs could not be reached. The heal will try again.'
   if (error instanceof TypeError && error.message === 'fetch failed')

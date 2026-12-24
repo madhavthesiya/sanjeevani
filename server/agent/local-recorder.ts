@@ -1,4 +1,4 @@
-import { LOCAL_RUNNER_EVENT_TYPES } from '@adamant/contract'
+import { LOCAL_RUNNER_EVENT_TYPES } from '@sanjeevani/contract'
 import {
   type PatchAttemptRecord,
   type PrPublicationRecord,

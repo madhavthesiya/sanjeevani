@@ -109,7 +109,7 @@ describe('E7 US-04 — Validation Interruption', () => {
 
     // SecureGitClient strictly refuses publication when no persisted sandbox verdict exists
     const gateway = new SecureGitClient(git, 'run-val-interrupt', recorder)
-    await assert.rejects(() => gateway.push('adamant/run-val-interrupt'), ToolDeniedError)
+    await assert.rejects(() => gateway.push('sanjeevani/run-val-interrupt'), ToolDeniedError)
   })
 
   it('does not treat partial/timed-out sandbox results as passing and recovers deterministically when retried', async () => {

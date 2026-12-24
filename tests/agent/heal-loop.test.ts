@@ -140,7 +140,7 @@ describe('autonomous heal loop', () => {
       'openPr',
       'mergePr',
     ])
-    assert.deepEqual(log.branches, ['adamant/run-77'])
+    assert.deepEqual(log.branches, ['sanjeevani/run-77'])
     assert.deepEqual(log.prBase, ['main'], 'a PR bases on a branch, never on the failing SHA')
     assert.deepEqual(log.merged, [77])
     assert.deepEqual(log.mergedHeads, [PUSHED_SHA], 'the merge is pinned to the pushed commit')

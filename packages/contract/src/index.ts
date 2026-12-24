@@ -368,9 +368,9 @@ const cliLoginId = z.string().min(1).max(200)
 export const CLI_LOGIN_CODE_ALPHABET = 'BCDFGHJKLMNPQRSTVWXZ'
 
 /**
- * The code Adamant shows. The browser asks for it and accepts the sign-in only
+ * The code Sanjeevani shows. The browser asks for it and accepts the sign-in only
  * when the pasted code matches. A link sent to someone else accepts no code
- * their own Adamant is showing.
+ * their own Sanjeevani is showing.
  */
 export const CliLoginCodeSchema = z
   .string()

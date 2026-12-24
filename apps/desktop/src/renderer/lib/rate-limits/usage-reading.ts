@@ -5,7 +5,7 @@ import {
   type ProviderUsage,
   type ProviderUsageState,
   type ProviderUsageWindow,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { countNoun, formatTokens } from '@/lib/rate-limits/format-tokens'
 import { windowPercentText } from '@/lib/rate-limits/status-bar-window-text'
 import {

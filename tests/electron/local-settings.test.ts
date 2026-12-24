@@ -9,7 +9,7 @@ import {
   withStoreValue,
 } from '../../apps/desktop/src/main/local-settings.mts'
 
-const KEYS = ['adamant:settings', 'adamant:tabs']
+const KEYS = ['sanjeevani:settings', 'sanjeevani:tabs']
 const MAX = 32
 
 describe('local settings document', () => {
@@ -23,24 +23,26 @@ describe('local settings document', () => {
     const raw = JSON.stringify({
       version: 1,
       stores: {
-        'adamant:settings': '{"a":1}',
-        'adamant:tabs': 'x'.repeat(MAX + 1),
+        'sanjeevani:settings': '{"a":1}',
+        'sanjeevani:tabs': 'x'.repeat(MAX + 1),
         'someone-elses-key': 'nope',
-        'adamant:theme-library': 5,
+        'sanjeevani:theme-library': 5,
       },
       chrome: null,
     })
-    assert.deepEqual(parseLocalSettings(raw, KEYS, MAX).stores, { 'adamant:settings': '{"a":1}' })
+    assert.deepEqual(parseLocalSettings(raw, KEYS, MAX).stores, {
+      'sanjeevani:settings': '{"a":1}',
+    })
   })
 
   it('drops window colours that do not check out, without losing the stores', () => {
     const raw = JSON.stringify({
-      stores: { 'adamant:settings': 'ok' },
+      stores: { 'sanjeevani:settings': 'ok' },
       chrome: { color: 'url(javascript:1)', symbolColor: '#fff', themeSource: 'dark' },
     })
     const parsed = parseLocalSettings(raw, KEYS, MAX)
     assert.equal(parsed.chrome, null)
-    assert.deepEqual(parsed.stores, { 'adamant:settings': 'ok' })
+    assert.deepEqual(parsed.stores, { 'sanjeevani:settings': 'ok' })
   })
 
   it('reads back saved window colours', () => {
@@ -50,22 +52,24 @@ describe('local settings document', () => {
   })
 
   it('sets and removes one store without touching the others', () => {
-    const one = withStoreValue(EMPTY_LOCAL_SETTINGS, 'adamant:settings', 'a')
-    const two = withStoreValue(one, 'adamant:tabs', 'b')
-    assert.deepEqual(two.stores, { 'adamant:settings': 'a', 'adamant:tabs': 'b' })
-    assert.deepEqual(withStoreValue(two, 'adamant:settings', null).stores, { 'adamant:tabs': 'b' })
+    const one = withStoreValue(EMPTY_LOCAL_SETTINGS, 'sanjeevani:settings', 'a')
+    const two = withStoreValue(one, 'sanjeevani:tabs', 'b')
+    assert.deepEqual(two.stores, { 'sanjeevani:settings': 'a', 'sanjeevani:tabs': 'b' })
+    assert.deepEqual(withStoreValue(two, 'sanjeevani:settings', null).stores, {
+      'sanjeevani:tabs': 'b',
+    })
     assert.deepEqual(EMPTY_LOCAL_SETTINGS.stores, {}, 'the shared empty document is not mutated')
   })
 })
 
 describe('app:set-local-settings arguments', () => {
   it('accepts a known key with text or null', () => {
-    assert.deepEqual(localSettingEntry('adamant:tabs', 'v', KEYS, MAX), {
-      key: 'adamant:tabs',
+    assert.deepEqual(localSettingEntry('sanjeevani:tabs', 'v', KEYS, MAX), {
+      key: 'sanjeevani:tabs',
       value: 'v',
     })
-    assert.deepEqual(localSettingEntry('adamant:tabs', null, KEYS, MAX), {
-      key: 'adamant:tabs',
+    assert.deepEqual(localSettingEntry('sanjeevani:tabs', null, KEYS, MAX), {
+      key: 'sanjeevani:tabs',
       value: null,
     })
   })
@@ -74,11 +78,11 @@ describe('app:set-local-settings arguments', () => {
     assert.throws(() => localSettingEntry('__proto__', 'v', KEYS, MAX), /Unknown/)
     assert.throws(() => localSettingEntry(7, 'v', KEYS, MAX), /Unknown/)
     assert.throws(
-      () => localSettingEntry('adamant:tabs', { a: 1 }, KEYS, MAX),
+      () => localSettingEntry('sanjeevani:tabs', { a: 1 }, KEYS, MAX),
       /too large or not text/,
     )
     assert.throws(
-      () => localSettingEntry('adamant:tabs', 'x'.repeat(MAX + 1), KEYS, MAX),
+      () => localSettingEntry('sanjeevani:tabs', 'x'.repeat(MAX + 1), KEYS, MAX),
       /too large or not text/,
     )
   })

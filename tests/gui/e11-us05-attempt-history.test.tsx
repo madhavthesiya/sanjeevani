@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { HealSandboxPane } from '@/components/heals/panes/sandbox-pane'
 import { buildReviewPacket } from '@/lib/heals/review-packet'
 import { renderWithProviders } from './test-utils'
@@ -12,7 +12,7 @@ describe('GUI: E11 US-05 Candidate Attempt History Presentation', () => {
         id: 'run-attempts-1',
         repositoryId: 'repo-1',
         sourceSha: 'deadbeef1234',
-        targetBranch: 'adamant/run-attempts-1',
+        targetBranch: 'sanjeevani/run-attempts-1',
         status: 'awaiting_hitl',
         kind: 'ci',
         version: 4,
@@ -66,7 +66,7 @@ describe('GUI: E11 US-05 Candidate Attempt History Presentation', () => {
       latestPatch: null,
     }
 
-    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'adamant' })
+    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'sanjeevani' })
     renderWithProviders(
       <HealSandboxPane
         results={detail.sandboxResults}

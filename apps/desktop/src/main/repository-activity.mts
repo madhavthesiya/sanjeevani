@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process'
 import { z } from 'zod'
-import { type RepositoryActivity } from '@adamant/desktop-contract'
+import { type RepositoryActivity } from '@sanjeevani/desktop-contract'
 import { redactText } from '../../../../server/shared/redact.ts'
 
 const Check = z.object({

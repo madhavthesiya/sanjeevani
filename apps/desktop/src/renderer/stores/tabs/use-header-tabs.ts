@@ -155,7 +155,7 @@ export function useHeaderStripItem(itemId: string): HeaderStripItem | null {
   }, [item, sources])
 }
 
-/** Adamant's tabs draw as their kind ships; there is no account tab appearance to fold in. */
+/** Sanjeevani's tabs draw as their kind ships; there is no account tab appearance to fold in. */
 export function useAppearanceHeaderStripItem(itemId: string): HeaderStripItem | null {
   return useHeaderStripItem(itemId)
 }

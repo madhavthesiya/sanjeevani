@@ -129,7 +129,7 @@ describe('Stage 1 — Patched Workspace Oracle & Evidence Formatter', () => {
 
   describe('runPatchedWorkspaceOracle execution & safety', () => {
     async function createTestWorkspace(): Promise<{ dir: string; cleanup: () => Promise<void> }> {
-      const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-oracle-test-'))
+      const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-oracle-test-'))
       await fs.writeFile(
         path.join(dir, 'package.json'),
         JSON.stringify({ name: 'test-app', scripts: { start: 'node server.js' } }),
@@ -461,7 +461,7 @@ describe('Stage 1 — Patched Workspace Oracle & Evidence Formatter', () => {
         reason: 'INFRA_FAILURE' as const,
         stdout: '',
         stderr:
-          'docker: Error response from daemon: cannot join network namespace of a non running container: container adamant-app is exited.',
+          'docker: Error response from daemon: cannot join network namespace of a non running container: container sanjeevani-app is exited.',
         exitCode: 125,
         timedOut: false,
         durationMs: 10,
@@ -1202,7 +1202,7 @@ describe('Stage 1 — Patched Workspace Oracle & Evidence Formatter', () => {
 
   describe('AUDIT-P3-01 — Fail-Closed Oracle Probe Classification Regression Suite', () => {
     async function createTestWorkspace(): Promise<{ dir: string; cleanup: () => Promise<void> }> {
-      const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-audit-test-'))
+      const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-audit-test-'))
       await fs.writeFile(
         path.join(dir, 'package.json'),
         JSON.stringify({ name: 'test-app', scripts: { start: 'node server.js' } }),
@@ -1252,7 +1252,7 @@ describe('Stage 1 — Patched Workspace Oracle & Evidence Formatter', () => {
         },
         {
           canaryFileName: 'proof-test.txt',
-          canaryRelativePayload: '../../adamant-canary/proof-test.txt',
+          canaryRelativePayload: '../../sanjeevani-canary/proof-test.txt',
           legitimateResource: 'index.html',
           canaryToken: 'canary-secret-123',
         },

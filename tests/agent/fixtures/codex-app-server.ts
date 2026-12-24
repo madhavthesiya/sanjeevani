@@ -8,7 +8,7 @@ const Request = z.object({
   result: z.unknown().optional(),
   error: z.unknown().optional(),
 })
-const mode = process.env.ADAMANT_CODEX_FIXTURE_MODE ?? 'normal'
+const mode = process.env.SANJEEVANI_CODEX_FIXTURE_MODE ?? 'normal'
 const send = (value: unknown) => process.stdout.write(`${JSON.stringify(value)}\n`)
 let turn = 0
 let pendingApproval: string | undefined

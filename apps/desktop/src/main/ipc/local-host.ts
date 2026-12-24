@@ -1,6 +1,6 @@
 import { BrowserWindow, dialog } from 'electron'
 import { handle } from './handle'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import { HostRequest } from '../../../../../server/orchestrator/contract.ts'
 import { type LocalHostClient } from '../local-host-client'
 import {
@@ -27,7 +27,7 @@ export function registerLocalHostIpc(host: Pick<LocalHostClient, 'request'>): vo
   handle(IpcChannel.ChooseRepository, async () => {
     const result = await dialog.showOpenDialog({
       properties: ['openDirectory'],
-      title: 'Choose a repository for Adamant',
+      title: 'Choose a repository for Sanjeevani',
     })
     const directory = result.filePaths[0]
     if (result.canceled || !directory) return null

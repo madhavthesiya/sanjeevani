@@ -1,4 +1,4 @@
-import { HealModelIdSchema, PROVIDER_DEFINITIONS, type HealModelOption } from '@adamant/contract'
+import { HealModelIdSchema, PROVIDER_DEFINITIONS, type HealModelOption } from '@sanjeevani/contract'
 import { type ModelContext, type ProviderAdapter } from '../adapter.ts'
 import {
   cliEnvironmentFor,

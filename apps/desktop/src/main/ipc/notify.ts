@@ -1,6 +1,6 @@
 import { BrowserWindow, ipcMain, Notification, shell, type WebContents } from 'electron'
 import { handle } from './handle'
-import { IpcChannel, type NotificationActivation } from '@adamant/desktop-contract'
+import { IpcChannel, type NotificationActivation } from '@sanjeevani/desktop-contract'
 import { admitNotification, notificationSettingsUrl, parseDesktopNotification } from '../notify.mjs'
 import { createMainWindow } from '../window'
 

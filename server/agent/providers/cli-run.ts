@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { type HealEffort, type HealProvider } from '@adamant/contract'
+import { type HealEffort, type HealProvider } from '@sanjeevani/contract'
 import {
   clearAttachments,
   placeAttachments,
@@ -116,7 +116,7 @@ export async function runProviderCli(run: CliRun): Promise<CliRunResult> {
     await writeFile(file.path, file.content)
   }
   const attached = run.attachments === undefined ? 0 : await placeAttachments(run.attachments, cwd)
-  const scratch = await mkdtemp(join(tmpdir(), 'adamant-cli-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'sanjeevani-cli-'))
   const lastMessageFile = join(scratch, 'last-message.txt')
   let sessionId: string | null = null
   let usage: CliUsage | null = null

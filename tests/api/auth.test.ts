@@ -103,7 +103,7 @@ describe('session authentication', () => {
     )
 
     const response = await app.request('/', {
-      headers: { Cookie: 'adamant_session=cookie-token' },
+      headers: { Cookie: 'sanjeevani_session=cookie-token' },
     })
 
     assert.equal(response.status, 200)
@@ -127,7 +127,7 @@ describe('session authentication', () => {
     } satisfies RunApiStore
     const app = createRunsRoute(store, createAuthMiddleware())
 
-    const response = await app.request('/', { headers: { ADAMANT_SESSION: 'seed-token' } })
+    const response = await app.request('/', { headers: { SANJEEVANI_SESSION: 'seed-token' } })
     assert.equal(response.status, 500)
     assert.deepEqual(await response.json(), { error: 'Server misconfiguration' })
   })
@@ -278,7 +278,7 @@ describe('OAuth routes', () => {
 
     assert.equal(response.status, 302)
     assert.equal(state, storedState)
-    assert.match(cookie ?? '', new RegExp(`adamant_oauth_github_state=${state}`))
+    assert.match(cookie ?? '', new RegExp(`sanjeevani_oauth_github_state=${state}`))
     assert.match(cookie ?? '', /HttpOnly/i)
     assert.match(cookie ?? '', /Secure/i)
     assert.match(cookie ?? '', /SameSite=Lax/i)
@@ -317,7 +317,7 @@ describe('OAuth routes', () => {
 
     const missingCookie = await app.request('/github/callback?code=code&state=state')
     const mismatchedCookie = await app.request('/github/callback?code=code&state=state', {
-      headers: { Cookie: 'adamant_oauth_github_state=another-state' },
+      headers: { Cookie: 'sanjeevani_oauth_github_state=another-state' },
     })
 
     assert.equal(missingCookie.status, 400)
@@ -354,7 +354,7 @@ describe('OAuth routes', () => {
     )
 
     const response = await app.request('/github/callback?code=code&state=state', {
-      headers: { Cookie: 'adamant_oauth_github_state=state' },
+      headers: { Cookie: 'sanjeevani_oauth_github_state=state' },
     })
     assert.ok(requestSignal instanceof AbortSignal)
     // The provider is upstream: its failure is a bad gateway, not this server's bug.
@@ -414,7 +414,7 @@ describe('OAuth routes', () => {
     )
 
     const response = await app.request('/github/callback?code=code&state=state', {
-      headers: { Cookie: 'adamant_oauth_github_state=state' },
+      headers: { Cookie: 'sanjeevani_oauth_github_state=state' },
     })
     const cookie = response.headers.get('set-cookie')
     const body = await response.text()
@@ -422,7 +422,7 @@ describe('OAuth routes', () => {
     assert.equal(response.status, 200)
     assert.equal(response.headers.get('cache-control'), 'no-store')
     assert.deepEqual(JSON.parse(body), { authenticated: true })
-    assert.match(cookie ?? '', /adamant_session=/)
+    assert.match(cookie ?? '', /sanjeevani_session=/)
     assert.match(cookie ?? '', /HttpOnly/i)
     assert.match(cookie ?? '', /Secure/i)
     assert.match(cookie ?? '', /SameSite=Lax/i)
@@ -508,7 +508,7 @@ describe('CLI GitHub login', () => {
     assert.equal(decided.headers.get('cache-control'), 'no-store')
     // The terminal's session is not copied into the browser's cookie jar.
     for (const response of [callback, decided]) {
-      assert.equal(cookieValue(response, 'adamant_session'), undefined)
+      assert.equal(cookieValue(response, 'sanjeevani_session'), undefined)
     }
 
     const ready = await poll(startBody.pollSecret)
@@ -557,7 +557,7 @@ describe('session credentials', () => {
     it(`refuses ${JSON.stringify(header)} and does not fall back to the cookie`, async () => {
       const { app, asked } = guarded({ valid: alice })
       const response = await app.request('/', {
-        headers: { Authorization: header, Cookie: 'adamant_session=valid' },
+        headers: { Authorization: header, Cookie: 'sanjeevani_session=valid' },
       })
 
       assert.equal(response.status, 401)
@@ -582,7 +582,7 @@ describe('session credentials', () => {
       assert.equal((await app.request('/', { headers: { Authorization: header } })).status, 401)
     }
     const withCookie = await app.request('/', {
-      headers: { Authorization: 'Basic dmFsaWQ6', Cookie: 'adamant_session=valid' },
+      headers: { Authorization: 'Basic dmFsaWQ6', Cookie: 'sanjeevani_session=valid' },
     })
     assert.equal(withCookie.status, 200)
     assert.deepEqual(asked, ['valid'])
@@ -596,7 +596,7 @@ describe('session credentials', () => {
       const response = await app.request('/', { headers: { Authorization: `Bearer ${token}` } })
       assert.equal(response.status, 401)
     }
-    assert.equal((await app.request('/', { headers: { ADAMANT_SESSION: 'a b' } })).status, 401)
+    assert.equal((await app.request('/', { headers: { SANJEEVANI_SESSION: 'a b' } })).status, 401)
     assert.deepEqual(asked, [])
   })
 
@@ -604,26 +604,26 @@ describe('session credentials', () => {
     const { app } = guarded({ alice: alice, bob: bob })
 
     const headerWins = await app.request('/', {
-      headers: { Authorization: 'Bearer bob', Cookie: 'adamant_session=alice' },
+      headers: { Authorization: 'Bearer bob', Cookie: 'sanjeevani_session=alice' },
     })
     assert.deepEqual(await headerWins.json(), bob)
 
     // A stolen-cookie browser that also sends a wrong token gets nothing.
     const wrongHeader = await app.request('/', {
-      headers: { Authorization: 'Bearer unknown', Cookie: 'adamant_session=alice' },
+      headers: { Authorization: 'Bearer unknown', Cookie: 'sanjeevani_session=alice' },
     })
     assert.equal(wrongHeader.status, 401)
 
     const sessionHeaderWins = await app.request('/', {
-      headers: { ADAMANT_SESSION: 'alice', Authorization: 'Bearer bob' },
+      headers: { SANJEEVANI_SESSION: 'alice', Authorization: 'Bearer bob' },
     })
     assert.deepEqual(await sessionHeaderWins.json(), alice)
   })
 
-  it('treats an empty ADAMANT_SESSION as absent rather than masking the Bearer token', async () => {
+  it('treats an empty SANJEEVANI_SESSION as absent rather than masking the Bearer token', async () => {
     const { app } = guarded({ valid: alice })
     const response = await app.request('/', {
-      headers: { ADAMANT_SESSION: '', Authorization: 'Bearer valid' },
+      headers: { SANJEEVANI_SESSION: '', Authorization: 'Bearer valid' },
     })
 
     assert.equal(response.status, 200)
@@ -860,13 +860,13 @@ describe('logout', () => {
       method: 'POST',
       headers: { Authorization: `Bearer ${mine.token}` },
     })
-    assert.equal(cookieValue(bearer, 'adamant_session'), undefined)
+    assert.equal(cookieValue(bearer, 'sanjeevani_session'), undefined)
 
     const browser = await app.request('/logout', {
       method: 'POST',
-      headers: { Cookie: `adamant_session=${mine.token}` },
+      headers: { Cookie: `sanjeevani_session=${mine.token}` },
     })
-    const cleared = browser.headers.getSetCookie().find((c) => c.startsWith('adamant_session='))
+    const cleared = browser.headers.getSetCookie().find((c) => c.startsWith('sanjeevani_session='))
     assert.match(cleared ?? '', /Max-Age=0/i)
     assert.match(cleared ?? '', /Path=\//)
     assert.equal((await me(mine.token)).status, 401)

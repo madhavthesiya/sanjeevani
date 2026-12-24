@@ -1,4 +1,4 @@
-import { type PullRequestDetail } from '@adamant/desktop-contract'
+import { type PullRequestDetail } from '@sanjeevani/desktop-contract'
 
 export interface TimelineCommit {
   readonly sha: string

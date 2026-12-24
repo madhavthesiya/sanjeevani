@@ -29,7 +29,7 @@ import {
   type RunWorkerLease,
   type SandboxResult,
   type SandboxVerdict,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import {
   approvals,
   auditEvents,
@@ -74,7 +74,7 @@ export type CreateRunInput = {
   modelSettings?: HealModelSettings
   /** Where the heal executes. Defaults to 'worker' (Graphile Worker on VPS). */
   execution?: HealExecutionTarget
-  /** Optional caller trace/correlation identifier (`x-adamant-correlation-id`). */
+  /** Optional caller trace/correlation identifier (`x-sanjeevani-correlation-id`). */
   correlationId?: string
 }
 
@@ -707,7 +707,7 @@ export function createPostgresRunApiStore(db: Db): RunApiStore {
             repositoryId: input.repositoryId,
             createdByUserId: input.userId,
             sourceSha: input.sourceSha,
-            targetBranch: `adamant/${runId}`,
+            targetBranch: `sanjeevani/${runId}`,
             idempotencyKey: input.idempotencyKey,
             status: 'queued',
             kind: input.idempotencyKey.startsWith('conflict:') ? 'conflict' : 'ci',
@@ -744,7 +744,7 @@ export function createPostgresRunApiStore(db: Db): RunApiStore {
             )
           }
           // The webhook path records the same event. Without it a run started
-          // here never reached `adamant watch`, and `adamant run` showed an
+          // here never reached `sanjeevani watch`, and `sanjeevani run` showed an
           // empty trail until the worker wrote something.
           await tx.insert(auditEvents).values({
             runId,
@@ -1569,7 +1569,7 @@ function memorySummary(entry: MemoryEntry): RunSummary {
 /**
  * `/runs` without a database. Same contract as Postgres, so the CLI works
  * against a database-free API; the schema CRUD it replaces answered in another
- * shape and `adamant runs` failed on it. No worker claims these runs.
+ * shape and `sanjeevani runs` failed on it. No worker claims these runs.
  */
 export function createMemoryRunApiStore(
   options: {
@@ -1616,7 +1616,7 @@ export function createMemoryRunApiStore(
         id,
         repositoryId: input.repositoryId,
         sourceSha: input.sourceSha,
-        targetBranch: `adamant/${id}`,
+        targetBranch: `sanjeevani/${id}`,
         status: 'queued',
         kind: input.idempotencyKey.startsWith('conflict:') ? 'conflict' : 'ci',
         version: 1,

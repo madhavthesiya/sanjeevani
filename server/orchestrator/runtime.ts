@@ -21,7 +21,7 @@ export function isRetryable(error: unknown, signal: AbortSignal): boolean {
   return !/stopped making progress|did not finish in time|timed out/i.test(message)
 }
 
-/** Durable scheduling belongs to Adamant; a harness executes one bounded task. */
+/** Durable scheduling belongs to Sanjeevani; a harness executes one bounded task. */
 export class RepositoryOrchestrator {
   private active = new Map<
     string,

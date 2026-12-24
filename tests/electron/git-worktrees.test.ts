@@ -27,14 +27,14 @@ import {
 const SHA = '1234abc1234abc1234abc1234abc1234abc1234a'
 
 it('reports a real worktree merge conflict and preserves the local edit', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'adamant-worktree-conflict-'))
+  const root = await mkdtemp(join(tmpdir(), 'sanjeevani-worktree-conflict-'))
   const checkout = join(root, 'feature checkout')
   const git = (cwd: string, ...args: string[]) =>
     execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
   try {
     git(root, 'init', '-b', 'main')
-    git(root, 'config', 'user.name', 'Adamant test')
-    git(root, 'config', 'user.email', 'adamant@example.invalid')
+    git(root, 'config', 'user.name', 'Sanjeevani test')
+    git(root, 'config', 'user.email', 'sanjeevani@example.invalid')
     await writeFile(join(root, 'conflict.txt'), 'base\n')
     git(root, 'add', 'conflict.txt')
     git(root, 'commit', '-m', 'base')
@@ -65,16 +65,16 @@ it('reports a real worktree merge conflict and preserves the local edit', async 
     await rm(root, { recursive: true, force: true })
   }
 })
-const ROOT = '/Users/a/.adamant/worktrees'
+const ROOT = '/Users/a/.sanjeevani/worktrees'
 
 const PORCELAIN = [
   'worktree /Users/a/code/app',
   `HEAD ${SHA}`,
   'branch refs/heads/main',
   '',
-  `worktree ${ROOT}/acme__app/adamant-local-brave-otter`,
+  `worktree ${ROOT}/acme__app/sanjeevani-local-brave-otter`,
   `HEAD ${SHA}`,
-  'branch refs/heads/adamant-local/brave-otter',
+  'branch refs/heads/sanjeevani-local/brave-otter',
   '',
   'worktree /Users/a/code/app-detached',
   `HEAD ${SHA}`,
@@ -146,7 +146,7 @@ describe('git worktree list --porcelain', () => {
   })
 
   it('keeps the slashes of a branch name and drops only refs/heads/', () => {
-    assert.equal(entries[1]?.branch, 'adamant-local/brave-otter')
+    assert.equal(entries[1]?.branch, 'sanjeevani-local/brave-otter')
   })
 
   it('reports a detached HEAD as no branch', () => {
@@ -196,7 +196,7 @@ describe('git worktree list --porcelain', () => {
 
 describe('branch names', () => {
   it('accepts ordinary names', () => {
-    for (const name of ['main', 'adamant-local/brave-otter', 'fix/a.b_c-1', 'v1.2.3', 'a']) {
+    for (const name of ['main', 'sanjeevani-local/brave-otter', 'fix/a.b_c-1', 'v1.2.3', 'a']) {
       assert.equal(isValidBranchName(name), true, name)
     }
   })
@@ -252,11 +252,11 @@ describe('branch names', () => {
     }
   })
 
-  it('keeps adamant/ for the heal agent, whatever the case', () => {
-    for (const name of ['adamant/run-1', 'Adamant/x', 'adamant']) {
+  it('keeps sanjeevani/ for the heal agent, whatever the case', () => {
+    for (const name of ['sanjeevani/run-1', 'Sanjeevani/x', 'sanjeevani']) {
       assert.equal(isReservedBranchName(name), true, name)
     }
-    for (const name of ['adamant-local/x', 'feat/adamant/x', 'adamantine']) {
+    for (const name of ['sanjeevani-local/x', 'feat/sanjeevani/x', 'sanjeevaniine']) {
       assert.equal(isReservedBranchName(name), false, name)
     }
   })
@@ -341,13 +341,13 @@ describe('the inside check', () => {
   })
 
   it('compares Windows paths by segment, either slash, without case', () => {
-    const root = 'C:\\Users\\A\\.adamant\\worktrees'
-    assert.equal(isPathInside(root, 'C:\\Users\\A\\.adamant\\worktrees\\acme__app\\x'), true)
-    assert.equal(isPathInside(root, 'c:/users/a/.adamant/worktrees/acme__app/x'), true)
-    assert.equal(isPathInside(root, 'C:\\Users\\A\\.adamant\\worktrees-old\\x'), false)
-    assert.equal(isPathInside(root, 'D:\\Users\\A\\.adamant\\worktrees\\x'), false)
-    assert.equal(isPathInside(root, 'C:\\Users\\A\\.adamant\\worktrees\\..\\..\\x'), false)
-    assert.equal(isPathInside(root, '/Users/A/.adamant/worktrees/x'), false)
+    const root = 'C:\\Users\\A\\.sanjeevani\\worktrees'
+    assert.equal(isPathInside(root, 'C:\\Users\\A\\.sanjeevani\\worktrees\\acme__app\\x'), true)
+    assert.equal(isPathInside(root, 'c:/users/a/.sanjeevani/worktrees/acme__app/x'), true)
+    assert.equal(isPathInside(root, 'C:\\Users\\A\\.sanjeevani\\worktrees-old\\x'), false)
+    assert.equal(isPathInside(root, 'D:\\Users\\A\\.sanjeevani\\worktrees\\x'), false)
+    assert.equal(isPathInside(root, 'C:\\Users\\A\\.sanjeevani\\worktrees\\..\\..\\x'), false)
+    assert.equal(isPathInside(root, '/Users/A/.sanjeevani/worktrees/x'), false)
   })
 
   it('does not let .. climb out of a UNC share', () => {
@@ -370,8 +370,8 @@ describe('the inside check', () => {
 describe('the managed worktree directory', () => {
   it('is <root>/<owner>__<repo>/<branch with / as ->', () => {
     assert.equal(
-      managedWorktreeDir(ROOT, { name: 'app', remote: 'acme/app' }, 'adamant-local/brave-otter'),
-      `${ROOT}/acme__app/adamant-local-brave-otter`,
+      managedWorktreeDir(ROOT, { name: 'app', remote: 'acme/app' }, 'sanjeevani-local/brave-otter'),
+      `${ROOT}/acme__app/sanjeevani-local-brave-otter`,
     )
   })
 
@@ -385,11 +385,11 @@ describe('the managed worktree directory', () => {
   it('joins with a backslash under a Windows root', () => {
     assert.equal(
       managedWorktreeDir(
-        'C:\\Users\\a\\.adamant\\worktrees',
+        'C:\\Users\\a\\.sanjeevani\\worktrees',
         { name: 'app', remote: 'acme/app' },
         'x',
       ),
-      'C:\\Users\\a\\.adamant\\worktrees\\acme__app\\x',
+      'C:\\Users\\a\\.sanjeevani\\worktrees\\acme__app\\x',
     )
   })
 

@@ -92,7 +92,7 @@ async function emit(
 }
 
 async function checkout(): Promise<string> {
-  const dir = await mkdtemp(path.join(tmpdir(), 'adamant-loop-'))
+  const dir = await mkdtemp(path.join(tmpdir(), 'sanjeevani-loop-'))
   const git = (...args: string[]) =>
     execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...args], { cwd: dir })
   git('init', '-q')
@@ -253,7 +253,7 @@ describe('the CLI runner', () => {
   })
 
   it('tells the person how to sign the CLI in when it says it is signed out', async () => {
-    const cwd = await mkdtemp(path.join(tmpdir(), 'adamant-signin-'))
+    const cwd = await mkdtemp(path.join(tmpdir(), 'sanjeevani-signin-'))
     try {
       await assert.rejects(
         runProviderCli({
@@ -282,7 +282,7 @@ describe('the CLI runner', () => {
   })
 
   it('never runs Cursor on the machine’s own login when it has no API key', async () => {
-    const cwd = await mkdtemp(path.join(tmpdir(), 'adamant-signin-'))
+    const cwd = await mkdtemp(path.join(tmpdir(), 'sanjeevani-signin-'))
     let ran = false
     try {
       await assert.rejects(
@@ -489,7 +489,7 @@ describe('the CLI heal loop', () => {
 
   it('reads the repository it is told to, not the one the checkout’s .git names', async () => {
     const repo = await checkout()
-    const elsewhere = await mkdtemp(path.join(tmpdir(), 'adamant-loop-git-'))
+    const elsewhere = await mkdtemp(path.join(tmpdir(), 'sanjeevani-loop-git-'))
     try {
       // The run's repository is kept outside the checkout; what sits at `.git` is someone else's.
       const gitDir = path.join(elsewhere, 'real.git')
@@ -529,7 +529,7 @@ describe('the CLI heal loop', () => {
 describe('the workspace CLI harness', () => {
   it('gives itself a CLI-sized budget, streams its steps and runs unsandboxed on full access', async () => {
     const repo = await checkout()
-    const root = await mkdtemp(path.join(tmpdir(), 'adamant-tasks-'))
+    const root = await mkdtemp(path.join(tmpdir(), 'sanjeevani-tasks-'))
     try {
       const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo }).toString().trim()
       const audits: { type: string; payload: Record<string, unknown> }[] = []
@@ -593,7 +593,7 @@ describe('the workspace CLI harness', () => {
       assert.match(prompt, /todo list/)
       assert.match(prompt, /stop every process you started/)
       assert.match(prompt, /full access/)
-      assert.match(prompt, /Adamant's own actions/)
+      assert.match(prompt, /Sanjeevani's own actions/)
       assert.deepEqual(
         audits.filter((a) => a.type === 'agent.tool').map((a) => a.payload),
         [{ name: 'edit_file', detail: 'app.ts', outcome: 'ok' }],

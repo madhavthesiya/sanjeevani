@@ -54,7 +54,7 @@
   background-color: var(--canvas);
 }
 [data-composer-editor] {
-  font-family: var(--adamant-font-prompt, var(--adamant-font-ui));
+  font-family: var(--sanjeevani-font-prompt, var(--sanjeevani-font-ui));
   font-size: var(--prompt-font-size, inherit);
   font-variant-ligatures: var(--appearance-ligatures, normal);
 }

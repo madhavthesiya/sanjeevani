@@ -12,7 +12,7 @@ import {
   Save,
   Sparkles,
 } from 'lucide-react'
-import { WORKSPACE_FILE_MAX_BYTES } from '@adamant/desktop-contract'
+import { WORKSPACE_FILE_MAX_BYTES } from '@sanjeevani/desktop-contract'
 import { useCopyText } from '@/components/auth/use-copy-text'
 import { CodeEditor } from '@/components/editor/code-editor'
 import { Button } from '@/components/ui/button'
@@ -270,7 +270,7 @@ function AgentReviewBar(props: {
     >
       <Sparkles aria-hidden className="size-3.5 shrink-0 text-info" />
       <p className="min-w-0 flex-1 text-ui-xs text-pretty">
-        Adamant’s proposal is in this file, not saved. Keep or reject each change inline, edit
+        Sanjeevani’s proposal is in this file, not saved. Keep or reject each change inline, edit
         freely, then save.
       </p>
       <div className="flex shrink-0 items-center gap-1">
@@ -334,7 +334,7 @@ export function WorkspaceFilePane(props: {
         {editing ? (
           <>
             <IconAction
-              label={`Ask Adamant about the selection (${SHORTCUT.ask})`}
+              label={`Ask Sanjeevani about the selection (${SHORTCUT.ask})`}
               onClick={() => {
                 if (!askAboutBuffer(key)) toast('Select some code first, then ask about it.')
               }}
@@ -427,7 +427,7 @@ function EditorStatusLine(props: {
       <span>{lineBreak === '\r\n' ? 'CRLF' : 'LF'}</span>
       <span>UTF-8</span>
       <span className="ml-auto hidden truncate sm:inline">
-        {SHORTCUT.save} save · {SHORTCUT.find} find · {SHORTCUT.ask} ask Adamant
+        {SHORTCUT.save} save · {SHORTCUT.find} find · {SHORTCUT.ask} ask Sanjeevani
       </span>
     </div>
   )

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { beforeEach, describe, it } from 'node:test'
-import { IpcChannel, type AdamantApi } from '../../../packages/desktop-contract/src/index.ts'
+import { IpcChannel, type SanjeevaniApi } from '../../../packages/desktop-contract/src/index.ts'
 import {
   emitRendererIpcEvent,
   getElectronMockState,
@@ -11,7 +11,7 @@ import {
 installElectronMock()
 await import('../../../apps/desktop/src/preload/index.ts')
 
-const api = getElectronMockState().exposedMainWorld.get('adamant') as AdamantApi
+const api = getElectronMockState().exposedMainWorld.get('sanjeevani') as SanjeevaniApi
 
 describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
   beforeEach(() => {
@@ -20,7 +20,7 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
     state.rendererSendCalls.length = 0
   })
 
-  it('exposes window.adamant without leaking ipcRenderer or Node globals', () => {
+  it('exposes window.sanjeevani without leaking ipcRenderer or Node globals', () => {
     assert.ok(api && typeof api === 'object')
     assert.equal('ipcRenderer' in api, false)
     assert.equal('require' in api, false)
@@ -34,7 +34,7 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
 
     await api.getAppInfo()
     await api.getLocalSettings()
-    await api.setLocalSetting('adamant:settings', '{"dark":true}')
+    await api.setLocalSetting('sanjeevani:settings', '{"dark":true}')
     await api.checkApiHealth()
     await api.getResourceUsage()
     await api.setPreventSleep(true)
@@ -62,7 +62,7 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
       repositoryId: 'repo-1',
       sourceSha: 'abc123',
       modelSettings: { provider: 'codex', model: 'gpt-5' } as unknown as NonNullable<
-        Parameters<AdamantApi['createRun']>[0]['modelSettings']
+        Parameters<SanjeevaniApi['createRun']>[0]['modelSettings']
       >,
     })
     await api.stopRun('run-1')
@@ -79,7 +79,7 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
       symbolColor: '#fff',
       themeSource: 'dark',
       ...({ extraSecret: 'leak' } as object),
-    } as Parameters<AdamantApi['setChromeColors']>[0])
+    } as Parameters<SanjeevaniApi['setChromeColors']>[0])
 
     await api.listWorkspaces()
     await api.addWorkspace()
@@ -163,7 +163,7 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
 
     await api.getRepositoryHealSettings('r1')
     await api.setRepositoryHealSettings('r1', { enabled: true } as unknown as Parameters<
-      AdamantApi['setRepositoryHealSettings']
+      SanjeevaniApi['setRepositoryHealSettings']
     >[1])
     await api.listRepositoryHealSettings()
     await api.stopAllRepositoryHealing()
@@ -181,12 +181,12 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
     await api.fixRepositoryVulnerability('r1', 'f1')
     await api.getRepositoryConflicts('r1')
     await api.resolveRepositoryConflict('r1', { prNumber: 7 } as unknown as Parameters<
-      AdamantApi['resolveRepositoryConflict']
+      SanjeevaniApi['resolveRepositoryConflict']
     >[1])
     await api.getRepositoryConflictSettings('r1')
     await api.setRepositoryConflictSettings('r1', {
       autoResolve: false,
-    } as unknown as Parameters<AdamantApi['setRepositoryConflictSettings']>[1])
+    } as unknown as Parameters<SanjeevaniApi['setRepositoryConflictSettings']>[1])
 
     await api.getProviderUsage({})
     await api.listSlashCommands({ folderPath: '/repo', provider: 'claude' })
@@ -222,17 +222,17 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
     api.ackTerminalData('t1', 128)
 
     await api.setTrayState({ attention: 0, running: 1, title: 'ok' } as unknown as Parameters<
-      AdamantApi['setTrayState']
+      SanjeevaniApi['setTrayState']
     >[0])
     await api.showNotification({ id: 'n1', title: 'Hi', body: 'Done' } as unknown as Parameters<
-      AdamantApi['showNotification']
+      SanjeevaniApi['showNotification']
     >[0])
     await api.openNotificationSettings()
 
     await api.chooseRepository()
     await api.listLocalRepositories()
     await api.startLocalWorkflow({ repositoryId: 'r1' } as unknown as Parameters<
-      AdamantApi['startLocalWorkflow']
+      SanjeevaniApi['startLocalWorkflow']
     >[0])
     await api.listLocalWorkflows('r1')
     await api.getLocalWorkflow('w1', 0)
@@ -245,10 +245,10 @@ describe('desktop preload contextBridge (apps/desktop/src/preload/*)', () => {
       folderPath: '/repo',
       messageId: 'm1',
       prompt: 'hi',
-    } as unknown as Parameters<AdamantApi['startAgentPrompt']>[0])
+    } as unknown as Parameters<SanjeevaniApi['startAgentPrompt']>[0])
     await api.cancelAgentPrompt('/repo', 'm1')
     await api.respondAgentApproval({ id: 'a1', decision: 'allow' } as unknown as Parameters<
-      AdamantApi['respondAgentApproval']
+      SanjeevaniApi['respondAgentApproval']
     >[0])
     await api.startAgentTasks({
       folderPath: '/repo',

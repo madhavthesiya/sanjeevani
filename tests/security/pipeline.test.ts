@@ -3,7 +3,7 @@ import * as fs from 'node:fs/promises'
 import * as os from 'node:os'
 import * as path from 'node:path'
 import { describe, it } from 'node:test'
-import { VulnerabilityRepairSchema, type VulnerabilityRepair } from '@adamant/contract'
+import { VulnerabilityRepairSchema, type VulnerabilityRepair } from '@sanjeevani/contract'
 import { isVulnerablePackageInWorkspace, upgradeDependency } from '../../server/security/upgrade.ts'
 import { buildPrBody, buildPrTitle } from '../../server/agent/pr.ts'
 import { createGitHubGitProvider } from '../../server/worker/git-provider.ts'
@@ -45,7 +45,7 @@ describe('Vulnerability heal pipeline: Step 3.4', () => {
   })
 
   it('creates unified diff and updates npm lockfile accurately', async () => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-vuln-npm-'))
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-vuln-npm-'))
     try {
       const originalLock = JSON.stringify(
         {
@@ -89,7 +89,7 @@ describe('Vulnerability heal pipeline: Step 3.4', () => {
   })
 
   it('creates unified diff and updates pnpm lockfile accurately', async () => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-vuln-pnpm-'))
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-vuln-pnpm-'))
     try {
       const originalPnpm = `lockfileVersion: '6.0'
 packages:
@@ -340,7 +340,7 @@ packages:
   })
 
   it('sandbox wrapper fails validation if vulnerable package is still in lockfile', async () => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-sandbox-check-'))
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-sandbox-check-'))
     try {
       const lockfile = JSON.stringify({
         lockfileVersion: 3,

@@ -6,7 +6,7 @@ import {
   type RunEvidenceSummary,
   type RunTriageEvidence,
   type SandboxResult,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { HealDuration, HealEventTime, SandboxVerdictPill } from '@/components/heals/heal-glyphs'
 import {
   HealLimitationsBanner,

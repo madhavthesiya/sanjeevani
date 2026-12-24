@@ -1,4 +1,4 @@
-import { type ApiHealth, type TrayHeal, type TrayState } from '@adamant/desktop-contract'
+import { type ApiHealth, type TrayHeal, type TrayState } from '@sanjeevani/desktop-contract'
 import { HEAL_STATUS_LABEL, healTone } from '@/components/heals/heal-status'
 import { type Session } from '@/hooks/api/use-auth-status'
 import { type HealEntry } from '@/stores/heals/heal-directory-store'
@@ -56,7 +56,7 @@ export function trayStateFor(input: {
     needsYouCount: waiting.size,
     auth: 'signed-in',
     account: email === null ? username : `${username} (${email})`,
-    // Whether Adamant answers, never where it is: the address is in Settings ▸ Connection.
+    // Whether Sanjeevani answers, never where it is: the address is in Settings ▸ Connection.
     statusLine: health === undefined ? null : health.ok ? 'Connected' : 'Offline',
   }
 }

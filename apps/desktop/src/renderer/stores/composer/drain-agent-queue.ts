@@ -1,4 +1,4 @@
-import { type AgentMode, type AgentPromptTurn } from '@adamant/desktop-contract'
+import { type AgentMode, type AgentPromptTurn } from '@sanjeevani/desktop-contract'
 
 export interface DrainQueuedMessage {
   readonly id: string

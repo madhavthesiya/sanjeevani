@@ -7,9 +7,9 @@ import type { SandboxExecutionOptions, SandboxResult, SpawnFunction } from './ty
 
 const MAX_BUFFER_BYTES = 512 * 1024 // 512KB bounded tail
 /** Set on every container so leftovers can be found by run, whoever started them. */
-const RUN_LABEL = 'adamant.run'
+const RUN_LABEL = 'sanjeevani.run'
 /** Where a repository's package cache appears inside an install container. */
-export const CACHE_MOUNT = '/adamant-cache'
+export const CACHE_MOUNT = '/sanjeevani-cache'
 
 export const CONTAINER_NAME_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9_.-]+$/
 
@@ -26,8 +26,8 @@ function isUnsafeRootUser(userSpec: string): boolean {
 export const ALLOWED_CONTAINER_MOUNT_DESTINATIONS = new Set([
   '/workspace',
   '/workspace/.git',
-  '/adamant-cache',
-  '/adamant-canary',
+  '/sanjeevani-cache',
+  '/sanjeevani-canary',
   '/supervisor/repro-supervisor.mjs',
 ])
 
@@ -430,7 +430,7 @@ export class DockerSandbox {
     }
     const containerName =
       options.containerName ??
-      `adamant-sb-${runId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+      `sanjeevani-sb-${runId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
 
     const resolvedPath = path.resolve(options.workspacePath)
 
@@ -629,7 +629,7 @@ export class DockerSandbox {
         }
 
         // Strict read-only enforcement for canary mount
-        if (dst === '/adamant-canary' && extra.readonly === false) {
+        if (dst === '/sanjeevani-canary' && extra.readonly === false) {
           return {
             success: false,
             exitCode: null,

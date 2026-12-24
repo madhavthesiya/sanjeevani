@@ -7,7 +7,7 @@ import {
   type CodeVulnerabilityRepair,
   type VulnerabilityRepair,
   type SecurityFinding as ContractSecurityFinding,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import {
   repositories,
   repositorySecurityScans,

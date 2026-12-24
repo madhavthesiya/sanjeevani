@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react'
-import { type DiffScope } from '@adamant/desktop-contract'
+import { type DiffScope } from '@sanjeevani/desktop-contract'
 import { ComposerCheckoutSwitcher } from '@/components/home/composer/composer-checkout-switcher'
 import {
   ComposerAttachButton,

@@ -25,13 +25,13 @@ import {
 
 /**
  * FINDING-US08-16: Live PostgreSQL integration verification for publication SQL.
- * Runs against a genuine PostgreSQL instance when ADAMANT_TEST_DATABASE_URL is set.
+ * Runs against a genuine PostgreSQL instance when SANJEEVANI_TEST_DATABASE_URL is set.
  */
-const url = process.env.ADAMANT_TEST_DATABASE_URL
+const url = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 describe(
   'publication SQL on Postgres (FINDING-US08-16)',
-  { skip: url ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: url ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []

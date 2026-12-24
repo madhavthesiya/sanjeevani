@@ -4,7 +4,7 @@ import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
-import { healChoices } from '@adamant/contract'
+import { healChoices } from '@sanjeevani/contract'
 import { createHealRepair } from '../../server/agent/deep.ts'
 import { type Workbench } from '../../server/agent/repair-tools.ts'
 import { LlmTruncatedError, type RepairProvider } from '../../server/agent/deps.ts'
@@ -339,9 +339,9 @@ describe('provider routing', () => {
       {
         settings: { provider: 'claude' },
         // A real Codex login on this machine must not count as the worker being configured.
-        env: { CODEX_HOME: '/nonexistent/adamant-codex', HOME: '/nonexistent/adamant-home' },
+        env: { CODEX_HOME: '/nonexistent/sanjeevani-codex', HOME: '/nonexistent/sanjeevani-home' },
         find: () => null,
-        workspacePath: '/tmp/adamant-no-cli',
+        workspacePath: '/tmp/sanjeevani-no-cli',
       },
     )
     await assert.rejects(repair.repair(request), (error: Error) => {
@@ -453,7 +453,7 @@ describe('provider CLIs', () => {
 
   it('gives a full-access turn every tool and the app server, without putting the token in the arguments', () => {
     const servers = [
-      { name: 'adamant', url: 'http://127.0.0.1:9/mcp', tokenEnv: 'ADAMANT_MCP_TOKEN' },
+      { name: 'sanjeevani', url: 'http://127.0.0.1:9/mcp', tokenEnv: 'SANJEEVANI_MCP_TOKEN' },
     ]
     const claude = cliInvocation('claude', {
       prompt: 'p',
@@ -467,14 +467,14 @@ describe('provider CLIs', () => {
     assert.ok(!claude.args.includes('--allowedTools'))
     const claudeArgs = claude.args.join('\n')
     assert.ok(claudeArgs.includes('http://127.0.0.1:9/mcp'))
-    assert.ok(claudeArgs.includes('${ADAMANT_MCP_TOKEN}'))
+    assert.ok(claudeArgs.includes('${SANJEEVANI_MCP_TOKEN}'))
 
     const reading = cliInvocation('claude', {
       prompt: 'p',
       lastMessageFile: '/m',
       mcpServers: servers,
     })
-    assert.ok(reading.args.includes('mcp__adamant'))
+    assert.ok(reading.args.includes('mcp__sanjeevani'))
     assert.ok(reading.args.slice(reading.args.indexOf('--disallowedTools')).includes('Bash'))
     assert.ok(!reading.args.includes('--dangerously-skip-permissions'))
 
@@ -487,7 +487,7 @@ describe('provider CLIs', () => {
     const codexArgs = codex.args.join('\n')
     assert.ok(codexArgs.includes('sandbox_mode="danger-full-access"'))
     assert.ok(codexArgs.includes('approval_policy="never"'))
-    assert.ok(codexArgs.includes('bearer_token_env_var="ADAMANT_MCP_TOKEN"'))
+    assert.ok(codexArgs.includes('bearer_token_env_var="SANJEEVANI_MCP_TOKEN"'))
     assert.ok(!codexArgs.includes('sandbox_mode="workspace-write"'))
 
     const cursor = cliInvocation('cursor', {
@@ -503,7 +503,7 @@ describe('provider CLIs', () => {
       PROVIDER_ADAPTERS.cursor.cli
         .checkoutFiles?.({ fullAccess: true, mcpServers: servers })
         .find((file) => file.path.endsWith('mcp.json'))?.content ?? ''
-    assert.ok(mcp.includes('${env:ADAMANT_MCP_TOKEN}'))
+    assert.ok(mcp.includes('${env:SANJEEVANI_MCP_TOKEN}'))
     assert.ok(mcp.includes('http://127.0.0.1:9/mcp'))
   })
 
@@ -644,7 +644,7 @@ describe('provider CLIs', () => {
 
 describe('repairing through a CLI', () => {
   async function checkout(): Promise<string> {
-    const dir = await mkdtemp(path.join(tmpdir(), 'adamant-cli-repo-'))
+    const dir = await mkdtemp(path.join(tmpdir(), 'sanjeevani-cli-repo-'))
     const git = (...args: string[]) =>
       execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...args], { cwd: dir })
     git('init', '-q')
@@ -760,7 +760,7 @@ describe('agent task harnesses', () => {
     const harnesses = defaultTaskHarnesses(
       '/tmp/w',
       // No Codex login, whatever this machine is signed in to.
-      { ANTHROPIC_API_KEY: 'k', CODEX_HOME: '/nonexistent/adamant-codex' },
+      { ANTHROPIC_API_KEY: 'k', CODEX_HOME: '/nonexistent/sanjeevani-codex' },
       (provider) => (provider === 'cursor' ? '/bin/cursor-agent' : null),
     )
     assert.deepEqual([...harnesses.keys()].sort(), ['cursor', 'deepagents', 'openrouter'])

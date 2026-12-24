@@ -12,7 +12,7 @@ import { installElectronMock, resetElectronMock } from '../../helpers/electron-m
 
 installElectronMock()
 
-const scratch = mkdtempSync(join(tmpdir(), 'adamant-files-'))
+const scratch = mkdtempSync(join(tmpdir(), 'sanjeevani-files-'))
 const repo = join(scratch, 'repo')
 const outside = join(scratch, 'outside')
 const userData = join(scratch, 'user-data')

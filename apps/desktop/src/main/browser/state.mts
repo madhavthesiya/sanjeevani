@@ -1,6 +1,6 @@
 // What a browser tab reports as its page comes and goes. No Electron here: tabs.ts turns
 // Electron's events into these steps, and the tests walk the same steps directly.
-import type { BrowserTab } from '@adamant/desktop-contract'
+import type { BrowserTab } from '@sanjeevani/desktop-contract'
 
 export type TabHistory = Pick<BrowserTab, 'canGoBack' | 'canGoForward'>
 

@@ -15,9 +15,9 @@
     "noEmit": true,
     "paths": {
       "@/*": ["../../apps/desktop/src/renderer/*"],
-      "@adamant/desktop-contract": ["../../packages/desktop-contract/src/index.ts"],
-      "@adamant/contract": ["../../packages/contract/src/index.ts"],
-      "@adamant/contract/*": ["../../packages/contract/src/*"],
+      "@sanjeevani/desktop-contract": ["../../packages/desktop-contract/src/index.ts"],
+      "@sanjeevani/contract": ["../../packages/contract/src/index.ts"],
+      "@sanjeevani/contract/*": ["../../packages/contract/src/*"],
       "react": ["../../apps/desktop/node_modules/@types/react/index.d.ts"],
       "react/jsx-runtime": ["../../apps/desktop/node_modules/@types/react/jsx-runtime.d.ts"],
       "react/jsx-dev-runtime": [

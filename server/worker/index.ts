@@ -5,7 +5,7 @@ import {
   HealModelSettingsSchema,
   VulnerabilityRepairSchema,
   CodeVulnerabilityRepairSchema,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { constants as fsConstants } from 'node:fs'
 import * as fs from 'node:fs/promises'
 import * as os from 'node:os'
@@ -225,7 +225,7 @@ const OAUTH_STATE_MAX_BATCHES = 50
 const DEFAULT_CONCURRENCY = 2
 
 export function readConcurrency(env = process.env): number {
-  const value = Number(env.ADAMANT_WORKER_CONCURRENCY ?? DEFAULT_CONCURRENCY)
+  const value = Number(env.SANJEEVANI_WORKER_CONCURRENCY ?? DEFAULT_CONCURRENCY)
   return Number.isInteger(value) && value > 0 ? value : DEFAULT_CONCURRENCY
 }
 
@@ -242,7 +242,7 @@ export function readWorkerDatabaseUrl(env = process.env): string | undefined {
  * on the Docker host.
  */
 export function readWorkspaceRoot(env = process.env): string {
-  return env.ADAMANT_WORKSPACE_ROOT ?? path.join(os.tmpdir(), 'adamant-workspaces')
+  return env.SANJEEVANI_WORKSPACE_ROOT ?? path.join(os.tmpdir(), 'sanjeevani-workspaces')
 }
 
 /**
@@ -251,7 +251,7 @@ export function readWorkspaceRoot(env = process.env): string {
  * turns them off and every install is cold.
  */
 export function readSandboxCacheRoot(workspaceRoot: string, env = process.env): string | null {
-  const value = env.ADAMANT_SANDBOX_CACHE_ROOT
+  const value = env.SANJEEVANI_SANDBOX_CACHE_ROOT
   if (value === 'none') return null
   return value || path.join(workspaceRoot, '.cache')
 }
@@ -260,7 +260,7 @@ const DEFAULT_CACHE_MAX_AGE_DAYS = 14
 
 /** How long a repository's install cache may sit unused before boot removes it. */
 export function readSandboxCacheMaxAgeMs(env = process.env): number {
-  const days = Number(env.ADAMANT_SANDBOX_CACHE_MAX_AGE_DAYS ?? DEFAULT_CACHE_MAX_AGE_DAYS)
+  const days = Number(env.SANJEEVANI_SANDBOX_CACHE_MAX_AGE_DAYS ?? DEFAULT_CACHE_MAX_AGE_DAYS)
   return (Number.isFinite(days) && days > 0 ? days : DEFAULT_CACHE_MAX_AGE_DAYS) * 24 * 60 * 60_000
 }
 
@@ -957,7 +957,7 @@ function deferralsOf(payload: unknown): number {
 }
 
 /**
- * An earlier pass of this run already opened `adamant/{runId}` and then died before recording
+ * An earlier pass of this run already opened `sanjeevani/{runId}` and then died before recording
  * the publication. Null when there is nothing to recover, the lookup fails, or this is a
  * conflict repair (those push onto the pull request they repair).
  */
@@ -971,7 +971,7 @@ async function openPullRequestForRetry(
   const findPr = git.findPr
   if (!findPr) return null
   try {
-    const existing = await findPr(`adamant/${runId}`)
+    const existing = await findPr(`sanjeevani/${runId}`)
     return existing?.state === 'open' ? existing : null
   } catch {
     // A failed lookup must not fail the heal, and the error can carry repository text.
@@ -1358,7 +1358,7 @@ async function main() {
   const connectionString = readWorkerDatabaseUrl()
 
   if (!connectionString) {
-    throw new Error('NEON_DATABASE_URL is required to start @adamant/worker')
+    throw new Error('NEON_DATABASE_URL is required to start @sanjeevani/worker')
   }
 
   // Started first and not awaited: on a cold host the image pull is the
@@ -1374,20 +1374,20 @@ async function main() {
     evictStaleCaches(cacheRoot, readSandboxCacheMaxAgeMs())
       .then((removed) => {
         if (removed.length > 0)
-          console.log(`@adamant/worker removed ${removed.length} idle cache(s)`)
+          console.log(`@sanjeevani/worker removed ${removed.length} idle cache(s)`)
       })
       .catch(() => {})
   }
   // Checkouts and scratch folders a crashed worker left behind. Not awaited, like the caches.
   for (const [root, options] of [
     [workspaceRoot, { skip: ['.cache'] }],
-    [os.tmpdir(), { prefix: 'adamant-cli-' }],
-    [os.tmpdir(), { prefix: 'adamant-askpass-' }],
+    [os.tmpdir(), { prefix: 'sanjeevani-cli-' }],
+    [os.tmpdir(), { prefix: 'sanjeevani-askpass-' }],
   ] as const) {
     removeStaleDirs(root, { maxAgeMs: LEFTOVER_MAX_AGE_MS, ...options })
       .then((removed) => {
         if (removed.length > 0)
-          console.log(`@adamant/worker removed ${removed.length} abandoned folder(s)`)
+          console.log(`@sanjeevani/worker removed ${removed.length} abandoned folder(s)`)
       })
       .catch(() => {})
   }
@@ -1399,7 +1399,7 @@ async function main() {
   const appProblem = app
     ? privateKeyProblem(app.privateKey)
     : 'GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY are not set.'
-  if (appProblem) console.error(`@adamant/worker: heals will fail. ${appProblem}`)
+  if (appProblem) console.error(`@sanjeevani/worker: heals will fail. ${appProblem}`)
   const github = app && !appProblem ? createGitHubClient(app) : null
   if (github) {
     // Not awaited: GitHub being slow must not hold the worker's start.
@@ -1409,7 +1409,7 @@ async function main() {
           ...webhookProblems(webhook),
           ...installationProblems(installations),
         ]) {
-          console.error(`@adamant/worker: ${problem}`)
+          console.error(`@sanjeevani/worker: ${problem}`)
         }
       })
       .catch(() => {})
@@ -1544,7 +1544,7 @@ async function main() {
               prNumber,
               headRef,
               headSha,
-              commitTitle: `Adamant merge (#${prNumber})`,
+              commitTitle: `Sanjeevani merge (#${prNumber})`,
             })
           },
           pullRequestState: async ({ installationId, owner, name, prNumber }) => {
@@ -1559,7 +1559,7 @@ async function main() {
   await runner.addJob(GITHUB_SYNC_TASK, {}, GITHUB_SYNC_JOB)
   await runner.addJob('sweep_hitl_publishing', {}, SWEEP_JOB)
 
-  console.log(`@adamant/worker connected and waiting for jobs (concurrency ${concurrency})`)
+  console.log(`@sanjeevani/worker connected and waiting for jobs (concurrency ${concurrency})`)
 
   await runner.promise
 }
@@ -1572,7 +1572,7 @@ function isDirectRun() {
 
 if (isDirectRun()) {
   main().catch((error: unknown) => {
-    console.error('@adamant/worker crashed', error)
+    console.error('@sanjeevani/worker crashed', error)
     process.exit(1)
   })
 }

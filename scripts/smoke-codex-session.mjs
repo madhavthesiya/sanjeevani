@@ -5,7 +5,7 @@ import path from 'node:path'
 import { CodexSessionHarness } from '../server/orchestrator/codex-session.ts'
 
 // Exercises the installed binary's handshake and thread protocol without inference or edits.
-const directory = await mkdtemp(path.join(os.tmpdir(), 'adamant-codex-smoke-'))
+const directory = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-codex-smoke-'))
 let session
 try {
   session = await new CodexSessionHarness().openSession({

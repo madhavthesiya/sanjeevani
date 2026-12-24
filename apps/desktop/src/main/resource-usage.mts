@@ -1,5 +1,5 @@
 // `import type` only: the tests run this file without a bundler (see validate.mts).
-import type { ResourceProcess, ResourceSystem, ResourceUsage } from '@adamant/desktop-contract'
+import type { ResourceProcess, ResourceSystem, ResourceUsage } from '@sanjeevani/desktop-contract'
 
 /**
  * The slice of Electron's `ProcessMetric` the reading uses. Declared structurally so the sums

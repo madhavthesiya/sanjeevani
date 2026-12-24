@@ -17,7 +17,7 @@ const authed = { Authorization: `Bearer ${session}` }
 const auth = createAuthMiddleware({
   authenticate: async (token) => (token === session ? { sessionId: 's', userId } : null),
 })
-const env = { ADAMANT_CREDENTIALS_KEY: randomBytes(32).toString('base64') }
+const env = { SANJEEVANI_CREDENTIALS_KEY: randomBytes(32).toString('base64') }
 const KEY = 'crsr_0123456789abcdef'
 
 /** Cursor's `/v0/me`, answering for one key. */
@@ -29,7 +29,7 @@ const cursor =
       .toString()
       .replace(/:$/, '')
     return sent === good
-      ? Response.json({ apiKeyName: 'adamant', userEmail: 'dev@example.com' })
+      ? Response.json({ apiKeyName: 'sanjeevani', userEmail: 'dev@example.com' })
       : new Response('{"error":"unauthorized"}', { status: 401 })
   }
 
@@ -45,16 +45,16 @@ describe('sealed provider credentials', () => {
     assert.ok(!sealed.includes(KEY))
     assert.equal(openCredential(sealed, userId, 'cursor', env), KEY)
     assert.equal(openCredential(sealed, other, 'cursor', env), null)
-    const rotated = { ADAMANT_CREDENTIALS_KEY: randomBytes(32).toString('hex') }
+    const rotated = { SANJEEVANI_CREDENTIALS_KEY: randomBytes(32).toString('hex') }
     assert.equal(openCredential(sealed, userId, 'cursor', rotated), null)
     assert.equal(openCredential(sealed, userId, 'cursor', {}), null)
   })
 
   it('refuses to seal without a full-length key', () => {
-    assert.throws(() => sealCredential(KEY, userId, 'cursor', {}), /ADAMANT_CREDENTIALS_KEY/)
+    assert.throws(() => sealCredential(KEY, userId, 'cursor', {}), /SANJEEVANI_CREDENTIALS_KEY/)
     assert.throws(
-      () => sealCredential(KEY, userId, 'cursor', { ADAMANT_CREDENTIALS_KEY: 'short' }),
-      /ADAMANT_CREDENTIALS_KEY/,
+      () => sealCredential(KEY, userId, 'cursor', { SANJEEVANI_CREDENTIALS_KEY: 'short' }),
+      /SANJEEVANI_CREDENTIALS_KEY/,
     )
   })
 
@@ -207,41 +207,41 @@ describe('subscription credentials', () => {
       PATH: '/bin',
       OPENAI_API_KEY: 'sk-operator',
       CLAUDE_CODE_OAUTH_TOKEN: 'server-token',
-      ADAMANT_CODEX_ACCESS_TOKEN: 'server',
-      ADAMANT_CODEX_ACCOUNT_ID: 'server',
-      ADAMANT_CODEX_MODEL: 'gpt-6',
+      SANJEEVANI_CODEX_ACCESS_TOKEN: 'server',
+      SANJEEVANI_CODEX_ACCOUNT_ID: 'server',
+      SANJEEVANI_CODEX_MODEL: 'gpt-6',
     }
     const envFor = credentialEnv(store, base)
     const none = await envFor(userId)
     assert.equal(none.CLAUDE_CODE_OAUTH_TOKEN, undefined)
-    assert.equal(none.ADAMANT_CODEX_ACCESS_TOKEN, undefined)
-    assert.equal(none.ADAMANT_CODEX_ACCOUNT_ID, undefined)
-    assert.equal(none.ADAMANT_CODEX_MODEL, undefined)
+    assert.equal(none.SANJEEVANI_CODEX_ACCESS_TOKEN, undefined)
+    assert.equal(none.SANJEEVANI_CODEX_ACCOUNT_ID, undefined)
+    assert.equal(none.SANJEEVANI_CODEX_MODEL, undefined)
     assert.equal(none.OPENAI_API_KEY, 'sk-operator')
     const accessToken = jwt({ exp: inAnHour() })
     await store.save(userId, 'codex', JSON.stringify({ accessToken, accountId: 'acct' }), null)
     await store.save(userId, 'claude', CLAUDE, null)
     const mine = await envFor(userId)
-    assert.equal(mine.ADAMANT_CODEX_ACCESS_TOKEN, accessToken)
-    assert.equal(mine.ADAMANT_CODEX_ACCOUNT_ID, 'acct')
-    assert.equal(mine.ADAMANT_CODEX_MODEL, undefined)
+    assert.equal(mine.SANJEEVANI_CODEX_ACCESS_TOKEN, accessToken)
+    assert.equal(mine.SANJEEVANI_CODEX_ACCOUNT_ID, 'acct')
+    assert.equal(mine.SANJEEVANI_CODEX_MODEL, undefined)
     await store.save(
       userId,
       'codex',
       JSON.stringify({ accessToken, accountId: 'acct', model: 'gpt-6.1-sol' }),
       null,
     )
-    assert.equal((await envFor(userId)).ADAMANT_CODEX_MODEL, 'gpt-6.1-sol')
+    assert.equal((await envFor(userId)).SANJEEVANI_CODEX_MODEL, 'gpt-6.1-sol')
     await store.save(
       userId,
       'codex',
       JSON.stringify({ accessToken, accountId: 'acct', model: 'gpt-6' }),
       null,
     )
-    assert.equal((await envFor(userId)).ADAMANT_CODEX_MODEL, undefined)
+    assert.equal((await envFor(userId)).SANJEEVANI_CODEX_MODEL, undefined)
     assert.equal(mine.CLAUDE_CODE_OAUTH_TOKEN, CLAUDE)
     assert.equal((await envFor(other)).CLAUDE_CODE_OAUTH_TOKEN, undefined)
     await store.save(userId, 'codex', 'not json', null)
-    assert.equal((await envFor(userId)).ADAMANT_CODEX_ACCESS_TOKEN, undefined)
+    assert.equal((await envFor(userId)).SANJEEVANI_CODEX_ACCESS_TOKEN, undefined)
   })
 })

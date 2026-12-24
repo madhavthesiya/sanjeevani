@@ -332,7 +332,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-1',
+        head: 'sanjeevani/run-1',
         base: 'main',
         title: 'Fix issue',
         body: 'Details',
@@ -359,7 +359,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               number: 12,
               html_url: 'https://github.com/org/repo/pull/12',
               state: 'open',
-              head: { ref: 'adamant/run-1', sha: 'c0ffee01' },
+              head: { ref: 'sanjeevani/run-1', sha: 'c0ffee01' },
               base: { ref: 'main' },
             },
           ])
@@ -368,7 +368,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           postAttempted = true
           // Simulate race: another worker created PR in the meantime -> 422 Unprocessable Entity
           return mockResponse(
-            { message: 'A pull request already exists for org:adamant/run-1.' },
+            { message: 'A pull request already exists for org:sanjeevani/run-1.' },
             422,
           )
         }
@@ -380,7 +380,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-1',
+        head: 'sanjeevani/run-1',
         base: 'main',
         title: 'Fix issue',
         body: 'Details',
@@ -406,7 +406,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               number: 15,
               html_url: 'https://github.com/org/repo/pull/15',
               state: 'open',
-              head: { ref: 'adamant/run-2', sha: 'c0ffee02' },
+              head: { ref: 'sanjeevani/run-2', sha: 'c0ffee02' },
               base: { ref: 'main' },
             },
           ])
@@ -425,7 +425,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-2',
+        head: 'sanjeevani/run-2',
         base: 'main',
         title: 'Fix issue',
         body: 'Details',
@@ -450,21 +450,21 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/101',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-17', sha: 'old-sha' },
+              head: { ref: 'sanjeevani/run-17', sha: 'old-sha' },
               base: { ref: 'main' },
             },
             {
               number: 102,
               html_url: 'https://github.com/org/repo/pull/102',
               state: 'open',
-              head: { ref: 'adamant/run-17', sha: 'c0ffee17' },
+              head: { ref: 'sanjeevani/run-17', sha: 'c0ffee17' },
               base: { ref: 'dev-feature' },
             },
             {
               number: 103,
               html_url: 'https://github.com/org/repo/pull/103',
               state: 'open',
-              head: { ref: 'adamant/run-17', sha: 'c0ffee17' },
+              head: { ref: 'sanjeevani/run-17', sha: 'c0ffee17' },
               base: { ref: 'main' },
             },
           ])
@@ -477,7 +477,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-17',
+        head: 'sanjeevani/run-17',
         expectedBase: 'main',
         candidateHeadSha: 'c0ffee17',
       })
@@ -499,14 +499,14 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               number: 201,
               html_url: 'https://github.com/org/repo/pull/201',
               state: 'open',
-              head: { ref: 'adamant/run-18', sha: 'sha-a' },
+              head: { ref: 'sanjeevani/run-18', sha: 'sha-a' },
               base: { ref: 'main' },
             },
             {
               number: 202,
               html_url: 'https://github.com/org/repo/pull/202',
               state: 'open',
-              head: { ref: 'adamant/run-18', sha: 'sha-b' },
+              head: { ref: 'sanjeevani/run-18', sha: 'sha-b' },
               base: { ref: 'main' },
             },
           ])
@@ -521,7 +521,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
             installationId: 'inst-1',
             owner: 'org',
             name: 'repo',
-            head: 'adamant/run-18',
+            head: 'sanjeevani/run-18',
             expectedBase: 'main',
             candidateHeadSha: 'sha-unrelated',
           })
@@ -551,7 +551,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/55',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-15', sha: 'c0ffee15' },
+              head: { ref: 'sanjeevani/run-15', sha: 'c0ffee15' },
               base: { ref: 'main' },
             },
           ])
@@ -570,7 +570,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-15',
+        head: 'sanjeevani/run-15',
         expectedBase: 'main',
         candidateHeadSha: 'c0ffee15',
         botUserId: 12345,
@@ -582,7 +582,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       assert.equal(found.merged, false)
     })
 
-    it('Test 16: Closed by Adamant Bot (Conditional Safe Reopening Permitted)', async () => {
+    it('Test 16: Closed by Sanjeevani Bot (Conditional Safe Reopening Permitted)', async () => {
       let patchedState = ''
       const fetchImpl = async (url: string, init?: RequestInit): Promise<Response> => {
         if (url.includes('/access_tokens')) {
@@ -595,7 +595,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/66',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-16', sha: 'c0ffee16' },
+              head: { ref: 'sanjeevani/run-16', sha: 'c0ffee16' },
               base: { ref: 'main' },
             },
           ])
@@ -603,7 +603,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         if (url.includes('/issues/66')) {
           // Closed by bot: user id 12345
           return mockResponse({
-            closed_by: { id: 12345, login: 'adamant[bot]' },
+            closed_by: { id: 12345, login: 'sanjeevani[bot]' },
           })
         }
         if (url.includes('/pulls/66') && init?.method === 'PATCH') {
@@ -619,7 +619,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-16',
+        head: 'sanjeevani/run-16',
         base: 'main',
         title: 'Fix issue',
         body: 'Details',
@@ -645,13 +645,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/77',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-28a', sha: 'c0ffee28a' },
+              head: { ref: 'sanjeevani/run-28a', sha: 'c0ffee28a' },
               base: { ref: 'main' },
             },
           ])
         }
         if (url.includes('/issues/77')) {
-          return mockResponse({ closed_by: { id: 4444, login: 'adamant-app[bot]' } })
+          return mockResponse({ closed_by: { id: 4444, login: 'sanjeevani-app[bot]' } })
         }
         if (url.includes('/pulls/77') && init?.method === 'PATCH') {
           return mockResponse({ number: 77, html_url: 'https://github.com/org/repo/pull/77' })
@@ -664,7 +664,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-28a',
+        head: 'sanjeevani/run-28a',
         base: 'main',
         title: 'Fix',
         body: 'Details',
@@ -685,7 +685,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/78',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-28b', sha: 'c0ffee28b' },
+              head: { ref: 'sanjeevani/run-28b', sha: 'c0ffee28b' },
               base: { ref: 'main' },
             },
           ])
@@ -701,7 +701,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-28b',
+        head: 'sanjeevani/run-28b',
         base: 'main',
         title: 'Fix',
         body: 'Details',
@@ -736,7 +736,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               code: 1,
               stdout: '',
               stderr:
-                '! [remote rejected] HEAD -> adamant/run-4 (stale info)\nerror: failed to push some refs',
+                '! [remote rejected] HEAD -> sanjeevani/run-4 (stale info)\nerror: failed to push some refs',
             }
           }
           // Retry push succeeds
@@ -766,12 +766,15 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         async getCommit() {
           return {
             sha: intermediateSha,
-            author: { login: 'adamant[bot]' },
+            author: { login: 'sanjeevani[bot]' },
             parents: [{ sha: 'parent-sha' }],
             tree: { sha: 'tree-sha' },
             commit: {
-              message: 'Adamant run run-4 attempt 1 (#10)',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run run-4 attempt 1 (#10)',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -790,14 +793,14 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         mockGitHub,
       )
 
-      const pushedSha = await provider.push('adamant/run-4')
+      const pushedSha = await provider.push('sanjeevani/run-4')
       assert.equal(pushedSha, '0123456789abcdef0123456789abcdef01234564')
       assert.equal(pushCount, 2)
       // Second push used the updated lease refspec
       const lastPush = executedCommands.filter((c) => c[0] === 'push').pop()
       assert.ok(
         lastPush?.some((arg) =>
-          arg.includes(`--force-with-lease=refs/heads/adamant/run-4:${intermediateSha}`),
+          arg.includes(`--force-with-lease=refs/heads/sanjeevani/run-4:${intermediateSha}`),
         ),
       )
     })
@@ -823,19 +826,19 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       })
 
       // Push with valid full SHA lease
-      await workspace.push('adamant/run-5', '1111111111111111111111111111111111111111')
+      await workspace.push('sanjeevani/run-5', '1111111111111111111111111111111111111111')
       const pushCall = executedCommands.find((c) => c[0] === 'push')
       assert.ok(pushCall)
       assert.ok(
         pushCall.includes(
-          '--force-with-lease=refs/heads/adamant/run-5:1111111111111111111111111111111111111111',
+          '--force-with-lease=refs/heads/sanjeevani/run-5:1111111111111111111111111111111111111111',
         ),
       )
 
       // Reject push with invalid lease syntax (short sha or invalid branch)
       await assert.rejects(
         async () => {
-          await workspace.push('adamant/run-5', 'short')
+          await workspace.push('sanjeevani/run-5', 'short')
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
@@ -855,7 +858,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               number: 60,
               html_url: 'https://github.com/org/repo/pull/60',
               state: 'open',
-              head: { ref: 'adamant/run-6', sha: 'old-diverged-sha' },
+              head: { ref: 'sanjeevani/run-6', sha: 'old-diverged-sha' },
               base: { ref: 'main' },
             },
           ])
@@ -868,7 +871,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-6',
+        head: 'sanjeevani/run-6',
         expectedBase: 'main',
         candidateHeadSha: 'new-candidate-sha',
       })
@@ -1296,7 +1299,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
                 html_url: 'https://github.com/org/repo/pull/404',
                 state: 'closed',
                 merged: true,
-                head: { ref: 'adamant/f003-run', sha: 'cand-f003' },
+                head: { ref: 'sanjeevani/f003-run', sha: 'cand-f003' },
                 base: { ref: 'main', sha: 'base-f003' },
               },
             ])
@@ -1315,7 +1318,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-f003',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/f003-run',
+          head: 'sanjeevani/f003-run',
           expectedBase: 'main',
           candidateHeadSha: 'cand-f003',
         })
@@ -1735,7 +1738,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       const auditedEvents: Array<{ event: string; payload: unknown }> = []
 
       const mockGit = {
-        agentBranch: 'adamant/run-12',
+        agentBranch: 'sanjeevani/run-12',
         async commit() {},
         async push() {
           pushCalls++
@@ -1804,7 +1807,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
     it('FINDING-US08-12: Graph transitions directly to END on awaiting_hitl (mergePrNode skipped)', async () => {
       let mergeCalled = false
       const mockGit = {
-        agentBranch: 'adamant/run-12b',
+        agentBranch: 'sanjeevani/run-12b',
         async commit() {},
         async push() {
           return 'pushed-sha'
@@ -1856,7 +1859,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       const auditedEvents: Array<{ event: string; payload: unknown }> = []
 
       const mockGit = {
-        agentBranch: 'adamant/run-12c',
+        agentBranch: 'sanjeevani/run-12c',
         async commit() {},
         async push() {
           pushCalls++
@@ -1919,7 +1922,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       let openPrCalls = 0
 
       const mockGit = {
-        agentBranch: 'adamant/run-12d',
+        agentBranch: 'sanjeevani/run-12d',
         async commit() {},
         async push() {
           pushCalls++
@@ -1976,7 +1979,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
   })
 
   describe('7. Adversarial Audit Remediation: FINDING-US08-13 (Hardened Stale-Lease Remote Push Recovery)', () => {
-    it('FINDING-US08-13: 1. Exact authenticated login adamant[bot] with all valid evidence is accepted for force-with-lease push retry', async () => {
+    it('FINDING-US08-13: 1. Exact authenticated login sanjeevani[bot] with all valid evidence is accepted for force-with-lease push retry', async () => {
       let pushAttempts = 0
       const localHeadSha = '0123456789abcdef0123456789abcdef01234564'
       const staleTipSha = '2222222222222222222222222222222222222222'
@@ -1991,7 +1994,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
             return {
               code: 1,
               stdout: '',
-              stderr: '! [remote rejected] HEAD -> adamant/run-13-ok (stale info)',
+              stderr: '! [remote rejected] HEAD -> sanjeevani/run-13-ok (stale info)',
             }
           }
           // Retry push with --force-with-lease succeeds
@@ -2016,10 +2019,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         async getCommit() {
           return {
             sha: staleTipSha,
-            author: { login: 'adamant[bot]' },
+            author: { login: 'sanjeevani[bot]' },
             commit: {
-              message: 'Adamant run run-13-ok attempt 1',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run run-13-ok attempt 1',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -2046,14 +2052,14 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       )
 
       const resultSha = await provider.push(
-        'adamant/run-13-ok',
+        'sanjeevani/run-13-ok',
         '1111111111111111111111111111111111111111',
       )
       assert.equal(resultSha, localHeadSha)
       assert.equal(pushAttempts, 2) // Initial push failed + force-with-lease retry succeeded
     })
 
-    it('FINDING-US08-13: 2. Missing GitHub author login is rejected even when commit author name/email claim Adamant bot', async () => {
+    it('FINDING-US08-13: 2. Missing GitHub author login is rejected even when commit author name/email claim Sanjeevani bot', async () => {
       let pushAttempts = 0
       const auditedEvents: Array<{ event: string; payload: unknown }> = []
       const mockExec = async (args: readonly string[]) => {
@@ -2065,7 +2071,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13-missing (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13-missing (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2089,8 +2095,11 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
             sha: '2222222222222222222222222222222222222222',
             author: null, // No authenticated GitHub author login!
             commit: {
-              message: 'Adamant run run-13-missing attempt 1',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run run-13-missing attempt 1',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -2116,11 +2125,14 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
 
       await assert.rejects(
         async () => {
-          await provider.push('adamant/run-13-missing', '1111111111111111111111111111111111111111')
+          await provider.push(
+            'sanjeevani/run-13-missing',
+            '1111111111111111111111111111111111111111',
+          )
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
-          assert.match((err as Error).message, /remote_commit_author_not_adamant_bot/)
+          assert.match((err as Error).message, /remote_commit_author_not_sanjeevani_bot/)
           return true
         },
       )
@@ -2128,7 +2140,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       assert.ok(auditedEvents.some((e) => e.event === 'run.remote_branch_divergence_unexplained'))
     })
 
-    it('FINDING-US08-13: 3. Human GitHub login is rejected even when commit author name/email claim Adamant bot', async () => {
+    it('FINDING-US08-13: 3. Human GitHub login is rejected even when commit author name/email claim Sanjeevani bot', async () => {
       let pushAttempts = 0
       const mockExec = async (args: readonly string[]) => {
         if (args[0] === 'rev-parse') {
@@ -2139,7 +2151,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13-human (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13-human (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2163,8 +2175,11 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
             sha: '2222222222222222222222222222222222222222',
             author: { login: 'bob-maintainer' }, // Human login!
             commit: {
-              message: 'Adamant run run-13-human attempt 1',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run run-13-human attempt 1',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -2185,11 +2200,11 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
 
       await assert.rejects(
         async () => {
-          await provider.push('adamant/run-13-human', '1111111111111111111111111111111111111111')
+          await provider.push('sanjeevani/run-13-human', '1111111111111111111111111111111111111111')
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
-          assert.match((err as Error).message, /remote_commit_author_not_adamant_bot/)
+          assert.match((err as Error).message, /remote_commit_author_not_sanjeevani_bot/)
           return true
         },
       )
@@ -2207,7 +2222,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13-otherbot (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13-otherbot (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2231,7 +2246,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
             sha: '2222222222222222222222222222222222222222',
             author: { login: 'dependabot[bot]' }, // Different bot!
             commit: {
-              message: 'Adamant run run-13-otherbot attempt 1',
+              message: 'Sanjeevani run run-13-otherbot attempt 1',
               author: { name: 'dependabot[bot]', email: 'dependabot@users.noreply.github.com' },
             },
           }
@@ -2253,11 +2268,14 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
 
       await assert.rejects(
         async () => {
-          await provider.push('adamant/run-13-otherbot', '1111111111111111111111111111111111111111')
+          await provider.push(
+            'sanjeevani/run-13-otherbot',
+            '1111111111111111111111111111111111111111',
+          )
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
-          assert.match((err as Error).message, /remote_commit_author_not_adamant_bot/)
+          assert.match((err as Error).message, /remote_commit_author_not_sanjeevani_bot/)
           return true
         },
       )
@@ -2275,7 +2293,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13c (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13c (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2297,10 +2315,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         async getCommit() {
           return {
             sha: '2222222222222222222222222222222222222222',
-            author: { login: 'adamant[bot]' },
+            author: { login: 'sanjeevani[bot]' },
             commit: {
-              message: 'Adamant run other-run-99 attempt 1',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run other-run-99 attempt 1',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -2320,7 +2341,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
 
       await assert.rejects(
         async () => {
-          await provider.push('adamant/run-13c', '1111111111111111111111111111111111111111')
+          await provider.push('sanjeevani/run-13c', '1111111111111111111111111111111111111111')
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
@@ -2342,7 +2363,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13d (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13d (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2364,10 +2385,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         async getCommit() {
           return {
             sha: '2222222222222222222222222222222222222222',
-            author: { login: 'adamant[bot]' },
+            author: { login: 'sanjeevani[bot]' },
             commit: {
-              message: 'Adamant run run-13d attempt 1',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run run-13d attempt 1',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -2388,7 +2412,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
 
       await assert.rejects(
         async () => {
-          await provider.push('adamant/run-13d', '1111111111111111111111111111111111111111')
+          await provider.push('sanjeevani/run-13d', '1111111111111111111111111111111111111111')
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
@@ -2410,7 +2434,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13e (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13e (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2432,10 +2456,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         async getCommit() {
           return {
             sha: '2222222222222222222222222222222222222222',
-            author: { login: 'adamant[bot]' },
+            author: { login: 'sanjeevani[bot]' },
             commit: {
-              message: 'Adamant run run-13e attempt 1',
-              author: { name: 'adamant[bot]', email: 'adamant[bot]@users.noreply.github.com' },
+              message: 'Sanjeevani run run-13e attempt 1',
+              author: {
+                name: 'sanjeevani[bot]',
+                email: 'sanjeevani[bot]@users.noreply.github.com',
+              },
             },
           }
         },
@@ -2463,7 +2490,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
 
       await assert.rejects(
         async () => {
-          await provider.push('adamant/run-13e', '1111111111111111111111111111111111111111')
+          await provider.push('sanjeevani/run-13e', '1111111111111111111111111111111111111111')
         },
         (err) => {
           assert.ok(err instanceof GitDeniedError)
@@ -2486,7 +2513,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           return {
             code: 1,
             stdout: '',
-            stderr: '! [remote rejected] HEAD -> adamant/run-13f (stale info)',
+            stderr: '! [remote rejected] HEAD -> sanjeevani/run-13f (stale info)',
           }
         }
         return { code: 0, stdout: '', stderr: '' }
@@ -2521,7 +2548,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       )
 
       const resultSha = await provider.push(
-        'adamant/run-13f',
+        'sanjeevani/run-13f',
         '1111111111111111111111111111111111111111',
       )
       assert.equal(resultSha, matchingSha)
@@ -3164,7 +3191,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
                 html_url: 'https://github.com/org/repo/pull/201',
                 state: 'closed',
                 merged: false,
-                head: { ref: 'adamant/run-201', sha: 'sha-201' },
+                head: { ref: 'sanjeevani/run-201', sha: 'sha-201' },
                 base: { ref: 'main', sha: 'base-sha' },
               },
             ])
@@ -3187,7 +3214,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-201',
+          head: 'sanjeevani/run-201',
           base: 'main',
           title: 'Fix',
           body: 'Body',
@@ -3216,13 +3243,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
                 html_url: 'https://github.com/org/repo/pull/202',
                 state: 'closed',
                 merged: false,
-                head: { ref: 'adamant/run-202', sha: 'matching-sha-202' },
+                head: { ref: 'sanjeevani/run-202', sha: 'matching-sha-202' },
                 base: { ref: 'main', sha: 'base-sha' },
               },
             ])
           }
           if (url.includes('/issues/202')) {
-            return mockResponse({ closed_by: { id: 1001, login: 'adamant[bot]' } })
+            return mockResponse({ closed_by: { id: 1001, login: 'sanjeevani[bot]' } })
           }
           if (url.includes('/pulls/202') && init?.method === 'PATCH') {
             patchCalls++
@@ -3239,7 +3266,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-202',
+          head: 'sanjeevani/run-202',
           base: 'main',
           title: 'Fix',
           body: 'Body',
@@ -3257,7 +3284,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-202',
+          head: 'sanjeevani/run-202',
           base: 'main',
           title: 'Fix',
           body: 'Body',
@@ -3285,7 +3312,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
                 html_url: 'https://github.com/org/repo/pull/203',
                 state: 'closed',
                 merged: true,
-                head: { ref: 'adamant/run-203', sha: 'cand-203' },
+                head: { ref: 'sanjeevani/run-203', sha: 'cand-203' },
                 base: { ref: 'main', sha: 'base-sha' },
               },
             ])
@@ -3319,7 +3346,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-203',
+          head: 'sanjeevani/run-203',
           base: 'main',
           title: 'Fix',
           body: 'Body',
@@ -3336,7 +3363,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-203',
+          head: 'sanjeevani/run-203',
           base: 'main',
           title: 'Fix',
           body: 'Body',
@@ -3356,7 +3383,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       let userCalls = 0
       let currentClosedBy: { id: number; login: string; type?: string } = {
         id: 77777,
-        login: 'adamant[bot]',
+        login: 'sanjeevani[bot]',
         type: 'Bot',
       }
 
@@ -3366,11 +3393,11 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         }
         if (url.endsWith('/app')) {
           appCalls += 1
-          return mockResponse({ id: 1001, slug: 'adamant' })
+          return mockResponse({ id: 1001, slug: 'sanjeevani' })
         }
-        if (url.endsWith('/users/adamant%5Bbot%5D')) {
+        if (url.endsWith('/users/sanjeevani%5Bbot%5D')) {
           userCalls += 1
-          return mockResponse({ id: 77777, login: 'adamant[bot]', type: 'Bot' })
+          return mockResponse({ id: 77777, login: 'sanjeevani[bot]', type: 'Bot' })
         }
         if (url.includes('/pulls?')) {
           return mockResponse([
@@ -3379,7 +3406,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/301',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-301', sha: 'cand-301' },
+              head: { ref: 'sanjeevani/run-301', sha: 'cand-301' },
               base: { ref: 'main', sha: 'base-sha' },
             },
           ])
@@ -3394,7 +3421,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-301',
+        head: 'sanjeevani/run-301',
         expectedBase: 'main',
         candidateHeadSha: 'cand-301',
       })
@@ -3409,8 +3436,8 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         { id: 49699333, login: 'dependabot[bot]', type: 'Bot' },
         { id: 26384082, login: 'stale[bot]', type: 'Bot' },
         { id: 77777, login: 'dependabot[bot]', type: 'Bot' },
-        { id: 88888, login: 'adamant[bot]', type: 'Bot' },
-        { id: 77777, login: 'adamant[bot]', type: 'User' },
+        { id: 88888, login: 'sanjeevani[bot]', type: 'Bot' },
+        { id: 77777, login: 'sanjeevani[bot]', type: 'User' },
         { id: 99999, login: 'alice', type: 'User' },
       ]) {
         currentClosedBy = foreignBot
@@ -3418,7 +3445,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-301',
+          head: 'sanjeevani/run-301',
           expectedBase: 'main',
           candidateHeadSha: 'cand-301',
         })
@@ -3435,12 +3462,12 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       let userCalls = 0
       let closedBy: { id: number; login: string; type?: string } = {
         id: 88888,
-        login: 'Adamant-Custom[bot]',
+        login: 'Sanjeevani-Custom[bot]',
         type: 'Bot',
       }
 
       const client = createGitHubClient(
-        { ...TEST_CONFIG, appSlug: 'adamant-custom' },
+        { ...TEST_CONFIG, appSlug: 'sanjeevani-custom' },
         async (url) => {
           if (url.endsWith('/access_tokens')) {
             return mockResponse({ token: 'tok', expires_at: '2099-01-01T00:00:00Z' })
@@ -3449,9 +3476,9 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
             appCalls += 1
             return mockResponse({ id: 1001, slug: 'should-not-need' })
           }
-          if (url.endsWith('/users/adamant-custom%5Bbot%5D')) {
+          if (url.endsWith('/users/sanjeevani-custom%5Bbot%5D')) {
             userCalls += 1
-            return mockResponse({ id: 88888, login: 'adamant-custom[bot]', type: 'Bot' })
+            return mockResponse({ id: 88888, login: 'sanjeevani-custom[bot]', type: 'Bot' })
           }
           if (url.includes('/pulls?')) {
             return mockResponse([
@@ -3460,7 +3487,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
                 html_url: 'https://github.com/org/repo/pull/302',
                 state: 'closed',
                 merged: false,
-                head: { ref: 'adamant/run-302', sha: 'cand-302' },
+                head: { ref: 'sanjeevani/run-302', sha: 'cand-302' },
                 base: { ref: 'main', sha: 'base-sha' },
               },
             ])
@@ -3474,7 +3501,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-302',
+        head: 'sanjeevani/run-302',
         expectedBase: 'main',
         candidateHeadSha: 'cand-302',
       })
@@ -3482,12 +3509,12 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       assert.equal(appCalls, 0)
       assert.equal(userCalls, 1)
 
-      closedBy = { id: 99999, login: 'adamant[bot]', type: 'Bot' }
+      closedBy = { id: 99999, login: 'sanjeevani[bot]', type: 'Bot' }
       const wrongBot = await client.findPullRequestByHead({
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-302',
+        head: 'sanjeevani/run-302',
         expectedBase: 'main',
         candidateHeadSha: 'cand-302',
       })
@@ -3499,7 +3526,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       let userStatus = 404
       let closedBy: unknown = {
         id: 1001, // Intentionally matches TEST_CONFIG.appId! Must NEVER be trusted as bot user ID.
-        login: 'adamant[bot]',
+        login: 'sanjeevani[bot]',
         type: 'Bot',
       }
 
@@ -3509,12 +3536,12 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         }
         if (url.endsWith('/app')) {
           return appStatus === 200
-            ? mockResponse({ id: 1001, slug: 'adamant' })
+            ? mockResponse({ id: 1001, slug: 'sanjeevani' })
             : mockResponse({}, appStatus)
         }
-        if (url.endsWith('/users/adamant%5Bbot%5D')) {
+        if (url.endsWith('/users/sanjeevani%5Bbot%5D')) {
           return userStatus === 200
-            ? mockResponse({ id: 77777, login: 'adamant[bot]', type: 'Bot' })
+            ? mockResponse({ id: 77777, login: 'sanjeevani[bot]', type: 'Bot' })
             : mockResponse({}, userStatus)
         }
         if (url.includes('/pulls?')) {
@@ -3524,7 +3551,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/303',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-303', sha: 'cand-303' },
+              head: { ref: 'sanjeevani/run-303', sha: 'cand-303' },
               base: { ref: 'main', sha: 'base-sha' },
             },
           ])
@@ -3540,7 +3567,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-303',
+        head: 'sanjeevani/run-303',
         expectedBase: 'main',
         candidateHeadSha: 'cand-303',
         botAppId: '1001',
@@ -3554,7 +3581,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-303',
+        head: 'sanjeevani/run-303',
         expectedBase: 'main',
         candidateHeadSha: 'cand-303',
       })
@@ -3567,7 +3594,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-303',
+        head: 'sanjeevani/run-303',
         expectedBase: 'main',
         candidateHeadSha: 'cand-303',
       })
@@ -3576,8 +3603,8 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       // 4. Malformed closed_by or conflicting/malformed expected bot inputs fail closed
       for (const badClosedBy of [
         null,
-        { id: 0, login: 'adamant[bot]' },
-        { id: -5, login: 'adamant[bot]' },
+        { id: 0, login: 'sanjeevani[bot]' },
+        { id: -5, login: 'sanjeevani[bot]' },
         { id: 77777, login: '' },
       ]) {
         closedBy = badClosedBy
@@ -3585,19 +3612,19 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           installationId: 'inst-1',
           owner: 'org',
           name: 'repo',
-          head: 'adamant/run-303',
+          head: 'sanjeevani/run-303',
           expectedBase: 'main',
           candidateHeadSha: 'cand-303',
         })
         assert.equal(badActor?.outcomeReason, 'pr_closed_unverified')
       }
 
-      closedBy = { id: 77777, login: 'adamant[bot]', type: 'Bot' }
+      closedBy = { id: 77777, login: 'sanjeevani[bot]', type: 'Bot' }
       const mismatchedApp = await client.findPullRequestByHead({
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-303',
+        head: 'sanjeevani/run-303',
         expectedBase: 'main',
         candidateHeadSha: 'cand-303',
         botAppId: '9999',
@@ -3608,7 +3635,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-1',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/run-303',
+        head: 'sanjeevani/run-303',
         expectedBase: 'main',
         candidateHeadSha: 'cand-303',
         botLogin: 'alice',
@@ -3624,8 +3651,8 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         if (url.endsWith('/access_tokens')) {
           return mockResponse({ token: 'tok', expires_at: '2099-01-01T00:00:00Z' })
         }
-        if (url.endsWith('/users/adamant%5Bbot%5D')) {
-          return mockResponse({ id: 77777, login: 'adamant[bot]', type: 'Bot' })
+        if (url.endsWith('/users/sanjeevani%5Bbot%5D')) {
+          return mockResponse({ id: 77777, login: 'sanjeevani[bot]', type: 'Bot' })
         }
         if (url.includes('/pulls?')) {
           return mockResponse([
@@ -3634,7 +3661,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/304',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/run-304', sha: 'cand-304' },
+              head: { ref: 'sanjeevani/run-304', sha: 'cand-304' },
               base: { ref: 'main', sha: 'base-sha' },
             },
           ])
@@ -3658,7 +3685,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       })
 
       const workspace = {
-        agentBranch: 'adamant/run-304',
+        agentBranch: 'sanjeevani/run-304',
         async getHeadSha() {
           return 'cand-304'
         },
@@ -3673,24 +3700,24 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           baseSha: 'base-sha',
           defaultBranch: 'main',
           botAppId: '1001',
-          botLogin: 'adamant[bot]',
+          botLogin: 'sanjeevani[bot]',
         },
         workspace,
         client,
       )
 
-      const deniedOtherBot = await provider.findPr?.('adamant/run-304')
+      const deniedOtherBot = await provider.findPr?.('sanjeevani/run-304')
       assert.equal(deniedOtherBot?.closedByMaintainer, true)
-      const blockedOpen = await provider.openPr('adamant/run-304', 'main', 'Fix', 'Body')
+      const blockedOpen = await provider.openPr('sanjeevani/run-304', 'main', 'Fix', 'Body')
       assert.equal(blockedOpen.state, 'closed')
       assert.equal(blockedOpen.closedByMaintainer, true)
       assert.equal(createPrCalls, 0)
       assert.equal(patchPrCalls, 0)
 
-      currentClosedBy = { id: 77777, login: 'adamant[bot]', type: 'Bot' }
-      const allowedExactBot = await provider.findPr?.('adamant/run-304')
+      currentClosedBy = { id: 77777, login: 'sanjeevani[bot]', type: 'Bot' }
+      const allowedExactBot = await provider.findPr?.('sanjeevani/run-304')
       assert.equal(allowedExactBot?.closedByMaintainer, false)
-      const reopened = await provider.openPr('adamant/run-304', 'main', 'Fix', 'Body')
+      const reopened = await provider.openPr('sanjeevani/run-304', 'main', 'Fix', 'Body')
       assert.equal(reopened.number, 304)
       assert.equal(reopened.state, 'open')
       assert.equal(patchPrCalls, 1)
@@ -3729,7 +3756,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       try {
         process.env.GITHUB_APP_ID = '1001'
         process.env.GITHUB_APP_PRIVATE_KEY = privateKey
-        process.env.GITHUB_APP_SLUG = 'adamant-prod'
+        process.env.GITHUB_APP_SLUG = 'sanjeevani-prod'
         process.env.GITHUB_APP_BOT_USER_ID = '77777'
 
         const providers = createRunProviders({
@@ -3746,11 +3773,11 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
           github: spyGitHub,
         })
 
-        await providers.git.findPr?.('adamant/run-19-wire')
+        await providers.git.findPr?.('sanjeevani/run-19-wire')
         assert.deepEqual(observedInputs, [
           {
             botAppId: '1001',
-            botLogin: 'adamant-prod[bot]',
+            botLogin: 'sanjeevani-prod[bot]',
             botUserId: '77777',
           },
         ])
@@ -3774,13 +3801,13 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       //
       // This test verifies:
       //   Case 1: A third-party [bot] actor with a DIFFERENT numeric ID than the
-      //           configured botUserId is NOT classified as Adamant (isBot = false),
+      //           configured botUserId is NOT classified as Sanjeevani (isBot = false),
       //           even though it has a valid [bot] login suffix.
       //   Case 2: When the numeric ID matches the configured botUserId and no
-      //           expected login is set, the actor IS classified as Adamant (isBot = true),
+      //           expected login is set, the actor IS classified as Sanjeevani (isBot = true),
       //           since the numeric ID is the authoritative proof.
       //   Case 3: When an expected botLogin IS provided, an actor with a matching
-      //           numeric ID but WRONG login is NOT classified as Adamant.
+      //           numeric ID but WRONG login is NOT classified as Sanjeevani.
 
       // ── Case 1: mismatched numeric ID ────────────────────────────────────
       const fetchImpl = async (url: string): Promise<Response> => {
@@ -3794,7 +3821,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/500',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/f002-run', sha: 'cand-f002' },
+              head: { ref: 'sanjeevani/f002-run', sha: 'cand-f002' },
               base: { ref: 'main', sha: 'base-f002' },
             },
           ])
@@ -3813,7 +3840,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-f002',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/f002-run',
+        head: 'sanjeevani/f002-run',
         expectedBase: 'main',
         candidateHeadSha: 'cand-f002',
         botUserId: 99999,
@@ -3822,7 +3849,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       assert.notEqual(
         mismatch?.closedByMaintainer,
         false,
-        'Case 1: third-party bot with wrong numeric ID must not be classified as Adamant',
+        'Case 1: third-party bot with wrong numeric ID must not be classified as Sanjeevani',
       )
 
       // ── Case 2: matching numeric ID, null expected login → isBot = true ──
@@ -3837,7 +3864,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/501',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/f002-run-b', sha: 'cand-f002b' },
+              head: { ref: 'sanjeevani/f002-run-b', sha: 'cand-f002b' },
               base: { ref: 'main', sha: 'base-f002b' },
             },
           ])
@@ -3856,7 +3883,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-f002b',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/f002-run-b',
+        head: 'sanjeevani/f002-run-b',
         expectedBase: 'main',
         candidateHeadSha: 'cand-f002b',
         // No botLogin → expectedIdentity.botLogin === null
@@ -3866,7 +3893,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
       assert.equal(
         sameIdResult?.closedByMaintainer,
         false,
-        'Case 2: matching numeric ID with null expected login must be classified as Adamant',
+        'Case 2: matching numeric ID with null expected login must be classified as Sanjeevani',
       )
 
       // ── Case 3: matching numeric ID but wrong login → isBot = false ──────
@@ -3881,7 +3908,7 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
               html_url: 'https://github.com/org/repo/pull/502',
               state: 'closed',
               merged: false,
-              head: { ref: 'adamant/f002-run-c', sha: 'cand-f002c' },
+              head: { ref: 'sanjeevani/f002-run-c', sha: 'cand-f002c' },
               base: { ref: 'main', sha: 'base-f002c' },
             },
           ])
@@ -3901,17 +3928,17 @@ describe('US-08 Phase 3: Idempotent GitHub PR Gateway & Conflict Reconciliation'
         installationId: 'inst-f002c',
         owner: 'org',
         name: 'repo',
-        head: 'adamant/f002-run-c',
+        head: 'sanjeevani/f002-run-c',
         expectedBase: 'main',
         candidateHeadSha: 'cand-f002c',
         botUserId: 77001,
-        // Expected login is 'adamant[bot]' — actor has a different login
-        botLogin: 'adamant[bot]',
+        // Expected login is 'sanjeevani[bot]' — actor has a different login
+        botLogin: 'sanjeevani[bot]',
       })
       assert.notEqual(
         wrongLoginResult?.closedByMaintainer,
         false,
-        'Case 3: matching numeric ID but wrong login must not be classified as Adamant when login is configured',
+        'Case 3: matching numeric ID but wrong login must not be classified as Sanjeevani when login is configured',
       )
     })
   })

@@ -150,7 +150,7 @@ function isWhollyInView(scroller: HTMLElement, box: BoxRect): boolean {
 
 /**
  * A layout-editor session tab never joins the sheet, so no join slides
- * into or out of it. Every Adamant tab joins (there is no editor); the
+ * into or out of it. Every Sanjeevani tab joins (there is no editor); the
  * predicate stays so the travel logic below is unchanged.
  */
 function joinsSheet(_item: StripItem | undefined): boolean {

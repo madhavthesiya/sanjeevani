@@ -10,7 +10,7 @@ import {
   Split,
   type LucideIcon,
 } from 'lucide-react'
-import { type AgentMode } from '@adamant/desktop-contract'
+import { type AgentMode } from '@sanjeevani/desktop-contract'
 import { type SettingsSectionId } from '@/lib/settings-sections'
 import { type AccessMode } from '@/stores/composer/composer-store'
 import { getSystemTabModalApi } from '@/stores/tabs/system-tab-modal-bridge'
@@ -110,7 +110,7 @@ export interface MergeModeOption {
 const MANUAL_MERGE: MergeModeOption = {
   id: 'manual',
   label: 'Manual review',
-  description: 'Adamant opens the pull request and waits for you.',
+  description: 'Sanjeevani opens the pull request and waits for you.',
   icon: GitPullRequest,
 }
 
@@ -118,7 +118,7 @@ export const MERGE_MODE_OPTIONS: ReadonlyArray<MergeModeOption> = [
   {
     id: 'auto',
     label: 'Auto-merge',
-    description: 'Adamant merges its own pull request once the sandbox passes.',
+    description: 'Sanjeevani merges its own pull request once the sandbox passes.',
     icon: GitMerge,
   },
   MANUAL_MERGE,

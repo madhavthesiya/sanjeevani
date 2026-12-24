@@ -1,4 +1,4 @@
-import type { DetectedShell } from '@adamant/desktop-contract'
+import type { DetectedShell } from '@sanjeevani/desktop-contract'
 
 /**
  * Which shell programs a terminal may start. The renderer only ever names one by the `id` given

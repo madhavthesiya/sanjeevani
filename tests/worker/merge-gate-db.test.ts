@@ -18,17 +18,17 @@ import { createPostgresRecorder } from '../../server/worker/recorder.ts'
 import { createRunStore } from '../../server/worker/runs.ts'
 
 /**
- * The SQL half of the merge gate. Runs only when ADAMANT_TEST_DATABASE_URL
+ * The SQL half of the merge gate. Runs only when SANJEEVANI_TEST_DATABASE_URL
  * names a scratch database, which it migrates and writes to. Its rows are
  * deleted afterwards, but never point it at a database whose data matters.
  */
-const url = process.env.ADAMANT_TEST_DATABASE_URL
+const url = process.env.SANJEEVANI_TEST_DATABASE_URL
 
 const HEAD_SHA = 'ab12'.repeat(10)
 
 describe(
   'merge gate on Postgres',
-  { skip: url ? false : 'ADAMANT_TEST_DATABASE_URL is not set' },
+  { skip: url ? false : 'SANJEEVANI_TEST_DATABASE_URL is not set' },
   () => {
     let database: Db | undefined
     const installationIds: string[] = []
@@ -65,7 +65,7 @@ describe(
       await database.$client.end()
     })
 
-    /** A signed-in Adamant user with this GitHub id and merge setting. */
+    /** A signed-in Sanjeevani user with this GitHub id and merge setting. */
     async function addGithubUser(githubId: number, autoMerge: boolean) {
       const [user] = await db()
         .insert(users)
@@ -113,7 +113,7 @@ describe(
         .values({
           repositoryId: repository.id,
           sourceSha: 'deadbeef',
-          targetBranch: 'adamant/pending',
+          targetBranch: 'sanjeevani/pending',
           status: 'running',
         })
         .returning({ id: runs.id })

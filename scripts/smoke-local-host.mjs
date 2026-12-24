@@ -9,14 +9,14 @@ import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
-const directory = mkdtempSync(path.join(tmpdir(), 'adamant-host-smoke-'))
+const directory = mkdtempSync(path.join(tmpdir(), 'sanjeevani-host-smoke-'))
 const repository = path.join(directory, 'repository')
 mkdirSync(repository)
 const git = (args) =>
   execFileSync('git', ['-c', 'core.hooksPath=', ...args], { cwd: repository, stdio: 'pipe' })
 git(['init'])
-git(['config', 'user.name', 'Adamant test'])
-git(['config', 'user.email', 'adamant-test@example.com'])
+git(['config', 'user.name', 'Sanjeevani test'])
+git(['config', 'user.email', 'sanjeevani-test@example.com'])
 writeFileSync(path.join(repository, 'source.ts'), 'export const value = 1\n')
 git(['add', 'source.ts'])
 git(['commit', '-m', 'Test fixture'])

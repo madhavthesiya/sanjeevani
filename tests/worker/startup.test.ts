@@ -654,7 +654,7 @@ describe('worker', () => {
       /workspace root is not writable/,
     )
 
-    // The reason is what `adamant run` shows; the stack stays in the worker log.
+    // The reason is what `sanjeevani run` shows; the stack stays in the worker log.
     assert.deepEqual(finished, [['failed', 'workspace root is not writable']])
   })
 
@@ -669,7 +669,7 @@ describe('worker', () => {
           deps({
             createTools: () => {
               throw new Error(
-                'Clone failed: https://x-access-token@github.com/acme/demo.git into /var/adamant/run-1/src',
+                'Clone failed: https://x-access-token@github.com/acme/demo.git into /var/sanjeevani/run-1/src',
               )
             },
             markFinished: async (_runId, status, reason) => void finished.push([status, reason]),
@@ -731,17 +731,17 @@ describe('worker', () => {
 
   it('runs more than one heal at a time unless told otherwise', () => {
     assert.equal(readConcurrency({}), 2)
-    assert.equal(readConcurrency({ ADAMANT_WORKER_CONCURRENCY: '6' }), 6)
+    assert.equal(readConcurrency({ SANJEEVANI_WORKER_CONCURRENCY: '6' }), 6)
     for (const bad of ['0', '-1', '1.5', 'many']) {
-      assert.equal(readConcurrency({ ADAMANT_WORKER_CONCURRENCY: bad }), 2, bad)
+      assert.equal(readConcurrency({ SANJEEVANI_WORKER_CONCURRENCY: bad }), 2, bad)
     }
   })
 
   it('uses a direct database session for Graphile Worker notifications', () => {
-    const pooled = 'postgres://worker@ep-test-pooler.example.test/adamant'
-    const direct = 'postgres://worker@ep-test.example.test/adamant'
-    const explicit = 'postgres://worker@db.example.test/adamant'
-    const local = 'postgres://worker@localhost/adamant'
+    const pooled = 'postgres://worker@ep-test-pooler.example.test/sanjeevani'
+    const direct = 'postgres://worker@ep-test.example.test/sanjeevani'
+    const explicit = 'postgres://worker@db.example.test/sanjeevani'
+    const local = 'postgres://worker@localhost/sanjeevani'
     assert.equal(readWorkerDatabaseUrl({ NEON_DATABASE_URL: pooled }), direct)
     assert.equal(
       readWorkerDatabaseUrl({ NEON_DATABASE_URL: pooled, NEON_DATABASE_URL_UNPOOLED: explicit }),
@@ -753,23 +753,23 @@ describe('worker', () => {
 
   it('puts worktrees where the sandbox host can mount them when configured', () => {
     assert.equal(
-      readWorkspaceRoot({ ADAMANT_WORKSPACE_ROOT: '/var/lib/adamant' }),
-      '/var/lib/adamant',
+      readWorkspaceRoot({ SANJEEVANI_WORKSPACE_ROOT: '/var/lib/sanjeevani' }),
+      '/var/lib/sanjeevani',
     )
-    assert.match(readWorkspaceRoot({}), /adamant-workspaces$/)
+    assert.match(readWorkspaceRoot({}), /sanjeevani-workspaces$/)
   })
 
   it('keeps package caches under the workspace root unless told otherwise', () => {
     assert.equal(
-      readSandboxCacheRoot('/var/lib/adamant', {}),
-      path.join('/var/lib/adamant', '.cache'),
+      readSandboxCacheRoot('/var/lib/sanjeevani', {}),
+      path.join('/var/lib/sanjeevani', '.cache'),
     )
     assert.equal(
-      readSandboxCacheRoot('/var/lib/adamant', { ADAMANT_SANDBOX_CACHE_ROOT: '/mnt/cache' }),
+      readSandboxCacheRoot('/var/lib/sanjeevani', { SANJEEVANI_SANDBOX_CACHE_ROOT: '/mnt/cache' }),
       '/mnt/cache',
     )
     assert.equal(
-      readSandboxCacheRoot('/var/lib/adamant', { ADAMANT_SANDBOX_CACHE_ROOT: 'none' }),
+      readSandboxCacheRoot('/var/lib/sanjeevani', { SANJEEVANI_SANDBOX_CACHE_ROOT: 'none' }),
       null,
     )
   })
@@ -777,8 +777,11 @@ describe('worker', () => {
   it('evicts idle caches after two weeks unless told otherwise', () => {
     const day = 24 * 60 * 60_000
     assert.equal(readSandboxCacheMaxAgeMs({}), 14 * day)
-    assert.equal(readSandboxCacheMaxAgeMs({ ADAMANT_SANDBOX_CACHE_MAX_AGE_DAYS: '3' }), 3 * day)
-    assert.equal(readSandboxCacheMaxAgeMs({ ADAMANT_SANDBOX_CACHE_MAX_AGE_DAYS: 'soon' }), 14 * day)
+    assert.equal(readSandboxCacheMaxAgeMs({ SANJEEVANI_SANDBOX_CACHE_MAX_AGE_DAYS: '3' }), 3 * day)
+    assert.equal(
+      readSandboxCacheMaxAgeMs({ SANJEEVANI_SANDBOX_CACHE_MAX_AGE_DAYS: 'soon' }),
+      14 * day,
+    )
   })
 
   it('refuses to start without DATABASE_URL', async () => {
@@ -798,6 +801,6 @@ describe('worker', () => {
 
     const code = await new Promise<number | null>((resolve) => proc.on('close', resolve))
     assert.equal(code, 1)
-    assert.match(stderr, /DATABASE_URL is required to start @adamant\/worker/)
+    assert.match(stderr, /DATABASE_URL is required to start @sanjeevani\/worker/)
   })
 })

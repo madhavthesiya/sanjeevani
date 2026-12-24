@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { PROVIDER_DEFINITIONS, type ProviderUnavailableReason } from '@adamant/contract'
+import { PROVIDER_DEFINITIONS, type ProviderUnavailableReason } from '@sanjeevani/contract'
 import { neonGatewayOptions } from '../../../neon/gateway.ts'
 import { type ModelEndpoint } from '../adapter.ts'
 
@@ -220,18 +220,18 @@ export function readSyncedCodexLogin(
   env: NodeJS.ProcessEnv = process.env,
   nowMs = Date.now(),
 ): ModelEndpoint | undefined {
-  const apiKey = env.ADAMANT_CODEX_ACCESS_TOKEN?.trim()
-  const accountId = env.ADAMANT_CODEX_ACCOUNT_ID?.trim()
+  const apiKey = env.SANJEEVANI_CODEX_ACCESS_TOKEN?.trim()
+  const accountId = env.SANJEEVANI_CODEX_ACCOUNT_ID?.trim()
   if (!apiKey || !accountId) return undefined
   if (!tokenStillValid(apiKey, nowMs)) {
     throw new SubscriptionExpiredError(
-      'The Codex login Adamant has for you expired. Open Adamant on your computer while signed in to the Codex CLI so it sends the current one, then retry the heal.',
+      'The Codex login Sanjeevani has for you expired. Open Sanjeevani on your computer while signed in to the Codex CLI so it sends the current one, then retry the heal.',
     )
   }
   // The desktop sends the CLI's model with the login. A worker that only has the token still
   // prefers a model on its own Codex home, and never the API name `gpt-6`.
   const home = codexHome(env)
-  const model = acceptedAccountModel(env.ADAMANT_CODEX_MODEL?.trim()) ?? localAccountModel(home)
+  const model = acceptedAccountModel(env.SANJEEVANI_CODEX_MODEL?.trim()) ?? localAccountModel(home)
   return {
     apiKey,
     baseURL: CODEX_RESPONSES_BASE,

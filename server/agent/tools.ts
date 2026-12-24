@@ -89,7 +89,7 @@ export class SecureGitClient {
 
   /** The only branch this run may write. Computed here, never passed by the model. */
   get agentBranch(): string {
-    return `adamant/${this.runId}`
+    return `sanjeevani/${this.runId}`
   }
 
   async fetch(repo: { owner: string; name: string }): Promise<void> {

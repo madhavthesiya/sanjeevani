@@ -34,23 +34,23 @@ function applyCodeFontSize(size: number): void {
 function applyUiFontFamily(family: string | null): void {
   const style = window.document.documentElement.style
   if (family === null) {
-    style.removeProperty('--adamant-font-ui')
+    style.removeProperty('--sanjeevani-font-ui')
     return
   }
-  style.setProperty('--adamant-font-ui', buildFontFamilyValue(family, DEFAULT_UI_FONT_STACK))
+  style.setProperty('--sanjeevani-font-ui', buildFontFamilyValue(family, DEFAULT_UI_FONT_STACK))
 }
 
 function applyCodeFontFamily(family: string | null): void {
   const style = window.document.documentElement.style
   if (family === null) {
-    style.removeProperty('--adamant-font-mono')
-    style.removeProperty('--adamant-font-editor')
+    style.removeProperty('--sanjeevani-font-mono')
+    style.removeProperty('--sanjeevani-font-editor')
     return
   }
   const value = buildFontFamilyValue(family, DEFAULT_MONO_FONT_STACK)
-  style.setProperty('--adamant-font-mono', value)
+  style.setProperty('--sanjeevani-font-mono', value)
   // A chosen code font is the editor's too; without one the editor keeps VS Code's face.
-  style.setProperty('--adamant-font-editor', value)
+  style.setProperty('--sanjeevani-font-editor', value)
 }
 
 export function ThemeProvider(props: ThemeProviderProps) {

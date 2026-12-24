@@ -88,7 +88,7 @@ export async function moveWorkspacePath(folder: string, from: string, to: string
     const renamingCase =
       differsOnlyInCase(from, to) && existing.ino === same.ino && existing.dev === same.dev
     if (!renamingCase) throw new Error('Something with that name is already there.')
-    const hop = join(dirname(source), `.${randomUUID()}.adamant-rename`)
+    const hop = join(dirname(source), `.${randomUUID()}.sanjeevani-rename`)
     await rename(source, hop)
     await rename(hop, target)
     return

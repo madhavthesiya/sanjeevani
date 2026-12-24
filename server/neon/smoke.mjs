@@ -23,7 +23,7 @@ if (missing.length) {
 }
 const authUrl = process.env.NEON_AUTH_BASE_URL.replace(/\/+$/, '')
 const apiUrl = (
-  process.env.ADAMANT_API_URL ||
+  process.env.SANJEEVANI_API_URL ||
   process.env.NEON_FUNCTION_URL ||
   'http://127.0.0.1:8787/cloud'
 ).replace(/\/+$/, '')
@@ -44,7 +44,7 @@ const generatedAccounts = suppliedCredentials.length === 0
 const credentials = [1, 2].map((index) =>
   generatedAccounts
     ? {
-        email: `adamant-smoke-${randomUUID()}@example.com`,
+        email: `sanjeevani-smoke-${randomUUID()}@example.com`,
         password: `Aa1!${randomBytes(24).toString('base64url')}`,
       }
     : {
@@ -102,7 +102,7 @@ async function run() {
       const signup = await jar.request('/sign-up/email', {
         email,
         password,
-        name: `Adamant smoke ${index}`,
+        name: `Sanjeevani smoke ${index}`,
       })
       check(`account ${index} signup`, signup.ok)
       if (!signup.ok)

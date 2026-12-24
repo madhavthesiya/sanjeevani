@@ -98,7 +98,7 @@ describe('worker logger', () => {
       lease_token: '2f1c6a1e-3c2b-4f7a-9d55-1a2b3c4d5e6f',
       authorization: 'token abc',
       error: 'fetch https://x-access-token:ghs_abcdefghijklmnopqrstuvwxyz0123@github.com failed',
-      database: 'postgres://adamant:hunter2-secret@db.example.com/app',
+      database: 'postgres://sanjeevani:hunter2-secret@db.example.com/app',
       // Counters and keys that only look like credentials stay readable.
       inputTokens: 1200,
       idempotencyKey: 'security:finding-1:abc',

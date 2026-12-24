@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { RefreshCw, RotateCcw } from 'lucide-react'
-import { type DetectedShell } from '@adamant/desktop-contract'
+import { type DetectedShell } from '@sanjeevani/desktop-contract'
 import { EnvironmentVariablesEditor } from '@/components/settings/controls/environment-variables-editor'
 import { ShellArgumentChips } from '@/components/settings/controls/shell-argument-chips'
 import { SHELL } from '@/components/settings/panels/shell-settings.definitions'
@@ -180,7 +180,8 @@ export function ShellSettingsPanel(): ReactNode {
             <p className="max-w-[72ch] text-pretty">
               Added to the environment every new terminal starts with. Your shell profile runs after
               that, so a variable it sets itself keeps the profile’s value. Values are saved as
-              plain text in Adamant’s settings on this computer: keep secrets in your shell profile.
+              plain text in Sanjeevani’s settings on this computer: keep secrets in your shell
+              profile.
             </p>
           </div>
           <div className={compact ? 'p-4' : 'p-5'}>

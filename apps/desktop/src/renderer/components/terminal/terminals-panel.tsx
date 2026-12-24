@@ -8,7 +8,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { TERMINAL_LIMIT, type TerminalInfo } from '@adamant/desktop-contract'
+import { TERMINAL_LIMIT, type TerminalInfo } from '@sanjeevani/desktop-contract'
 import { MutedAgentSpinner } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
 import {

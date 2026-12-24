@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Minus, Plus } from 'lucide-react'
-import { MAX_HEALS_PER_DAY_LIMIT, type RepositoryHealStatus } from '@adamant/desktop-contract'
+import { MAX_HEALS_PER_DAY_LIMIT, type RepositoryHealStatus } from '@sanjeevani/desktop-contract'
 import { Button } from '@/components/ui/button'
 
 /** A clock time for a moment within the next day, in the user's locale. */

@@ -5,7 +5,7 @@ import {
   type MergeMethod,
   type PullRequestCheckState,
   type PullRequestDetail,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { redactText } from '../../../../server/shared/redact.ts'
 
 /**
@@ -19,8 +19,8 @@ const FULL_SHA = /^[0-9a-f]{40}$/i
 const MAX_DIFF_BYTES = 1024 * 1024
 const READ_TIMEOUT_MS = 20_000
 const MERGE_TIMEOUT_MS = 60_000
-const RESERVED_BRANCH = 'adamant/'
-// GitHub's own order of preference; mirrors MERGE_METHODS in @adamant/desktop-contract.
+const RESERVED_BRANCH = 'sanjeevani/'
+// GitHub's own order of preference; mirrors MERGE_METHODS in @sanjeevani/desktop-contract.
 const MERGE_METHODS: readonly MergeMethod[] = ['squash', 'merge', 'rebase']
 
 export type GhResult =
@@ -205,7 +205,7 @@ export function checkState(check: z.infer<typeof Check>): PullRequestCheckState 
   return 'pending'
 }
 
-/** Why the user cannot merge from Adamant, or null when they can try. GitHub has the last word. */
+/** Why the user cannot merge from Sanjeevani, or null when they can try. GitHub has the last word. */
 export function mergeBlockedReason(input: {
   readonly state: PullRequestDetail['state']
   readonly draft: boolean
@@ -216,7 +216,7 @@ export function mergeBlockedReason(input: {
   if (input.state === 'MERGED') return 'Already merged.'
   if (input.state === 'CLOSED') return 'This pull request is closed.'
   if (input.headBranch.startsWith(RESERVED_BRANCH))
-    return 'Adamant’s fixes merge through their heal review, after a passing sandbox result.'
+    return 'Sanjeevani’s fixes merge through their heal review, after a passing sandbox result.'
   if (!['ADMIN', 'MAINTAIN', 'WRITE'].includes(input.permission ?? ''))
     return 'You need write access to this repository to merge.'
   if (input.draft) return 'Drafts cannot be merged. Mark it ready for review on GitHub first.'

@@ -1,4 +1,4 @@
-import { type AdamantApi, type TerminalInfo } from '@adamant/desktop-contract'
+import { type SanjeevaniApi, type TerminalInfo } from '@sanjeevani/desktop-contract'
 import { bridgeMessage } from '@/lib/api/data-client'
 import { createReplayGate, type ReplayGate } from '@/lib/terminal/replay-gate'
 import { chunkInput, INPUT_CHUNK_LENGTH } from '@/lib/terminal/terminal-input'
@@ -30,7 +30,7 @@ export interface TerminalStream {
 const gates = new Map<string, Set<ReplayGate>>()
 let stopListening: (() => void) | null = null
 
-function listen(bridge: AdamantApi): void {
+function listen(bridge: SanjeevaniApi): void {
   if (stopListening !== null) return
   stopListening = bridge.onTerminalData((event) => {
     const open = gates.get(event.terminalId)
@@ -52,7 +52,7 @@ function listen(bridge: AdamantApi): void {
  * Main keeps sending until the last pane showing the terminal closes its stream.
  */
 export function openTerminalStream(
-  bridge: AdamantApi,
+  bridge: SanjeevaniApi,
   terminalId: string,
   handlers: TerminalStreamHandlers,
 ): TerminalStream {

@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { type HealEffort, type HealProvider } from '@adamant/contract'
+import { type HealEffort, type HealProvider } from '@sanjeevani/contract'
 import { sandboxOwner } from '../../sandbox/owner.ts'
 import { LlmTruncatedError, type RepairProvider, type SandboxProvider } from '../deps.ts'
 import { redactText, type RunRecorder } from '../recorder.ts'

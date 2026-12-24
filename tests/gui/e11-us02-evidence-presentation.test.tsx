@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 import { HealPullRequestPane } from '@/components/heals/panes/pull-request-pane'
 import { buildReviewPacket } from '@/lib/heals/review-packet'
 import { renderWithProviders } from './test-utils'
@@ -12,7 +12,7 @@ function makeDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
       id: 'run-us02',
       repositoryId: 'repo-1',
       sourceSha: 'deadbeef1234567890',
-      targetBranch: 'adamant/run-us02',
+      targetBranch: 'sanjeevani/run-us02',
       status: 'awaiting_hitl',
       kind: 'ci',
       version: 2,
@@ -40,7 +40,7 @@ function makeDetail(overrides: Partial<ApiRunDetail> = {}): ApiRunDetail {
     ],
     prPublication: {
       number: 77,
-      url: 'https://github.com/vaishcodescape/adamant/pull/77',
+      url: 'https://github.com/vaishcodescape/sanjeevani/pull/77',
       headSha: 'abc1234',
       body: '## Summary\nFixes edge case',
     },
@@ -78,13 +78,13 @@ describe('GUI: E11 US-02 Repair Evidence Presentation', () => {
           failureSummary: '1 assertion still failed under strict mode',
         },
         gitPublication: {
-          branch: 'adamant/run-us02',
+          branch: 'sanjeevani/run-us02',
           patchApplied: true,
           commitCreated: true,
           pushedHeadSha: 'abc1234',
           remoteReconciled: true,
           prNumber: 77,
-          prUrl: 'https://github.com/vaishcodescape/adamant/pull/77',
+          prUrl: 'https://github.com/vaishcodescape/sanjeevani/pull/77',
           operations: [],
           failures: [],
         },
@@ -94,12 +94,12 @@ describe('GUI: E11 US-02 Repair Evidence Presentation', () => {
       },
     })
 
-    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'adamant' })
+    const packet = buildReviewPacket(detail, { owner: 'vaishcodescape', name: 'sanjeevani' })
     renderWithProviders(
       <HealPullRequestPane
         publication={detail.prPublication}
         status={detail.run.status}
-        repository={{ owner: 'vaishcodescape', name: 'adamant' }}
+        repository={{ owner: 'vaishcodescape', name: 'sanjeevani' }}
         branch={detail.run.targetBranch}
         packet={packet}
         onOpenPane={onOpenPane}

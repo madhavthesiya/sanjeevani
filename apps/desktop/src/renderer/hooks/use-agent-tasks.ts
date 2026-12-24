@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { type AgentTaskRun } from '@adamant/desktop-contract'
+import { type AgentTaskRun } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { activeProviderId } from '@/lib/providers/provider-enablement'
 import { useProviderModels } from '@/hooks/api/use-provider-profiles'

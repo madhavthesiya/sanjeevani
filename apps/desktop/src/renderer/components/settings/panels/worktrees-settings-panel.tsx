@@ -12,7 +12,11 @@ import {
   SquareArrowOutUpRight,
   Trash2,
 } from 'lucide-react'
-import { type Workspace, type WorkspaceWorktrees, type Worktree } from '@adamant/desktop-contract'
+import {
+  type Workspace,
+  type WorkspaceWorktrees,
+  type Worktree,
+} from '@sanjeevani/desktop-contract'
 import { SettingsGroup } from '@/components/settings/settings-group'
 import { SettingsPanelShell } from '@/components/settings/settings-panel-shell'
 import { GENERAL } from '@/components/settings/panels/general-settings.definitions'
@@ -64,7 +68,7 @@ const NO_GROUPS: ReadonlyArray<WorkspaceWorktrees> = []
 
 /**
  * Settings ▸ Worktrees: the folders the user added, and every worktree git lists for each, with
- * what stands in the way of removing it. Only a worktree Adamant created, with nothing
+ * what stands in the way of removing it. Only a worktree Sanjeevani created, with nothing
  * uncommitted in it, can be removed from here; main checks that again before it runs git.
  */
 export function WorktreesSettingsPanel(): ReactNode {
@@ -575,7 +579,7 @@ function WorktreeRow(props: {
   const padding = useRowPadding()
   const branch = worktreeBranchLabel(worktree)
   const fact = worktreeChangesFact(worktree)
-  // Offered for every worktree Adamant created; the dialog says why when it cannot go through.
+  // Offered for every worktree Sanjeevani created; the dialog says why when it cannot go through.
   const removable = worktree.managed && !worktree.isMain
   const openWorkspace = useOpenWorkspace()
   return (

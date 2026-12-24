@@ -13,7 +13,7 @@ import {
   type RunControlRequest,
   type RunListQuery,
   type RunStatus,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import * as api from '../api-client'
 import { localHealActivityMessage } from '../heal-activity.mts'
 import { localFailedChecks, localFailure } from '../local-heal'
@@ -48,7 +48,7 @@ function choiceOf(choice: {
 function resolveWorkspacePath(repoPath?: string): string {
   const registered = registeredWorkspacePaths()
   if (repoPath && registered.includes(repoPath)) return repoPath
-  throw new Error('Choose a repository you have added to Adamant to heal locally')
+  throw new Error('Choose a repository you have added to Sanjeevani to heal locally')
 }
 
 function createRunRequest(value: unknown): CreateRunRequest {
@@ -272,7 +272,7 @@ export function registerRunsIpc(): void {
           ...(failure.logs.length > 0 ? { failureLogs: failure.logs } : {}),
           failedChecks: () => localFailedChecks(targetPath, input.sourceSha, failure.steps),
           setRunKind: () => api.setLocalRunKind(run.id).catch(() => undefined),
-          cacheDir: join(tmpdir(), 'adamant-sandbox-cache', run.repositoryId),
+          cacheDir: join(tmpdir(), 'sanjeevani-sandbox-cache', run.repositoryId),
         })
         .then(async (result) => {
           // Nothing else would end a run the runner gave up on: it would stay queued on the server.

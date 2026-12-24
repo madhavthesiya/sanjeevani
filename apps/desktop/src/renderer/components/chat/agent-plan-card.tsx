@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Check, CircleDashed, FileDiff, ListTree, Play, Square, X } from 'lucide-react'
-import { type AgentPlanTask, type AgentTaskStatus } from '@adamant/desktop-contract'
+import { type AgentPlanTask, type AgentTaskStatus } from '@sanjeevani/desktop-contract'
 import { MarkdownText } from '@/components/chat/markdown-text'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'

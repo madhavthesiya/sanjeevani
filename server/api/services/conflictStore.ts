@@ -7,7 +7,7 @@ import {
   type ConflictResolution,
   type ConflictSettings,
   type ResolveConflictRequest,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import {
   conflictResolutions,
   prPublications,

@@ -7,15 +7,14 @@ Node.js 22.16+, pnpm 10+ and Postgres.
 ```bash
 pnpm install
 cp .env.example .env                        # DATABASE_URL, then the GitHub App and OAuth values
-pnpm --filter @adamant/server db:migrate
+pnpm --filter @sanjeevani/server db:migrate
 pnpm dev
 ```
 
-`pnpm dev` runs the renderer with hot reload and Electron against the hosted API
-(`https://srv2150203.hstgr.cloud`). To work on the server, set `ADAMANT_API_URL=http://localhost:8787`
-(in `.env` or the shell): `pnpm dev` then also runs the API on that port and the worker (each restarted
+`pnpm dev` runs the renderer with hot reload, and Electron against the local API at
+`http://localhost:8787` (`SANJEEVANI_API_URL` in `.env` or the shell names another): `pnpm dev` also runs the API on that port and the worker (each restarted
 when its code changes, output prefixed `[api]` and `[worker]`), and Electron opens once the API
-answers. An API already running on that port is used as it is. `ADAMANT_DEV_WORKER=off` keeps the
+answers. An API already running on that port is used as it is. `SANJEEVANI_DEV_WORKER=off` keeps the
 worker out.
 
 The task list is [docs/tasks.md](docs/tasks.md). Layout and
@@ -25,7 +24,7 @@ security: [AGENTS.md](.agents/skills/AGENTS.md) (applies to people as well as ag
 
 1. **Open or pick an issue** using the bug or feature template.
 2. **Branch from `main`:** `feat/…`, `fix/…`, `docs/…` or `chore/…`. Never commit to `main`.
-   `adamant/*` is reserved for the agent's own branches.
+   `sanjeevani/*` is reserved for the agent's own branches.
 3. **Commit** with imperative subjects of at most 72 characters (`Add run list IPC method`). Add a
    body when the reason isn't obvious.
 4. **Run the checks:**
@@ -45,14 +44,14 @@ and a ready-to-use agent instruction.
 
 ## Review and merge
 
-The `adamant-protocols` ruleset ([adamant-protocols.json](adamant-protocols.json)) requires:
+The `sanjeevani-protocols` ruleset ([sanjeevani-protocols.json](sanjeevani-protocols.json)) requires:
 
 - one approving review
 - linear history, so PRs are **squash-merged** and the PR title becomes the commit subject
 - Copilot code review and CodeQL code scanning
 
 The checked-in ruleset targets the default branch. Repository administrators keep the live GitHub
-ruleset aligned with [adamant-protocols.json](adamant-protocols.json).
+ruleset aligned with [sanjeevani-protocols.json](sanjeevani-protocols.json).
 
 Reviewers check correctness first, then the security rules in AGENTS.md, then
 [docs/performance.md](docs/performance.md) for run-path changes. Style is Prettier and ESLint's

@@ -8,7 +8,7 @@ const { seedLocalSettings } = await import(`${SRC}/lib/persist/local-settings-st
 // A window last used before the green theme was renamed saved its old id.
 seedLocalSettings(
   {
-    'adamant:settings': JSON.stringify({
+    'sanjeevani:settings': JSON.stringify({
       state: { theme: 'dark', themePreset: 'retired-preset' },
       version: 1,
     }),
@@ -20,8 +20,8 @@ const { DEFAULT_THEME_PRESET } = await import(`${SRC}/lib/theme-presets.ts`)
 
 describe('saved settings from an older build', () => {
   it('opens on the default theme when the saved preset no longer exists', () => {
-    assert.equal(DEFAULT_THEME_PRESET, 'adamant')
-    assert.equal(useSettingsStore.getState().themePreset, 'adamant')
+    assert.equal(DEFAULT_THEME_PRESET, 'sanjeevani')
+    assert.equal(useSettingsStore.getState().themePreset, 'sanjeevani')
     assert.equal(useSettingsStore.getState().theme, 'dark')
   })
 })

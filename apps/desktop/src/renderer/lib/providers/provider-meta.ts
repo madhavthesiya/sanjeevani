@@ -1,5 +1,5 @@
-import { PROVIDER_DEFINITIONS } from '@adamant/contract/providers'
-import { type ProviderId } from '@adamant/desktop-contract'
+import { PROVIDER_DEFINITIONS } from '@sanjeevani/contract/providers'
+import { type ProviderId } from '@sanjeevani/desktop-contract'
 
 /** How each coding-agent CLI is named in the UI. */
 export interface ProviderMeta {

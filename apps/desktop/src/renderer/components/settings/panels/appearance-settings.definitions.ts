@@ -74,7 +74,7 @@ export const APPEARANCE = defineSettingsSection('appearance', {
     group: 'themes',
     search: { anchor: 'appearance-app-icon' },
     label: 'App icon',
-    description: 'The icon Adamant shows in the Dock or taskbar while it is running.',
+    description: 'The icon Sanjeevani shows in the Dock or taskbar while it is running.',
     availableWhen: alwaysAvailable,
     keywords: [
       'dock',
@@ -142,7 +142,7 @@ export const APPEARANCE = defineSettingsSection('appearance', {
     group: 'typography',
     search: { anchor: 'appearance-ui-font' },
     label: 'Interface font',
-    description: 'Font and size used across the Adamant interface.',
+    description: 'Font and size used across the Sanjeevani interface.',
     availableWhen: alwaysAvailable,
     keywords: ['font', 'typeface', 'text size', 'interface'],
   },

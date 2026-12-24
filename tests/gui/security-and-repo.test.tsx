@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { type PerformanceScan } from '@adamant/desktop-contract'
+import { type PerformanceScan } from '@sanjeevani/desktop-contract'
 import { SecuritySection } from '@/components/security/security-section'
 import { PerformancePanel } from '@/components/repositories/repository-surface'
 import { renderWithProviders } from './test-utils'

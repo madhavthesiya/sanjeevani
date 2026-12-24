@@ -4,7 +4,7 @@ import { type AppInfo } from '../../packages/desktop-contract/src/index.ts'
 import { loadAppInfo } from '../../apps/desktop/src/renderer/bridge.ts'
 
 const info: AppInfo = {
-  name: 'Adamant',
+  name: 'Sanjeevani',
   version: '0.1.0',
   platform: 'darwin',
   arch: 'arm64',

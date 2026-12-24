@@ -8,7 +8,7 @@ import {
   SquareTerminal,
   type LucideIcon,
 } from 'lucide-react'
-import { type BrowserTab, type TerminalInfo } from '@adamant/desktop-contract'
+import { type BrowserTab, type TerminalInfo } from '@sanjeevani/desktop-contract'
 import { type PaneDescriptor } from '@/components/workspace-shell/shell-types'
 import {
   pathBaseName,

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { PROVIDER_IDS, type ProviderId } from '@adamant/desktop-contract'
+import { PROVIDER_IDS, type ProviderId } from '@sanjeevani/desktop-contract'
 import { basePersistOptions, localSettingsStorage, persistKey, STORE_KEYS } from '@/lib/persist'
 
 /** The popover's rail: every provider at once, or one of them in full. */

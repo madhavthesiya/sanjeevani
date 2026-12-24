@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { type AgentPromptContext } from '@adamant/desktop-contract'
+import { type AgentPromptContext } from '@sanjeevani/desktop-contract'
 import { useWorkspaceStatusQuery } from '@/hooks/api/use-workspace-files'
 import { useAgentContextStore } from '@/stores/composer/agent-context-store'
 

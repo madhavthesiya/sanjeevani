@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { app, session } from 'electron'
-import { type HardwareAcceleration } from '@adamant/desktop-contract'
+import { type HardwareAcceleration } from '@sanjeevani/desktop-contract'
 import {
   DISK_CACHE_BYTES,
   HEAP_LIMIT_MB,
@@ -84,7 +84,7 @@ export function configureCodeCache(): void {
  * electron-builder.yml, which the installer registers.
  */
 export function configureAppUserModelId(): void {
-  if (process.platform === 'win32') app.setAppUserModelId('dev.adamant.app')
+  if (process.platform === 'win32') app.setAppUserModelId('dev.sanjeevani.app')
 }
 
 const MEMORY_SAMPLE_INTERVAL_MS = 5 * 60_000

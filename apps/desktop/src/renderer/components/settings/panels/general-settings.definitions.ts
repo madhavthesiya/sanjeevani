@@ -25,15 +25,15 @@ export const GENERAL = defineSettingsSection('general', {
     keywords: ['activity', 'background', 'running heals', 'worktrees'],
   },
   // A status row with no control: there is nothing to choose, because heals
-  // run on the Adamant API and not on this computer. The sentence is the
+  // run on the Sanjeevani API and not on this computer. The sentence is the
   // answer to the question the row's name asks.
   whenYouQuit: {
     kind: 'row',
     group: 'agents',
     search: { anchor: 'general-when-you-quit' },
-    label: 'When you quit Adamant',
+    label: 'When you quit Sanjeevani',
     description:
-      'Heals keep running on the Adamant API after you quit. Nothing local needs to stay open, and the next launch picks up where they are.',
+      'Heals keep running on the Sanjeevani API after you quit. Nothing local needs to stay open, and the next launch picks up where they are.',
     availableWhen: alwaysAvailable,
     keywords: ['quit', 'background', 'keep running', 'close', 'exit', 'hosted'],
   },
@@ -74,7 +74,7 @@ export const GENERAL = defineSettingsSection('general', {
     search: { anchor: 'general-hardware-acceleration' },
     label: 'Hardware acceleration',
     description:
-      'Draw the app with the graphics card. Turn it off only if the window flickers, shows blank areas or crashes; drawing then falls to the processor and uses more battery. Takes effect when Adamant restarts.',
+      'Draw the app with the graphics card. Turn it off only if the window flickers, shows blank areas or crashes; drawing then falls to the processor and uses more battery. Takes effect when Sanjeevani restarts.',
     availableWhen: isDesktopRowAvailable,
     keywords: ['gpu', 'graphics', 'acceleration', 'flicker', 'blank', 'rendering', 'driver'],
   },
@@ -95,7 +95,7 @@ export const GENERAL = defineSettingsSection('general', {
     search: { anchor: 'general-local-app-state' },
     label: 'Local app state',
     description:
-      'Resets this app on this computer: open tabs and layout, settings, themes, keybindings, and which heals were read or announced. You stay signed in, and nothing on the Adamant API or on GitHub changes.',
+      'Resets this app on this computer: open tabs and layout, settings, themes, keybindings, and which heals were read or announced. You stay signed in, and nothing on the Sanjeevani API or on GitHub changes.',
     availableWhen: isDesktopRowAvailable,
     keywords: [
       'clear',

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { CanonicalTimelineEntrySchema } from '@adamant/contract'
+import { CanonicalTimelineEntrySchema } from '@sanjeevani/contract'
 import { buildCanonicalTimeline } from '../../server/api/services/run-observability.ts'
 
 describe('E8 US-02 — Canonical Run Timeline', () => {

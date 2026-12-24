@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from 'react'
 import { RefreshCw } from 'lucide-react'
-import { PROVIDER_IDS, type ProviderId, type ProviderUsage } from '@adamant/desktop-contract'
+import { PROVIDER_IDS, type ProviderId, type ProviderUsage } from '@sanjeevani/desktop-contract'
 import { findAccessOption } from '@/components/home/data/composer-options'
 import {
   providerAvailability,
@@ -209,7 +209,7 @@ function ProviderDetail(props: {
           description={
             providerId === 'openrouter'
               ? 'Connect your OpenRouter account, then choose a model for repository tasks. Calls use your OpenRouter credits.'
-              : `The ${meta.binary} command on this computer. Adamant offers it in the composer’s model picker and reads the usage it records.`
+              : `The ${meta.binary} command on this computer. Sanjeevani offers it in the composer’s model picker and reads the usage it records.`
           }
           footer={
             enabled ? null : (

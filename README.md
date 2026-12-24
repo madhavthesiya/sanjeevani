@@ -1,14 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/adamant-logo-dark.svg">
-  <img alt="Adamant" src="docs/brand/adamant-logo-light.svg" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/sanjeevani-logo-dark.svg">
+  <img alt="Sanjeevani" src="docs/brand/sanjeevani-logo-light.svg" width="360">
 </picture>
 
 ### Heal your code as you ship your code.
 
 A desktop workspace for coding agents that keeps your repositories healthy.<br>
-Adamant watches CI/CD Code Performance and Vulnerabilties, proves each fix in a sandbox, then opens the pull request and merges it.
+Sanjeevani watches CI/CD Code Performance and Vulnerabilties, proves each fix in a sandbox, then opens the pull request and merges it.
 
 ![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
@@ -21,7 +21,7 @@ Adamant watches CI/CD Code Performance and Vulnerabilties, proves each fix in a 
 
 <br>
 
-<img src="docs/screenshots/workspace.png" alt="Adamant repository workspace with healing status, activity and the agent composer" width="100%">
+<img src="docs/screenshots/workspace.png" alt="Sanjeevani repository workspace with healing status, activity and the agent composer" width="100%">
 
 </div>
 
@@ -29,11 +29,11 @@ Adamant watches CI/CD Code Performance and Vulnerabilties, proves each fix in a 
 
 ### Heals failing CI on its own
 
-When a check fails on the default branch, Adamant finds the cause, writes a patch and
+When a check fails on the default branch, Sanjeevani finds the cause, writes a patch and
 proves it in a sandbox. Only then does it open the pull request and merge it.
 
 - **Healing you control.** Choose the model for each repository, the fallbacks to use at
-  a usage limit, a daily heal limit and whether Adamant merges its own pull requests.
+  a usage limit, a daily heal limit and whether Sanjeevani merges its own pull requests.
 - **Security and performance scans.** Lockfiles are checked against the OSV advisory
   database when a repository is first opened and again every night. Performance scans
   rank each repository's hot spots.
@@ -71,9 +71,9 @@ proves it in a sandbox. Only then does it open the pull request and merge it.
 
 ## Architecture
 
-Adamant has two halves. The **desktop app** runs coding agents on your computer. The
+Sanjeevani has two halves. The **desktop app** runs coding agents on your computer. The
 **hosted healer** receives GitHub webhooks and repairs failing CI. Both keep their state in
-PostgreSQL and share their schemas through `@adamant/contract`.
+PostgreSQL and share their schemas through `@sanjeevani/contract`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
@@ -81,7 +81,7 @@ PostgreSQL and share their schemas through `@adamant/contract`.
 </picture>
 
 - The renderer never touches the file system, provider keys or the database. It calls the
-  typed `window.adamant` bridge, and the main process does the work.
+  typed `window.sanjeevani` bridge, and the main process does the work.
 - The repository host is an Electron utility process. It schedules agent tasks, each in its
   own worktree pinned to a commit, and keeps running when the window closes.
 
@@ -93,7 +93,7 @@ PostgreSQL and share their schemas through `@adamant/contract`.
 </picture>
 
 The worker runs each heal as a LangGraph state graph and publishes nothing until the
-sandbox passes. Heals push only to `adamant/*` branches, never force-push and merge only
+sandbox passes. Heals push only to `sanjeevani/*` branches, never force-push and merge only
 the pull request they opened.
 
 More detail: [local orchestration](docs/local-orchestrator.md),
@@ -106,12 +106,12 @@ You need **Node.js 22.16+**, **pnpm 10+** and a **PostgreSQL** database.
 ```bash
 pnpm install
 cp .env.example .env   # then set NEON_DATABASE_URL
-pnpm --filter @adamant/server db:migrate
+pnpm --filter @sanjeevani/server db:migrate
 pnpm dev
 ```
 
 `pnpm dev` starts the renderer with hot reload and opens Electron against the hosted API.
-To run the API and worker locally too, set `ADAMANT_API_URL=http://localhost:8787`. See
+To run the API and worker locally too, set `SANJEEVANI_API_URL=http://localhost:8787`. See
 [backend setup](docs/db-and-worker-setup.md) for details.
 
 | Command          | What it does                                  |
@@ -144,9 +144,11 @@ Branch from `main` (`feat/…`, `fix/…`, `docs/…` or `chore/…`), run the c
 PR. PRs are squash-merged after one approving review. The full workflow is in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Contributors
+## Origin and contributors
 
-Thanks to everyone who has built Adamant.
+Sanjeevani is maintained by [Madhav Thesiya](https://github.com/madhavthesiya). It started as a fork of
+**Adamant**, the IT314 (Software Engineering) course team project, built by the team below.
+The full history is kept, so every commit stays credited to the person who wrote it.
 
 <table>
   <tr>
@@ -187,4 +189,4 @@ Thanks to everyone who has built Adamant.
 
 ## License
 
-[MIT](LICENSE) © Aditya Vaish
+[MIT](LICENSE) © Aditya Vaish (Adamant) and Madhav Thesiya (Sanjeevani)

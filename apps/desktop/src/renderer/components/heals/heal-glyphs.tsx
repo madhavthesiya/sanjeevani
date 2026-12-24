@@ -1,6 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { Check, CircleDashed, CircleDot, Minus, X } from 'lucide-react'
-import { type SandboxVerdict } from '@adamant/desktop-contract'
+import { type SandboxVerdict } from '@sanjeevani/desktop-contract'
 import {
   HEAL_TONE_CLASS,
   SANDBOX_VERDICT_LABEL,

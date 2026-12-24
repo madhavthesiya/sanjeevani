@@ -180,6 +180,6 @@ describe('tab store: persistence', () => {
   it('writes through the seeded writer, never straight to disk', async () => {
     useTabsStore.getState().ensurePresent(heal('persisted'))
     await new Promise((r) => setTimeout(r, 400))
-    assert.ok(writes.includes('adamant:tabs'))
+    assert.ok(writes.includes('sanjeevani:tabs'))
   })
 })

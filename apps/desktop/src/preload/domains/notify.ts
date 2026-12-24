@@ -1,8 +1,12 @@
 import { ipcRenderer, type IpcRendererEvent } from 'electron'
-import { IpcChannel, type AdamantApi, type NotificationActivation } from '@adamant/desktop-contract'
+import {
+  IpcChannel,
+  type SanjeevaniApi,
+  type NotificationActivation,
+} from '@sanjeevani/desktop-contract'
 
 export const notifyApi: Pick<
-  AdamantApi,
+  SanjeevaniApi,
   'showNotification' | 'onNotificationActivated' | 'openNotificationSettings'
 > = {
   showNotification: (notification) =>

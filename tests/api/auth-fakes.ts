@@ -252,7 +252,7 @@ export function formToken(page: string): string {
 export function cliBrowser(app: AuthApp) {
   const page = async (cookie?: string) =>
     app.request('/github/cli/confirm', {
-      headers: cookie ? { Cookie: `adamant_cli_confirm=${cookie}` } : {},
+      headers: cookie ? { Cookie: `sanjeevani_cli_confirm=${cookie}` } : {},
     })
   const decide = async (
     cookie: string | undefined,
@@ -263,7 +263,7 @@ export function cliBrowser(app: AuthApp) {
       method: 'POST',
       headers: {
         'content-type': 'application/x-www-form-urlencoded',
-        ...(cookie ? { Cookie: `adamant_cli_confirm=${cookie}` } : {}),
+        ...(cookie ? { Cookie: `sanjeevani_cli_confirm=${cookie}` } : {}),
         ...headers,
       },
       body: new URLSearchParams(fields).toString(),
@@ -276,14 +276,14 @@ export function cliBrowser(app: AuthApp) {
     const state = new URL(begin.headers.get('location') ?? '').searchParams.get('state') ?? ''
     const callback = await app.request(
       `/github/callback?${new URLSearchParams({ ...query, state }).toString()}`,
-      { headers: { Cookie: `adamant_oauth_github_state=${state}` } },
+      { headers: { Cookie: `sanjeevani_oauth_github_state=${state}` } },
     )
-    return { begin, state, callback, cookie: cookieValue(callback, 'adamant_cli_confirm') }
+    return { begin, state, callback, cookie: cookieValue(callback, 'sanjeevani_cli_confirm') }
   }
 
   /**
    * Through GitHub, then the page's Sign in (with `code`) or Cancel.
-   * A confirm without the code Adamant showed does not finish the login.
+   * A confirm without the code Sanjeevani showed does not finish the login.
    */
   const approve = async (
     beginPath: string,

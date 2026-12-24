@@ -1,4 +1,8 @@
-import type { PerformanceFinding, PerfImpact, RepositoryActivity } from '@adamant/desktop-contract'
+import type {
+  PerformanceFinding,
+  PerfImpact,
+  RepositoryActivity,
+} from '@sanjeevani/desktop-contract'
 import { useAgentRunStore } from '../../stores/composer/agent-run-store.ts'
 import {
   queueOf,

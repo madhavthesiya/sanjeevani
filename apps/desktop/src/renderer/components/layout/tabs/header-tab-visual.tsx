@@ -19,7 +19,7 @@ import { useSideTabLiveAgents } from './side-strip/side-tab-live-agents'
 
 /**
  * The label colour for a layout editor's session tab, which sits on a
- * full-strength fill. No Adamant tab is one (there is no editor); the side
+ * full-strength fill. No Sanjeevani tab is one (there is no editor); the side
  * strip's row still names the class, so it stays exported.
  */
 export const SESSION_TAB_LABEL_CLASS = 'text-background'

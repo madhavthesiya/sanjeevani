@@ -82,7 +82,7 @@ export function WindowCorner(): ReactNode {
   )
 }
 
-/** Opens the sweep: the worktrees Adamant made that are safe to remove, across every folder. */
+/** Opens the sweep: the worktrees Sanjeevani made that are safe to remove, across every folder. */
 function CleanUpWorktreesButton(): ReactNode {
   const [open, setOpen] = useState(false)
   return (

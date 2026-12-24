@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { CircleCheck, CircleSlash, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
-import { type SweepEntry } from '@adamant/desktop-contract'
+import { type SweepEntry } from '@sanjeevani/desktop-contract'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -39,7 +39,7 @@ interface SweepWorktreesDialogProps {
 const NO_ENTRIES: ReadonlyArray<SweepEntry> = []
 
 /**
- * "Sweep worktrees…": the worktrees Adamant created that are safe to remove, each with its
+ * "Sweep worktrees…": the worktrees Sanjeevani created that are safe to remove, each with its
  * evidence, ticked; everything else under Kept with the reason. One confirm removes the ticked
  * ones through the usual removal, which checks each again. It never forces and never deletes a
  * branch.
@@ -131,7 +131,7 @@ function SweepBody(props: { readonly onDone: () => void }): ReactNode {
       <DialogHeader>
         <DialogTitle>Sweep worktrees</DialogTitle>
         <DialogDescription>
-          Worktrees Adamant created that are clean and already merged into the default branch, or
+          Worktrees Sanjeevani created that are clean and already merged into the default branch, or
           whose folder is gone. Removing one deletes its folder; its branch is kept.
         </DialogDescription>
       </DialogHeader>

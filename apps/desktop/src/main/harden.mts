@@ -1,4 +1,4 @@
-import { externalUrl } from '@adamant/desktop-contract'
+import { externalUrl } from '@sanjeevani/desktop-contract'
 
 /**
  * The slice of `Electron.WebContents` the navigation guard touches. Declared
@@ -130,7 +130,7 @@ export function isMicrophoneRequest(
 /**
  * The app window's session: every permission is refused as before, except the microphone for the
  * app's own pages, which voice input in the composer records with. The browser tabs' session keeps
- * `denyPermissions`, so a website can never reach the microphone through Adamant.
+ * `denyPermissions`, so a website can never reach the microphone through Sanjeevani.
  */
 export function allowMicrophoneOnly(
   session: MicrophoneSession,

@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Globe } from 'lucide-react'
-import { type BrowserTab } from '@adamant/desktop-contract'
+import { type BrowserTab } from '@sanjeevani/desktop-contract'
 import { browserTabHost } from '@/components/browser/browser-tab-display'
 import { AgentSpinningDots } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'
@@ -70,7 +70,7 @@ export function BrowserStatus(props: {
       <div role="alert" data-testid="browser-crashed" className={NOTICE_CLASS}>
         <div className="text-ui-base font-medium">This page stopped working</div>
         <p className={DETAIL_CLASS}>
-          The page ran out of memory or hit a fault. Nothing else in Adamant was affected.
+          The page ran out of memory or hit a fault. Nothing else in Sanjeevani was affected.
         </p>
         <Button type="button" size="sm" variant="outline" onClick={props.onReload}>
           Reload

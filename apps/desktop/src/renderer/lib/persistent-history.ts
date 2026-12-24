@@ -9,7 +9,7 @@ export interface PersistentHistoryController {
 }
 
 export const PERSISTENT_HISTORY_CONTROLLER: unique symbol = Symbol(
-  'adamant.persistentHistoryController',
+  'sanjeevani.persistentHistoryController',
 )
 
 export type PersistentRouterHistory = RouterHistory & {

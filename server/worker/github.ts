@@ -1,4 +1,4 @@
-import { ConflictRepairSchema, type ConflictRepair } from '@adamant/contract'
+import { ConflictRepairSchema, type ConflictRepair } from '@sanjeevani/contract'
 import { z } from 'zod'
 import { createPrivateKey, createSign } from 'node:crypto'
 import { UnsafeOutboundUrlError, validateSafeOutboundHttpsUrl } from '../shared/url-safety.ts'
@@ -22,7 +22,7 @@ export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>
 const DEFAULT_API = 'https://api.github.com'
 const JWT_LIFETIME_SECONDS = 540
 const MAX_JOB_LOG_CHARS = 200_000
-const USER_AGENT = 'adamant-heal-agent'
+const USER_AGENT = 'sanjeevani-heal-agent'
 /**
  * A hung connection would otherwise hold the heal, and its job slot, until
  * graphile-worker's lock expires hours later. Log downloads get longer: they
@@ -1271,8 +1271,8 @@ export function createGitHubClient(config: GitHubAppConfig, fetchImpl?: FetchLik
           pr.isDraft ||
           pr.isCrossRepository ||
           pr.mergeable !== 'CONFLICTING' ||
-          pr.headRefName.startsWith('adamant/') ||
-          pr.baseRefName.startsWith('adamant/')
+          pr.headRefName.startsWith('sanjeevani/') ||
+          pr.baseRefName.startsWith('sanjeevani/')
         )
           return []
         const repair = ConflictRepairSchema.safeParse({
@@ -1648,7 +1648,7 @@ export function createGitHubClient(config: GitHubAppConfig, fetchImpl?: FetchLik
                 const errMsg =
                   err instanceof Error ? err.message.slice(0, 200) : String(err).slice(0, 200)
                 console.warn(
-                  `[adamant] merge verification failed for PR #${pr.number} in ${input.owner}/${input.name}: ${errMsg}`,
+                  `[sanjeevani] merge verification failed for PR #${pr.number} in ${input.owner}/${input.name}: ${errMsg}`,
                 )
                 return {
                   verified: false,

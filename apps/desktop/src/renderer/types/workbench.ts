@@ -1,4 +1,4 @@
-import { type ApiRunDetail } from '@adamant/desktop-contract'
+import { type ApiRunDetail } from '@sanjeevani/desktop-contract'
 
 // One definition for both processes: the shapes main validates are the shapes the UI renders.
 export type {
@@ -8,7 +8,7 @@ export type {
   Repository as RepositoryItem,
   UserSettings,
   ActivityMessage,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 /** GET /runs/:id: the run, its audit trail, the sandbox verdicts, the patch and the PR. */
 export type RunDetail = ApiRunDetail

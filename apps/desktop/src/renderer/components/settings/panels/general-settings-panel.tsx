@@ -80,7 +80,7 @@ function HardwareAccelerationRow(): ReactNode {
   return (
     <SettingsRow
       row={GENERAL.definitions.hardwareAcceleration}
-      status={pendingRestart ? 'Restart Adamant to apply.' : undefined}
+      status={pendingRestart ? 'Restart Sanjeevani to apply.' : undefined}
       hint={save.isError ? save.error.message : undefined}
       control={
         <Switch

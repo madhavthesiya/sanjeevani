@@ -51,7 +51,7 @@ const provider = (
     seen,
     provider: createDockerSandboxProvider({
       runId: 'run-1',
-      workspacePath: '/tmp/adamant/run-1',
+      workspacePath: '/tmp/sanjeevani/run-1',
       installCommand: 'npm ci',
       testCommand: 'npm test',
       sandbox,
@@ -74,7 +74,7 @@ describe('sandbox provider failed CI steps', () => {
       loads: () => loads,
       provider: createDockerSandboxProvider({
         runId: 'run-1',
-        workspacePath: '/tmp/adamant/run-1',
+        workspacePath: '/tmp/sanjeevani/run-1',
         installCommand: 'npm ci',
         testCommand: 'npm test',
         sandbox,
@@ -270,7 +270,7 @@ describe('sandbox provider', () => {
     }
     const provider = createDockerSandboxProvider({
       runId: 'run-1',
-      workspacePath: '/tmp/adamant/run-1',
+      workspacePath: '/tmp/sanjeevani/run-1',
       installCommand: 'npm ci',
       testCommand: 'npm test',
       sandbox,
@@ -312,7 +312,7 @@ describe('sandbox provider', () => {
   })
 
   it('mounts the repository cache into the install container only', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-cache-test-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-cache-test-'))
     const dir = path.join(root, 'repo-1')
     try {
       const { seen, provider: sandbox } = provider([ok, ok], { cacheDir: dir })
@@ -320,8 +320,8 @@ describe('sandbox provider', () => {
       await sandbox.runValidation({ attemptNumber: 1, candidateHash: 'hash' })
 
       assert.equal(seen[0]?.cacheDir, dir)
-      assert.equal(seen[0]?.env?.npm_config_cache, '/adamant-cache/npm')
-      assert.equal(seen[0]?.env?.PIP_CACHE_DIR, '/adamant-cache/pip')
+      assert.equal(seen[0]?.env?.npm_config_cache, '/sanjeevani-cache/npm')
+      assert.equal(seen[0]?.env?.PIP_CACHE_DIR, '/sanjeevani-cache/pip')
       assert.equal(seen[1]?.cacheDir, undefined, 'the test container gets no cache')
       assert.equal(seen[1]?.env, undefined)
       assert.ok((await fs.stat(dir)).isDirectory(), 'created before the first install')
@@ -382,7 +382,7 @@ describe('sandbox image warm-up', () => {
 
 describe('sandbox focused tests', () => {
   async function checkout(testScript: string) {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-focus-test-'))
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-focus-test-'))
     await fs.writeFile(
       path.join(dir, 'package.json'),
       JSON.stringify({ scripts: { test: testScript } }),
@@ -481,7 +481,7 @@ describe('sandbox focused tests', () => {
 
 describe('sandbox cache eviction', () => {
   it('removes caches no install has touched within the age and keeps the rest', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-evict-test-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-evict-test-'))
     try {
       const day = 24 * 60 * 60_000
       const now = Date.now()
@@ -507,13 +507,16 @@ describe('sandbox cache eviction', () => {
   })
 
   it('is a no-op for a cache root that does not exist yet', async () => {
-    assert.deepEqual(await evictStaleCaches(path.join(os.tmpdir(), 'adamant-missing-cache'), 1), [])
+    assert.deepEqual(
+      await evictStaleCaches(path.join(os.tmpdir(), 'sanjeevani-missing-cache'), 1),
+      [],
+    )
   })
 })
 
 describe('sandbox install reuse across candidates', () => {
   async function workspace() {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-sandbox-test-'))
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-sandbox-test-'))
     await fs.writeFile(path.join(dir, 'package.json'), '{"name":"eval"}')
     await fs.writeFile(path.join(dir, 'package-lock.json'), '{"lockfileVersion":3}')
     return dir
@@ -616,7 +619,7 @@ describe('an install that fails on the unchanged code', () => {
     success: false,
     exitCode: 1,
     stdout: '',
-    stderr: "Error: [Errno 13] Permission denied: '/workspace/.adamant-venv'",
+    stderr: "Error: [Errno 13] Permission denied: '/workspace/.sanjeevani-venv'",
   }
   const attempt = { attemptNumber: 1, candidateHash: 'hash' }
   const checking = (results: readonly SandboxResult[], checks: Partial<FailedChecks> = {}) => {
@@ -625,7 +628,7 @@ describe('an install that fails on the unchanged code', () => {
       seen,
       provider: createDockerSandboxProvider({
         runId: 'run-1',
-        workspacePath: '/tmp/adamant/run-1',
+        workspacePath: '/tmp/sanjeevani/run-1',
         installCommand: 'npm ci',
         testCommand: 'npm test',
         sandbox,
@@ -690,7 +693,7 @@ describe('an install that fails on the unchanged code', () => {
 describe('the repository cache marker', () => {
   it('is written, and never through a link the install left in its place', async (t) => {
     if (process.platform === 'win32') return t.skip('needs POSIX links')
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-marker-test-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-marker-test-'))
     try {
       const cacheDir = path.join(root, 'cache')
       const { provider: sandbox } = provider([ok, ok], { cacheDir })
@@ -715,7 +718,7 @@ describe('the repository cache marker', () => {
 
 describe('sandbox checks inside a repair', () => {
   async function checkout(testScript: string) {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'adamant-check-test-'))
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sanjeevani-check-test-'))
     await fs.writeFile(
       path.join(dir, 'package.json'),
       JSON.stringify({ scripts: { test: testScript } }),

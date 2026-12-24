@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { type RepositoryHealSettings } from '@adamant/desktop-contract'
+import { type RepositoryHealSettings } from '@sanjeevani/desktop-contract'
 import { HealModelPicker } from '@/components/home/pickers/heal-model-picker'
 import { HealFallbacks } from '@/components/repositories/heal-fallbacks'
 import { HealLimitStepper, healLimitSummary } from '@/components/repositories/heal-limit'

@@ -1,13 +1,13 @@
 import {
-  type AdamantApi,
+  type SanjeevaniApi,
   type LocalSettingsKey,
   LOCAL_SETTINGS_KEYS,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 const values = new Map<string, string>()
 const pending = new Map<LocalSettingsKey, string | null>()
 let flushTimer: ReturnType<typeof setTimeout> | null = null
-let bridge: Pick<AdamantApi, 'setLocalSetting'> | null = null
+let bridge: Pick<SanjeevaniApi, 'setLocalSetting'> | null = null
 
 // A side-strip resize or a theme-editor drag writes on every frame; one write per quiet
 // interval is enough for main, which only needs the value the user settled on.
@@ -24,7 +24,7 @@ function flush(): void {
   for (const [key, value] of entries) {
     if (bridge) {
       bridge.setLocalSetting(key, value).catch((error: unknown) => {
-        console.error('[adamant] could not save local settings', key, error)
+        console.error('[sanjeevani] could not save local settings', key, error)
       })
       continue
     }
@@ -46,7 +46,7 @@ function schedule(key: LocalSettingsKey, value: string | null): void {
 /** Seeds the in-memory copy. Call once, before any persisted store is created. */
 export function seedLocalSettings(
   snapshot: Readonly<Record<string, string>>,
-  writer: Pick<AdamantApi, 'setLocalSetting'> | null,
+  writer: Pick<SanjeevaniApi, 'setLocalSetting'> | null,
 ): void {
   bridge = writer
   values.clear()

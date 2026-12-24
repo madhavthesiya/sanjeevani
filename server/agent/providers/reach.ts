@@ -2,7 +2,7 @@ import {
   type HealProvider,
   type HealTransport,
   type ProviderUnavailableReason,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { openAiSource } from './adapters/codex-endpoint.ts'
 import { findCli } from './cli.ts'
 import { PROVIDER_ADAPTERS } from './registry.ts'

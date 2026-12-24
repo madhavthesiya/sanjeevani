@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type PerformanceScan } from '@adamant/desktop-contract'
+import { type PerformanceScan } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 
 const scanKey = (folderPath: string | null) => ['performance-scan', folderPath ?? ''] as const

@@ -5,7 +5,7 @@
 > retained hosted CI-healing compatibility system and its historical roadmap.
 > Docker deployment files have been removed; the desktop uses a local SQLite host.
 
-Adamant repairs a repo on a working branch, proves the change in a sealed
+Sanjeevani repairs a repo on a working branch, proves the change in a sealed
 container, opens a pull request, and **merges that PR**. It does not wait
 for a human.
 
@@ -15,7 +15,7 @@ Work list: [tasks.md](tasks.md). Tables: [database.md](database.md).
 ```mermaid
 flowchart TB
   subgraph github [GitHub]
-    App[Adamant App installed on repo]
+    App[Sanjeevani App installed on repo]
   end
 
   subgraph hosted [Hosted backend]
@@ -26,7 +26,7 @@ flowchart TB
   end
 
   subgraph laptop [Laptop]
-    Cli[adamant CLI]
+    Cli[sanjeevani CLI]
   end
 
   App -->|workflow_run + pull_request HMAC| Api
@@ -48,7 +48,7 @@ The API authenticates and ACKs. It does **not** run models or Docker. Workers
 
 Auth today: webhook HMAC for GitHub, and a session for the CLI and
 `POST /runs`, from `/login` (GitHub OAuth, below). For scripts,
-`pnpm --filter @adamant/server session:create` adds a `sessions` row and
+`pnpm --filter @sanjeevani/server session:create` adds a `sessions` row and
 prints its token once.
 
 ## Two surfaces
@@ -133,7 +133,7 @@ branch. The sync's own conflict heals are listed there too (`trigger: automatic`
 repository's `resolve_conflicts` setting switches those off without stopping its other heals.
 
 A session is a random token sent as `Authorization: Bearer` (or the
-`adamant_session` cookie for a browser); Postgres keeps its SHA-256 only. A
+`sanjeevani_session` cookie for a browser); Postgres keeps its SHA-256 only. A
 session lookup that cannot reach Postgres answers 503 "The database is
 unavailable", not 401 or 500, so a client retries instead of signing out.
 
@@ -152,14 +152,14 @@ is kept.
 The terminal signs in through the browser, device-flow style:
 
 1. `POST /auth/github/cli/start` returns a login id, a poll secret and a
-   code (`XXXX-XXXX`, RFC 8628's no-vowel alphabet). Adamant shows the code
+   code (`XXXX-XXXX`, RFC 8628's no-vowel alphabet). Sanjeevani shows the code
    and opens `beginPath`.
 2. `begin` makes the OAuth state and binds it to the login (opening the
    link again rebinds it). After GitHub, the callback names the user but
-   mints no session: it sets an HttpOnly `adamant_cli_confirm` cookie and
+   mints no session: it sets an HttpOnly `sanjeevani_cli_confirm` cookie and
    redirects to `/auth/github/cli/confirm`.
 3. That page does not show the code. It asks the person to paste the code
-   Adamant is showing, with "Sign in" and "Cancel". A paste matches with or
+   Sanjeevani is showing, with "Sign in" and "Cancel". A paste matches with or
    without the dash, in any case. A wrong or empty paste leaves the login
    waiting and the page still does not reveal the code. The page runs no
    script, cannot be framed (`frame-ancestors 'none'`, `X-Frame-Options:
@@ -171,7 +171,7 @@ DENY`), escapes what it renders, and never holds the poll secret, the
    GitHub or a failed callback answers 403, an unknown or expired login 404.
 
 So a sign-in link sent to someone else asks them for a code that matches no
-Adamant they have open, and nothing reaches the sender unless they paste
+Sanjeevani they have open, and nothing reaches the sender unless they paste
 that code anyway.
 
 Logins live in `cli_logins` (`server/db/schema/cliLogins.ts`), so a restart
@@ -198,7 +198,7 @@ Use the seed user as `actor_user_id` until OAuth exists.
 Only a failure whose `head_branch` is the repo's default branch and whose
 `head_repository` is the bound repo starts a heal. The heal PR is built on
 `head_sha` and merged into the default branch, so a fork PR, a feature
-branch, or an `adamant/*` PR would merge someone else's commits with the fix
+branch, or an `sanjeevani/*` PR would merge someone else's commits with the fix
 (or heal itself in a loop). One heal per commit: each failing workflow sends
 its own delivery, and the heal already reads every failed job at that SHA.
 
@@ -227,7 +227,7 @@ flowchart LR
   User[App webhook or POST /runs] --> Api["server/api"]
   Api -->|insert run + enqueue graph_step| Pg[(PostgreSQL)]
   Api -->|202 runId| User
-  Cli[adamant CLI] -->|GET| Api
+  Cli[sanjeevani CLI] -->|GET| Api
   Pg -->|claim job| Worker["server/worker"]
   Worker -->|invoke thread_id = run_id| Agent["server/agent"]
   Agent --> OpenAI[OpenAI]
@@ -280,7 +280,7 @@ never model input. A bounded history fetch produces a private conflict snapshot;
 only text-content conflicts are eligible. Validation rejects remaining conflict
 markers. After a passing sandbox, the adapter creates a clean merge commit with
 the source and target SHAs as parents, excluding the private snapshot from published
-history. It pushes only the run's `adamant/{run_id}` branch and opens its own repair
+history. It pushes only the run's `sanjeevani/{run_id}` branch and opens its own repair
 PR into the original PR's source branch. Merging that repair uses `merge` to retain
 the ancestry; the original PR is never merged by this run. Forks, drafts, binary,
 rename and delete conflicts stay for review. Repository model/automatic-healing
@@ -292,7 +292,7 @@ gate: the GitHub webhook, the one-minute sync and conflict repairs all queue thr
 one transaction it locks the repository's settings row (`FOR UPDATE`, so the webhook and the
 sync cannot both pass the limit), returns nothing when healing is off or the trigger already has
 a run, then counts the repository's runs in the last 24 hours with `healAllowance` from
-`@adamant/contract`. At the limit it records one `heal.skipped` audit event and queues nothing;
+`@sanjeevani/contract`. At the limit it records one `heal.skipped` audit event and queues nothing;
 once a run leaves the window, the sync heals a commit that is still failing. The API's
 `GET /github/repositories/heal-settings` reports each repository's count and next allowed time
 from the same function, and `POST /github/repositories/heal-settings/stop-all` switches off
@@ -308,7 +308,7 @@ Denied: push to the default branch, `push --force`, `reset --hard` of
 protected refs, rebase onto default, credential helpers, untrusted
 submodules.
 
-The adapter sets the push refspec (`refs/heads/adamant/{run_id}`). The model
+The adapter sets the push refspec (`refs/heads/sanjeevani/{run_id}`). The model
 does not.
 
 ### Patch policy
@@ -376,7 +376,7 @@ runs, and **`merge_pull_request`** for this run only.
 - latest `sandbox_results.verdict` is `pass`, read back from the table, not
   from graph state
 - the run's `pr_publications` row is set and matches the PR being merged
-- the PR head is `refs/heads/adamant/{run_id}` on the bound repo
+- the PR head is `refs/heads/sanjeevani/{run_id}` on the bound repo
 - the PR head commit is `pr_publications.head_sha`, the commit pushed after the
   sandbox passed, and the merge call passes it as `sha` so GitHub refuses if the
   head moves. A later push to the branch is never merged untested; a row with no
@@ -397,7 +397,7 @@ Read and wait. Do not treat Actions as the sandbox.
 | `list_workflow_runs`             | CI on the agent branch / PR                 |
 | `get_workflow_run` / jobs / logs | Diagnose a red build                        |
 | `rerun_failed_jobs`              | After a patch (later; the heal can skip it) |
-| `workflow_dispatch`              | Only workflows tagged `adamant-allowed`     |
+| `workflow_dispatch`              | Only workflows tagged `sanjeevani-allowed`  |
 
 ### git in the sandbox
 
@@ -440,7 +440,7 @@ A trial is evidence for the model only. The graph reapplies the final diff,
 independently validates it, persists `sandbox_results`, and only then can the
 existing push / PR / merge gates succeed. The structured `repair_result` is
 validated output, not permission to publish. Manual mode still leaves the PR
-open for review. `ADAMANT_HEAL_AGENT` is no longer used.
+open for review. `SANJEEVANI_HEAL_AGENT` is no longer used.
 
 ### Finding work without webhooks
 
@@ -472,15 +472,15 @@ The sandbox commands come from the checkout. A Node project gets its package
 manager from `packageManager` or its lockfile (npm, pnpm, or Yarn classic or
 modern), and its Node version from the workflow's `node-version`, then `.nvmrc`
 or `.node-version`, then `engines`. pnpm and Yarn are installed into the worktree
-(`.adamant-tools`, excluded from the run's git), because the test containers have
+(`.sanjeevani-tools`, excluded from the run's git), because the test containers have
 no network and the newest Node images ship neither Yarn nor Corepack. A project
 with nothing to install at the root runs in the folder its workflow's
 `working-directory` names. Every Node container gets `CI=true`, as CI does.
-`ADAMANT_SANDBOX_*` values changed from their defaults are left alone.
+`SANJEEVANI_SANDBOX_*` values changed from their defaults are left alone.
 
 A repository with Python packaging runs in `python:<CI version>-slim` with a venv
-in the worktree (`.adamant-venv`, excluded from the run's git) and `pytest`.
-`ADAMANT_SANDBOX_PROFILE=fixed` turns detection off.
+in the worktree (`.sanjeevani-venv`, excluded from the run's git) and `pytest`.
+`SANJEEVANI_SANDBOX_PROFILE=fixed` turns detection off.
 
 ### Re-running the step that failed
 
@@ -528,7 +528,7 @@ flowchart TD
   plan --> patch[Commit locally]
   patch --> sandbox[Sandbox]
   sandbox --> diagnose: fail retries left
-  sandbox --> openPr[Push adamant/run_id and open PR]
+  sandbox --> openPr[Push sanjeevani/run_id and open PR]
   openPr --> mergePr[Merge that PR]
 ```
 
@@ -639,12 +639,12 @@ sequenceDiagram
   Graph ->> Graph: commit locally
   Graph ->> Box: sandbox_exec
   Box -->> Pg: verdict
-  Graph ->> Gh: push adamant/run_id, open PR, merge it
+  Graph ->> Gh: push sanjeevani/run_id, open PR, merge it
   Gh ->> Api: pull_request merged HMAC
   Api ->> Pg: run merged + activity
 ```
 
-`POST /runs` is the same after the 202. `adamant watch` reads `/activity`.
+`POST /runs` is the same after the 202. `sanjeevani watch` reads `/activity`.
 
 ## Sandbox
 
@@ -659,7 +659,7 @@ Host clones, strips remotes and credentials, then starts the container.
   serve credentials there; make the rule persistent)
 - no `docker.sock`, dropped caps, memory / CPU / PID / time limits
 - one container per job, destroyed on exit
-- a package cache per repository, mounted at `/adamant-cache` during install
+- a package cache per repository, mounted at `/sanjeevani-cache` during install
   only; never another repository's
 - logs go to the artifact store; `verdict` is `pass` or `fail`
 
@@ -681,10 +681,10 @@ Host clones, strips remotes and credentials, then starts the container.
 ## Later
 
 HITL before merge, Electron Heal, OAuth, agent-on-checkout, fingerprints,
-`/adamant approve`.
+`/sanjeevani approve`.
 
 ## Ruleset
 
-[`adamant-protocols.json`](../adamant-protocols.json) is the desired live ruleset. It targets
+[`sanjeevani-protocols.json`](../sanjeevani-protocols.json) is the desired live ruleset. It targets
 `~DEFAULT_BRANCH` and requires an approving review, linear history, Copilot code review and
 CodeQL code scanning. Repository administrators keep the GitHub ruleset aligned with this file.

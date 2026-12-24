@@ -15,7 +15,7 @@ describe('E10 US-07 — Secret leakage prevention across logs, errors, git, tria
     const awsKey = ['AKIA', 'IOSFODNN7EXAMPLE'].join('')
     const sample = [
       `fetch https://x-access-token:${ghsToken}@github.com/acme/repo.git failed`,
-      'db: postgres://admin:dbSecretPass99@db.example.com:5432/adamant',
+      'db: postgres://admin:dbSecretPass99@db.example.com:5432/sanjeevani',
       'env OPENROUTER_API_KEY=sk-or-v1-1234567890abcdef',
       'env GITHUB_WEBHOOK_SECRET=whsec_verysecretvalue',
       `slack ${slackToken} ${npmToken} ${awsKey}`,

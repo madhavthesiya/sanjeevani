@@ -35,7 +35,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-model-choice')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-model-choice')
       const runtime = new RepositoryOrchestrator(
         f.store,
         new Map([
@@ -71,7 +71,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-invalid-dag')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-invalid-dag')
       const runtime = new RepositoryOrchestrator(
         f.store,
         new Map([['fake', { execute: async () => ({ summary: 'ok', patch: '' }) }]]),
@@ -96,7 +96,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-fanout')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-fanout')
       const seen = new Map<string, string[]>()
       const order: string[] = []
       const runtime = new RepositoryOrchestrator(
@@ -142,8 +142,8 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const one = await f.store.registerRepository('/tmp/adamant-limit-one', 1)
-      const two = await f.store.registerRepository('/tmp/adamant-limit-two', 1)
+      const one = await f.store.registerRepository('/tmp/sanjeevani-limit-one', 1)
+      const two = await f.store.registerRepository('/tmp/sanjeevani-limit-two', 1)
       await f.store.start(input(one.id, 'first', [task('a'), task('b')]), SHA)
       await f.store.start(input(two.id, 'second', [task('c'), task('d')]), SHA)
       const first = await f.store.claim(2)
@@ -161,7 +161,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-idempotency')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-idempotency')
       const first = await f.store.start(input(repo.id, 'same', [task('a')]), SHA)
       assert.equal(
         (await f.store.start(input(repo.id, 'same', [task('a')]), 'b'.repeat(40))).id,
@@ -182,7 +182,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-retries')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-retries')
       const workflow = await f.store.start(input(repo.id, 'retry', [task('a')]), SHA)
       for (let attempt = 1; attempt <= 3; attempt += 1) {
         const claimed = await f.store.claim(1, Number.MAX_SAFE_INTEGER)
@@ -203,7 +203,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-cancel')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-cancel')
       let release: ((value: { summary: string; patch: string }) => void) | undefined
       let markStarted: () => void = () => {}
       const started = new Promise<void>((resolve) => {
@@ -244,10 +244,10 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     const f = await openTestStore()
     const second = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-recovery')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-recovery')
       const workflow = await f.store.start(input(repo.id, 'recover', [task('a')]), SHA)
       assert.ok(await f.store.claim(1))
-      const otherRepo = await second.store.registerRepository('/tmp/adamant-other-host')
+      const otherRepo = await second.store.registerRepository('/tmp/sanjeevani-other-host')
       const otherWorkflow = await second.store.start(
         input(otherRepo.id, 'untouched', [task('safe')]),
         SHA,
@@ -274,7 +274,7 @@ describe('async PostgreSQL repository orchestration', { skip: !testDatabaseUrl }
     await migrateTestDatabase()
     const f = await openTestStore()
     try {
-      const repo = await f.store.registerRepository('/tmp/adamant-messages')
+      const repo = await f.store.registerRepository('/tmp/sanjeevani-messages')
       const one = await f.store.start(
         input(repo.id, 'msg-one', [task('sender'), task('peer')]),
         SHA,

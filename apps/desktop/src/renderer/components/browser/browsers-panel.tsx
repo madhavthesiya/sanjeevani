@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Globe, Plus, RotateCw, TriangleAlert, X } from 'lucide-react'
-import { BROWSER_TAB_LIMIT, type BrowserTab } from '@adamant/desktop-contract'
+import { BROWSER_TAB_LIMIT, type BrowserTab } from '@sanjeevani/desktop-contract'
 import {
   browserTabSecondary,
   browserTabStateLabel,

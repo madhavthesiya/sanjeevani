@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { CLI_LOGIN_CODE_ALPHABET, CliLoginCodeSchema } from '@adamant/contract'
+import { CLI_LOGIN_CODE_ALPHABET, CliLoginCodeSchema } from '@sanjeevani/contract'
 import { generateUserCode } from '../../server/api/services/cliLogin.ts'
 
 // The implementation constant is module-private, but the source reads CODE_LENGTH = 8.

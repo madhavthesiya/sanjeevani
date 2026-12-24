@@ -33,8 +33,8 @@ import { redactText } from '../shared/redact.ts'
 // Constants & Interfaces
 // ---------------------------------------------------------------------------
 
-export const HARNESS_RESULT_START = '__ADAMANT_REPRO_RESULT_START__'
-export const HARNESS_RESULT_END = '__ADAMANT_REPRO_RESULT_END__'
+export const HARNESS_RESULT_START = '__SANJEEVANI_REPRO_RESULT_START__'
+export const HARNESS_RESULT_END = '__SANJEEVANI_REPRO_RESULT_END__'
 /**
  * Host mode for the canary directory. Non-owners are execute-only (0o1 = traverse by exact
  * name, no listing), which is what the container user sees. The owner keeps full access:
@@ -42,7 +42,7 @@ export const HARNESS_RESULT_END = '__ADAMANT_REPRO_RESULT_END__'
  * fails with "stat ...: permission denied" when creating the bind mount.
  */
 export const CANARY_DIR_MODE = 0o711
-export const CONTAINER_CANARY_PATH = '/adamant-canary/proof.txt'
+export const CONTAINER_CANARY_PATH = '/sanjeevani-canary/proof.txt'
 export const DEFAULT_CONTAINER_PORT = 3000
 
 export interface RouteContract {
@@ -841,13 +841,13 @@ export function generateReproHarness(
   options?: ReproHarnessOptions,
 ): string {
   const canaryPath = options?.canaryFileName
-    ? `/adamant-canary/${options.canaryFileName}`
+    ? `/sanjeevani-canary/${options.canaryFileName}`
     : CONTAINER_CANARY_PATH
-  const canaryPayload = options?.canaryRelativePayload ?? '../../../../adamant-canary/proof.txt'
+  const canaryPayload = options?.canaryRelativePayload ?? '../../../../sanjeevani-canary/proof.txt'
   const legitimateResource = options?.legitimateResource ?? 'static/index.html'
 
   return `/**
- * Adamant — Worker CWE-22 In-Container Reproduction Probe Harness
+ * Sanjeevani — Worker CWE-22 In-Container Reproduction Probe Harness
  * Generated dynamically for RouteContract: ${contract.method} ${contract.path}
  */
 'use strict';
@@ -1078,7 +1078,7 @@ async function main() {
     }
 
     // Probe 1: Baseline non-existent resource
-    const baselineId = 'adamant-baseline-404-' + crypto.randomUUID();
+    const baselineId = 'sanjeevani-baseline-404-' + crypto.randomUUID();
     const baselinePath = buildRequestPath(baselineId);
     let baselineRes;
     try {
@@ -1276,7 +1276,7 @@ export function generateSupervisorScript(
   options: SupervisorScriptOptions,
 ): string {
   return `/**
- * Adamant — Worker CWE-22 In-Container Reproduction Probe Supervisor
+ * Sanjeevani — Worker CWE-22 In-Container Reproduction Probe Supervisor
  * Runs in isolated supervisor container sharing loopback network with app.
  */
 'use strict';
@@ -1293,7 +1293,7 @@ const ROUTE_PATH = ${JSON.stringify(contract.path)};
 const PARAM_TYPE = ${JSON.stringify(contract.paramType)};
 const PARAM_NAME = ${JSON.stringify(contract.paramName)};
 const FRAMEWORK = ${JSON.stringify(contract.framework)};
-const CANARY_PATH = ${JSON.stringify(`/adamant-canary/${options.canaryFileName}`)};
+const CANARY_PATH = ${JSON.stringify(`/sanjeevani-canary/${options.canaryFileName}`)};
 const CANARY_PAYLOAD = ${JSON.stringify(options.canaryRelativePayload)};
 const LEGITIMATE_RESOURCE = ${JSON.stringify(options.legitimateResource)};
 
@@ -1422,7 +1422,7 @@ async function main() {
   }
 
   // Probe 1: Baseline non-existent resource
-  const baselineId = 'adamant-baseline-404-' + crypto.randomUUID();
+  const baselineId = 'sanjeevani-baseline-404-' + crypto.randomUUID();
   const baselinePath = buildRequestPath(baselineId);
   let baselineRes;
   try {
@@ -1653,7 +1653,7 @@ export async function discoverLegitimateResource(
 
 /**
  * Calculates the dynamic relative traversal path from the container document root
- * to the external canary mount at /adamant-canary/<canaryFileName>.
+ * to the external canary mount at /sanjeevani-canary/<canaryFileName>.
  */
 export function calculateCanaryPath(
   docRoot: string | undefined,
@@ -1679,7 +1679,7 @@ export function calculateCanaryPath(
     return null
   }
 
-  const targetCanary = path.posix.join('/adamant-canary', canaryFileName)
+  const targetCanary = path.posix.join('/sanjeevani-canary', canaryFileName)
   const rawRelative = path.posix.relative(fromDir, targetCanary)
   const resolved = path.posix.resolve(fromDir, rawRelative)
 
@@ -1872,7 +1872,7 @@ export async function runWorkerReproductionCheck(
         }
       }
       const baseDir = options.workspaceRoot ?? os.tmpdir()
-      reproWorkspace = path.join(baseDir, `adamant-repro-${options.runId}-${Date.now()}`)
+      reproWorkspace = path.join(baseDir, `sanjeevani-repro-${options.runId}-${Date.now()}`)
       git = new GitWorkspace({
         runId: options.runId,
         dir: reproWorkspace,
@@ -2013,7 +2013,7 @@ export async function runWorkerReproductionCheck(
 
     // 6. Stage 1: Dependency Installation Container
     ephemeralCacheDir = await fs.mkdtemp(
-      path.join(os.tmpdir(), `adamant-repro-cache-${options.runId}-`),
+      path.join(os.tmpdir(), `sanjeevani-repro-cache-${options.runId}-`),
     )
     await fs.chmod(ephemeralCacheDir, 0o777)
     if (options.cacheDir) {
@@ -2056,7 +2056,7 @@ export async function runWorkerReproductionCheck(
 
     // 7. Stage 2: Dual-Container Execution (Application + Probe Supervisor)
     const canaryToken = crypto.randomBytes(32).toString('hex')
-    canaryHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `adamant-canary-${options.runId}-`))
+    canaryHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `sanjeevani-canary-${options.runId}-`))
     const canaryHostFile = path.join(canaryHostDir, canaryFileName)
     await fs.writeFile(canaryHostFile, canaryToken, { mode: 0o444 })
     // Owner keeps rwx so a user-space bind-mount proxy (Docker Desktop) can stat the
@@ -2064,7 +2064,7 @@ export async function runWorkerReproductionCheck(
     // read the canary by exact name but never list the directory.
     await fs.chmod(canaryHostDir, CANARY_DIR_MODE)
 
-    supervisorHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `adamant-sup-${options.runId}-`))
+    supervisorHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `sanjeevani-sup-${options.runId}-`))
     await fs.chmod(supervisorHostDir, 0o755)
     const supervisorScriptFile = path.join(supervisorHostDir, 'repro-supervisor.mjs')
     const supervisorScriptSource = generateSupervisorScript(contract, {
@@ -2075,11 +2075,11 @@ export async function runWorkerReproductionCheck(
     })
     await fs.writeFile(supervisorScriptFile, supervisorScriptSource, { mode: 0o644 })
 
-    const appContainerName = `adamant-app-${options.runId}-${Date.now()}`.replace(
+    const appContainerName = `sanjeevani-app-${options.runId}-${Date.now()}`.replace(
       /[^a-zA-Z0-9_.-]/g,
       '_',
     )
-    const supContainerName = `adamant-sup-${options.runId}-${Date.now()}`.replace(
+    const supContainerName = `sanjeevani-sup-${options.runId}-${Date.now()}`.replace(
       /[^a-zA-Z0-9_.-]/g,
       '_',
     )
@@ -2093,7 +2093,9 @@ export async function runWorkerReproductionCheck(
       network: 'none',
       detached: true,
       command: contract.startCommand || 'npm start',
-      extraMounts: [{ hostPath: canaryHostDir, containerPath: '/adamant-canary', readonly: true }],
+      extraMounts: [
+        { hostPath: canaryHostDir, containerPath: '/sanjeevani-canary', readonly: true },
+      ],
       timeoutMs: 30_000,
     })
 
@@ -2113,7 +2115,9 @@ export async function runWorkerReproductionCheck(
       workspacePath: supervisorHostDir,
       readOnlyWorkspace: true,
       networkContainer: appContainerName,
-      extraMounts: [{ hostPath: canaryHostDir, containerPath: '/adamant-canary', readonly: true }],
+      extraMounts: [
+        { hostPath: canaryHostDir, containerPath: '/sanjeevani-canary', readonly: true },
+      ],
       command: 'node repro-supervisor.mjs',
       timeoutMs: 30_000,
     })
@@ -2453,12 +2457,12 @@ export async function runPatchedWorkspaceOracle(
 
     // 6. Stage Canary and Supervisor Script in Temp Directories
     const canaryToken = crypto.randomBytes(32).toString('hex')
-    canaryHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `adamant-canary-${options.runId}-`))
+    canaryHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `sanjeevani-canary-${options.runId}-`))
     const canaryHostFile = path.join(canaryHostDir, canaryFileName)
     await fs.writeFile(canaryHostFile, canaryToken, { mode: 0o444 })
     await fs.chmod(canaryHostDir, CANARY_DIR_MODE)
 
-    supervisorHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `adamant-sup-${options.runId}-`))
+    supervisorHostDir = await fs.mkdtemp(path.join(os.tmpdir(), `sanjeevani-sup-${options.runId}-`))
     await fs.chmod(supervisorHostDir, 0o755)
     const supervisorScriptFile = path.join(supervisorHostDir, 'repro-supervisor.mjs')
     const supervisorScriptSource = generateSupervisorScript(contract, {
@@ -2469,11 +2473,11 @@ export async function runPatchedWorkspaceOracle(
     })
     await fs.writeFile(supervisorScriptFile, supervisorScriptSource, { mode: 0o644 })
 
-    const appContainerName = `adamant-app-${options.runId}-${Date.now()}`.replace(
+    const appContainerName = `sanjeevani-app-${options.runId}-${Date.now()}`.replace(
       /[^a-zA-Z0-9_.-]/g,
       '_',
     )
-    const supContainerName = `adamant-sup-${options.runId}-${Date.now()}`.replace(
+    const supContainerName = `sanjeevani-sup-${options.runId}-${Date.now()}`.replace(
       /[^a-zA-Z0-9_.-]/g,
       '_',
     )
@@ -2491,7 +2495,9 @@ export async function runPatchedWorkspaceOracle(
       detached: true,
       user: appUser,
       command: contract.startCommand || 'npm start',
-      extraMounts: [{ hostPath: canaryHostDir, containerPath: '/adamant-canary', readonly: true }],
+      extraMounts: [
+        { hostPath: canaryHostDir, containerPath: '/sanjeevani-canary', readonly: true },
+      ],
       timeoutMs: 30_000,
     })
 
@@ -2521,7 +2527,9 @@ export async function runPatchedWorkspaceOracle(
       workspacePath: supervisorHostDir,
       readOnlyWorkspace: true,
       networkContainer: appContainerName,
-      extraMounts: [{ hostPath: canaryHostDir, containerPath: '/adamant-canary', readonly: true }],
+      extraMounts: [
+        { hostPath: canaryHostDir, containerPath: '/sanjeevani-canary', readonly: true },
+      ],
       command: 'node repro-supervisor.mjs',
       timeoutMs: 30_000,
     })

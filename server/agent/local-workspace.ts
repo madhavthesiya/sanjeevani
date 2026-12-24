@@ -77,8 +77,8 @@ export class LocalGitWorkspaceManager {
   constructor(workspaceRoot?: string) {
     this.defaultWorkspaceRoot =
       workspaceRoot ??
-      process.env.ADAMANT_WORKTREE_ROOT ??
-      path.join(os.homedir(), '.adamant', 'worktrees')
+      process.env.SANJEEVANI_WORKTREE_ROOT ??
+      path.join(os.homedir(), '.sanjeevani', 'worktrees')
   }
 
   /** Validates repository path, resolves realpath and confirms it is a git worktree or repo. */

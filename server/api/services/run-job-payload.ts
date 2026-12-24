@@ -7,7 +7,7 @@ import {
   type ConflictRepair,
   type HealModelSettings,
   type VulnerabilityRepair,
-} from '@adamant/contract'
+} from '@sanjeevani/contract'
 import { and, desc, eq } from 'drizzle-orm'
 import {
   auditEvents,

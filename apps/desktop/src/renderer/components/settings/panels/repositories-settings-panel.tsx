@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ExternalLink, FolderGit2, GitBranch, RefreshCw } from 'lucide-react'
-import { type Repository } from '@adamant/desktop-contract'
+import { type Repository } from '@sanjeevani/desktop-contract'
 import { REPOSITORIES } from '@/components/settings/panels/repositories-settings.definitions'
 import { SettingsGroup } from '@/components/settings/settings-group'
 import { SettingsPanelShell } from '@/components/settings/settings-panel-shell'
@@ -22,9 +22,9 @@ import { useSettingsDensity } from '@/providers/settings-density-context'
 const NO_REPOSITORIES: ReadonlyArray<Repository> = []
 
 /**
- * Settings ▸ Repositories: whether the Adamant GitHub App is installed, the way to install it,
+ * Settings ▸ Repositories: whether the Sanjeevani GitHub App is installed, the way to install it,
  * and the repositories it is installed on. The install happens on GitHub, in the browser; this
- * page opens it and reads back what the Adamant API knows.
+ * page opens it and reads back what the Sanjeevani API knows.
  */
 export function RepositoriesSettingsPanel(): ReactNode {
   const compact = useSettingsDensity() === 'compact'
@@ -192,7 +192,7 @@ function InstallationStatus(props: {
   readonly error: string | null
   readonly count: number
 }): ReactNode {
-  if (props.loading) return 'Asking the Adamant API…'
+  if (props.loading) return 'Asking the Sanjeevani API…'
   if (props.error !== null) {
     return (
       <span className="text-destructive" data-testid="settings-repositories-status-error">

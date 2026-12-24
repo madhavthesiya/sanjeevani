@@ -24,7 +24,7 @@ function run(call: string, containers: Containers = {}): string[] {
   // The script ends by running main; the functions are wanted, not a deploy.
   const functions = source.replace(/\nmain "\$@"\nexit\s*$/, '\n')
   assert.notEqual(functions, source, 'deploy.sh still ends with main "$@"; exit')
-  const dir = mkdtempSync(path.join(tmpdir(), 'adamant-deploy-test-'))
+  const dir = mkdtempSync(path.join(tmpdir(), 'sanjeevani-deploy-test-'))
   const calls = path.join(dir, 'calls')
   try {
     execFileSync(
@@ -34,7 +34,7 @@ function run(call: string, containers: Containers = {}): string[] {
         `${functions}
 sleep() { SECONDS=$((SECONDS + \${1%.*})); }
 docker() {
-  printf '%s|%s\\n' "\${ADAMANT_IMAGE:-}" "docker $*" >> "$CALLS"
+  printf '%s|%s\\n' "\${SANJEEVANI_IMAGE:-}" "docker $*" >> "$CALLS"
   case "$*" in
     "compose ps -q api") echo api-container ;;
     "compose ps -q worker") echo worker-container ;;
@@ -51,7 +51,7 @@ ${call}`,
           CALLS: calls,
           API_HEALTH: containers.apiHealth ?? 'healthy',
           WORKER: containers.worker ?? 'true false 0',
-          ADAMANT_DEPLOY_WORKER_SETTLE: '30',
+          SANJEEVANI_DEPLOY_WORKER_SETTLE: '30',
         },
         stdio: ['ignore', 'ignore', 'pipe'],
       },
@@ -76,53 +76,58 @@ describe('deploy/deploy.sh', () => {
   it('stops the old worker while the old API serves, then the API, then the new worker', () => {
     // One `up` of api and worker kept the new API from starting until the old worker had
     // finished its running jobs (up to 15 min): the API was down for that whole time.
-    assert.deepEqual(composeCalls('start adamant-server:new'), [
-      'adamant-server:new|docker compose run --rm --no-deps migrate',
-      'adamant-server:new|docker compose stop worker',
-      'adamant-server:new|docker compose up -d --no-build --no-deps --remove-orphans api caddy',
-      reload('adamant-server:new'),
-      'adamant-server:new|docker compose up -d --no-build --no-deps worker',
+    assert.deepEqual(composeCalls('start sanjeevani-server:new'), [
+      'sanjeevani-server:new|docker compose run --rm --no-deps migrate',
+      'sanjeevani-server:new|docker compose stop worker',
+      'sanjeevani-server:new|docker compose up -d --no-build --no-deps --remove-orphans api caddy',
+      reload('sanjeevani-server:new'),
+      'sanjeevani-server:new|docker compose up -d --no-build --no-deps worker',
     ])
   })
 
   it('starts no new worker when the new API is not healthy', () => {
-    assert.deepEqual(composeCalls('start adamant-server:new || true', { apiHealth: 'unhealthy' }), [
-      'adamant-server:new|docker compose run --rm --no-deps migrate',
-      'adamant-server:new|docker compose stop worker',
-      'adamant-server:new|docker compose up -d --no-build --no-deps --remove-orphans api caddy',
-      reload('adamant-server:new'),
-    ])
+    assert.deepEqual(
+      composeCalls('start sanjeevani-server:new || true', { apiHealth: 'unhealthy' }),
+      [
+        'sanjeevani-server:new|docker compose run --rm --no-deps migrate',
+        'sanjeevani-server:new|docker compose stop worker',
+        'sanjeevani-server:new|docker compose up -d --no-build --no-deps --remove-orphans api caddy',
+        reload('sanjeevani-server:new'),
+      ],
+    )
   })
 
   it('leaves the API alone when the worker cannot be stopped', () => {
     const calls = composeCalls(`
 docker() {
-  printf '%s|%s\\n' "\${ADAMANT_IMAGE:-}" "docker $*" >> "$CALLS"
+  printf '%s|%s\\n' "\${SANJEEVANI_IMAGE:-}" "docker $*" >> "$CALLS"
   [[ "$*" != "compose stop worker" ]]
 }
-start adamant-server:new || true`)
+start sanjeevani-server:new || true`)
     assert.deepEqual(calls, [
-      'adamant-server:new|docker compose run --rm --no-deps migrate',
-      'adamant-server:new|docker compose stop worker',
+      'sanjeevani-server:new|docker compose run --rm --no-deps migrate',
+      'sanjeevani-server:new|docker compose stop worker',
     ])
   })
 
   it('rolls back the API first, without waiting for a worker to drain', () => {
-    assert.deepEqual(composeCalls('restore_services adamant-server:old'), [
-      'adamant-server:old|docker compose up -d --no-build --no-deps --remove-orphans api caddy',
-      reload('adamant-server:old'),
-      'adamant-server:old|docker compose up -d --no-build --no-deps worker',
+    assert.deepEqual(composeCalls('restore_services sanjeevani-server:old'), [
+      'sanjeevani-server:old|docker compose up -d --no-build --no-deps --remove-orphans api caddy',
+      reload('sanjeevani-server:old'),
+      'sanjeevani-server:old|docker compose up -d --no-build --no-deps worker',
     ])
   })
 
   it('still starts the worker when a rollback’s API is not healthy, and says it failed', () => {
-    const lines = run(outcome('restore_services adamant-server:old'), { apiHealth: 'unhealthy' })
-    assert.ok(lines.includes('adamant-server:old|docker compose up -d --no-build --no-deps worker'))
+    const lines = run(outcome('restore_services sanjeevani-server:old'), { apiHealth: 'unhealthy' })
+    assert.ok(
+      lines.includes('sanjeevani-server:old|docker compose up -d --no-build --no-deps worker'),
+    )
     assert.equal(lines.at(-1), 'failed')
   })
 
   it('passes a worker that stays up through the settling time', () => {
-    const lines = run(outcome('wait_healthy adamant-server:new'))
+    const lines = run(outcome('wait_healthy sanjeevani-server:new'))
     assert.equal(lines.at(-1), 'ok')
     // Looked at more than once: a single look a moment after `up` let a crash-looping worker pass.
     const looks = lines.filter((line) => line.includes('{{.State.Running}}'))
@@ -132,7 +137,7 @@ start adamant-server:new || true`)
   it('fails a worker that restarts, or stops, while it settles', () => {
     for (const worker of ['true true 1', 'true false 1', 'false false 0']) {
       assert.equal(
-        run(outcome('wait_healthy adamant-server:new'), { worker }).at(-1),
+        run(outcome('wait_healthy sanjeevani-server:new'), { worker }).at(-1),
         'failed',
         worker,
       )

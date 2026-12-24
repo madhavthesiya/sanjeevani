@@ -72,7 +72,7 @@ export interface TabsStoreState extends PersistedTabsStoreState {
   finalizeTransactionLayout: () => void
   ensurePresent: (ref: TabRef) => void
   /**
-   * Adamant: adds a tab without activating it, for a heal that starts or needs review while the
+   * Sanjeevani: adds a tab without activating it, for a heal that starts or needs review while the
    * user is looking at something else. `ensurePresent` would take the selection.
    */
   ensurePresentInBackground: (ref: TabRef) => void
@@ -107,7 +107,7 @@ export interface TabsStoreState extends PersistedTabsStoreState {
   /** Folding a group is this window's display choice, not organization data. */
   setGroupCollapsed: (groupId: string, collapsed: boolean) => void
   /**
-   * Adamant: puts a heal tab in its repository's group, creating the group from the
+   * Sanjeevani: puts a heal tab in its repository's group, creating the group from the
    * repository's derived name and colour. Repositories ARE the groups; nobody edits them.
    */
   setRepositoryGroup: (
@@ -119,8 +119,8 @@ export interface TabsStoreState extends PersistedTabsStoreState {
 
 const TABS_PERSIST_KEY = persistKey(STORE_KEYS.tabs)
 
-/** The owner stamp on repository groups, which Adamant derives rather than syncs. */
-export const REPOSITORY_GROUP_OWNER = 'adamant:repository'
+/** The owner stamp on repository groups, which Sanjeevani derives rather than syncs. */
+export const REPOSITORY_GROUP_OWNER = 'sanjeevani:repository'
 let tabsLocalPersistenceEnabled = true
 let pendingLegacySourceActiveSelection = false
 

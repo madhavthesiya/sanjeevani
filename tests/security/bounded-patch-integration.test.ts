@@ -244,7 +244,7 @@ ${lines}
         },
         commitCandidate: async () => {},
         push: async () => 'sha',
-        agentBranch: 'adamant/run-1',
+        agentBranch: 'sanjeevani/run-1',
       } as unknown as Parameters<typeof createGitHubGitProvider>[1]
 
       const fakeGithub = {} as unknown as Parameters<typeof createGitHubGitProvider>[2]
@@ -304,7 +304,7 @@ index 1111111..2222222 100644
         },
         commitCandidate: async () => {},
         push: async () => 'sha-stacked',
-        agentBranch: 'adamant/run-stacked-1',
+        agentBranch: 'sanjeevani/run-stacked-1',
         resetToBase: async () => {},
       } as unknown as Parameters<typeof createGitHubGitProvider>[1]
 
@@ -1032,7 +1032,7 @@ index 1111111..2222222 100644
       execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 
     it('5.1 setup temporary git repository', async () => {
-      tmpRepo = await mkdtemp(path.join(os.tmpdir(), 'adamant-localgit-test-'))
+      tmpRepo = await mkdtemp(path.join(os.tmpdir(), 'sanjeevani-localgit-test-'))
       gitExec(tmpRepo, 'init', '-q')
       gitExec(tmpRepo, 'config', 'user.email', 'test@example.com')
       gitExec(tmpRepo, 'config', 'user.name', 'Tester')

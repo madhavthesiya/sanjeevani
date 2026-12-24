@@ -230,9 +230,9 @@ describe('E7 US-06 — Lease Expiry and Stale Worker Fencing', () => {
     )
 
     // Stale Worker 1 blocked before remote push or PR creation
-    await assert.rejects(() => w1Git.push(`adamant/${RUN_ID}`), FencedWorkerError)
+    await assert.rejects(() => w1Git.push(`sanjeevani/${RUN_ID}`), FencedWorkerError)
     await assert.rejects(
-      () => w1Git.openPr(`adamant/${RUN_ID}`, 'main', 't', 'b'),
+      () => w1Git.openPr(`sanjeevani/${RUN_ID}`, 'main', 't', 'b'),
       FencedWorkerError,
     )
     assert.equal(remotePushes.length, 0)

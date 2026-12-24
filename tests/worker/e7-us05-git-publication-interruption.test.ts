@@ -219,7 +219,7 @@ describe('E7 US-05 — Git Publication Interruption', () => {
 
     // 1. Unexplained remote tip by non-bot actor fails closed with audit event
     const divergingWorkspace = {
-      agentBranch: `adamant/${runId}`,
+      agentBranch: `sanjeevani/${runId}`,
       push: async () => {
         throw new GitCommandError('git push failed: ! [rejected] (stale info)', 1)
       },
@@ -257,9 +257,9 @@ describe('E7 US-05 — Git Publication Interruption', () => {
       divergingGithub,
     )
 
-    await assert.rejects(() => provider1.push(`adamant/${runId}`), GitDeniedError)
+    await assert.rejects(() => provider1.push(`sanjeevani/${runId}`), GitDeniedError)
     assert.equal(audits[0]?.event, 'run.remote_branch_divergence_unexplained')
-    assert.equal(audits[0]?.payload.reason, 'remote_commit_author_not_adamant_bot')
+    assert.equal(audits[0]?.payload.reason, 'remote_commit_author_not_sanjeevani_bot')
 
     // 2. Identical remote tip (previous push succeeded before ACK returned) returns idempotently
     let reads2 = 0
@@ -279,7 +279,7 @@ describe('E7 US-05 — Git Publication Interruption', () => {
         },
       } as unknown as GitHubClient,
     )
-    const settled = await idempotentProvider.push(`adamant/${runId}`)
+    const settled = await idempotentProvider.push(`sanjeevani/${runId}`)
     assert.equal(settled, headSha)
   })
 
@@ -304,15 +304,15 @@ describe('E7 US-05 — Git Publication Interruption', () => {
       },
     )
 
-    await assert.rejects(() => guarded.push('adamant/run-stale'), FencedWorkerError)
+    await assert.rejects(() => guarded.push('sanjeevani/run-stale'), FencedWorkerError)
     await assert.rejects(
-      () => guarded.openPr('adamant/run-stale', 'main', 't', 'b'),
+      () => guarded.openPr('sanjeevani/run-stale', 'main', 't', 'b'),
       FencedWorkerError,
     )
     assert.equal(pushCalls, 0)
     assert.equal(prCalls, 0)
     leaseActive = true
-    assert.equal(await guarded.push('adamant/run-stale'), 'd'.repeat(40))
+    assert.equal(await guarded.push('sanjeevani/run-stale'), 'd'.repeat(40))
     assert.equal(pushCalls, 1)
   })
 })

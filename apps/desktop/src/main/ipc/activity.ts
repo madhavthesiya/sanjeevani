@@ -1,5 +1,5 @@
 import { ipcMain, type WebContents } from 'electron'
-import { IpcChannel } from '@adamant/desktop-contract'
+import { IpcChannel } from '@sanjeevani/desktop-contract'
 import * as api from '../api-client'
 
 const activityRelays = new Map<number, () => void>()

@@ -4,7 +4,7 @@ import {
   type AgentMode,
   type AgentPromptTurn,
   type ProviderId,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 /** A prompt the agent has taken, with the turn it started: the chat's transcript. */
 export interface SentPrompt {

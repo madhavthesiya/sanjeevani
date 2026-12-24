@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { type DesktopNotification, type NotificationActivation } from '@adamant/desktop-contract'
+import { type DesktopNotification, type NotificationActivation } from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { notifyMutationKeys } from '@/lib/query-keys/notify'
 
 /** What the test button sends: no heal, so a click only brings the window forward. */
 const TEST_NOTIFICATION: DesktopNotification = {
-  title: 'Adamant notifications are on',
+  title: 'Sanjeevani notifications are on',
   body: 'This is what a heal that needs you will look like.',
   runId: null,
 }

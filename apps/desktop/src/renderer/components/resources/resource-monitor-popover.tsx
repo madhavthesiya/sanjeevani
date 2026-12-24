@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowDownNarrowWide, Laptop, Monitor, Search, X } from 'lucide-react'
-import { type ResourceSystem, type ResourceUsage } from '@adamant/desktop-contract'
+import { type ResourceSystem, type ResourceUsage } from '@sanjeevani/desktop-contract'
 import { useColumnOverlayPlacement } from '@/components/layout/column-edge-context'
 import {
   resourceMetricViews,
@@ -243,7 +243,7 @@ function ResourceMonitorPanel(props: {
               <div className="flex min-w-0 items-center gap-1.5">
                 <Monitor className="size-3.5 shrink-0 text-muted-foreground/80" aria-hidden />
                 <span className="min-w-0 truncate text-ui-sm font-medium text-foreground">
-                  Adamant Desktop
+                  Sanjeevani Desktop
                 </span>
                 <span className="shrink-0 text-ui-xs text-muted-foreground tabular-nums">
                   {usage.processCount} {usage.processCount === 1 ? 'process' : 'processes'}

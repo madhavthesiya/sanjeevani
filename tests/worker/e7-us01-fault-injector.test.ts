@@ -25,7 +25,7 @@ describe('E7 US-01 — Deterministic Fault Injection Framework', () => {
     assert.equal(
       isFaultInjectionTestEnvironment({
         NODE_ENV: 'production',
-        ADAMANT_ALLOW_FAULT_INJECTION: '1',
+        SANJEEVANI_ALLOW_FAULT_INJECTION: '1',
       }),
       true,
     )

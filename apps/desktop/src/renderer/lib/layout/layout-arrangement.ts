@@ -9,7 +9,7 @@ export type TaskTabLayout = 'scroll' | 'shrink'
 
 /**
  * The two readings a bar can host. `usageLimits` is the provider usage cluster (empty until
- * Providers land); `resourceMonitor` is the slot Adamant's API and worker segment takes.
+ * Providers land); `resourceMonitor` is the slot Sanjeevani's API and worker segment takes.
  */
 export type BarRegionId = 'usageLimits' | 'resourceMonitor'
 

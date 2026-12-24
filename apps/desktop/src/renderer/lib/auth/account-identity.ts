@@ -1,4 +1,4 @@
-import { type ApiUser } from '@adamant/desktop-contract'
+import { type ApiUser } from '@sanjeevani/desktop-contract'
 
 /**
  * A GitHub account draws its picture and its name. The address is stored for

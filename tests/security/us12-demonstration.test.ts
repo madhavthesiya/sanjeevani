@@ -17,7 +17,7 @@ describe('US-12 supported security property demonstration', () => {
   })
 
   it('refuses a not-yet-existing file reached through a symlink that leaves the root', async (t) => {
-    const base = await mkdtemp(path.join(tmpdir(), 'adamant-us12-symlink-'))
+    const base = await mkdtemp(path.join(tmpdir(), 'sanjeevani-us12-symlink-'))
     t.after(() => rm(base, { recursive: true, force: true }))
     const root = path.join(base, 'files')
     const outside = path.join(base, 'outside')
@@ -76,11 +76,11 @@ describe('US-12 supported security property demonstration', () => {
   })
 
   it('fails closed (unverified) when patched checkout contains vulnerable path.join or weak startsWith prefix check', async () => {
-    const tmp = await mkdtemp(path.join(tmpdir(), 'adamant-us12-neg-'))
+    const tmp = await mkdtemp(path.join(tmpdir(), 'sanjeevani-us12-neg-'))
     const filesRoot = path.join(tmp, 'nested', 'files')
     const siblingEvilDir = path.join(tmp, 'nested', 'files-evil')
     const checkoutDir = path.join(tmp, 'checkout')
-    const siblingSecret = 'ADAMANT_NEG_CANARY_TOKEN'
+    const siblingSecret = 'SANJEEVANI_NEG_CANARY_TOKEN'
     try {
       await mkdir(filesRoot, { recursive: true })
       await cp(path.resolve('tests/security/fixtures/traversal-target/files'), filesRoot, {

@@ -80,7 +80,7 @@ export const ACCOUNT = defineSettingsSection('account', {
     search: { anchor: 'account-sign-out' },
     label: 'Sign out',
     description:
-      'Removes the session from this computer. Heals already running keep running on the Adamant API.',
+      'Removes the session from this computer. Heals already running keep running on the Sanjeevani API.',
     availableWhen: alwaysAvailable,
     keywords: ['log out', 'logout', 'leave', 'disconnect'],
   },
@@ -99,7 +99,7 @@ export const ACCOUNT = defineSettingsSection('account', {
     search: { anchor: 'account-delete' },
     label: 'Delete account',
     description:
-      'Deletes this account and the prompts, model output, usage, and provider keys Adamant stored for it.',
+      'Deletes this account and the prompts, model output, usage, and provider keys Sanjeevani stored for it.',
     availableWhen: alwaysAvailable,
     keywords: ['delete account', 'erase data', 'remove account', 'privacy', 'llm data'],
   },

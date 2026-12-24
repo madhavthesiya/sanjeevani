@@ -90,7 +90,7 @@ Good:
 > The packaged app also loaded its UI from the old `renderer/dist` path.
 >
 > **How I tested it:** `pnpm typecheck`, `pnpm lint` and `pnpm build` pass. Checked that
-> `electron/main/dist` resolves the preload script and `electron/adamant/dist/index.html`. Didn't
+> `electron/main/dist` resolves the preload script and `electron/sanjeevani/dist/index.html`. Didn't
 > launch the packaged app.
 >
 > **Notes:** `pnpm install` dropped Tailwind from the lockfile; it was never in `package.json`.

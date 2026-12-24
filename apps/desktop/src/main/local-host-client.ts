@@ -63,7 +63,7 @@ export class LocalHostClient {
     let settled = false
     const booted = new Promise<void>((resolve, reject) => {
       const child = utilityProcess.fork(path.join(__dirname, 'local-host.js'), [this.directory], {
-        serviceName: 'Adamant Repository Host',
+        serviceName: 'Sanjeevani Repository Host',
         stdio: 'ignore',
         env: hostEnvironment(this.controlEnv),
       })

@@ -62,7 +62,7 @@ export const NOTIFICATIONS = defineSettingsSection('notifications', {
     kind: 'row',
     group: 'delivery',
     search: { anchor: 'notifications-only-in-background' },
-    label: 'Notify only while Adamant is in the background',
+    label: 'Notify only while Sanjeevani is in the background',
     description:
       'On: a notification appears only while this window is not in front. Off: it also appears while you are using the app.',
     availableWhen: alwaysAvailable,

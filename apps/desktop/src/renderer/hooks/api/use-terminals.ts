@@ -1,6 +1,10 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
-import { type AdamantApi, type DetectedShell, type TerminalInfo } from '@adamant/desktop-contract'
+import {
+  type SanjeevaniApi,
+  type DetectedShell,
+  type TerminalInfo,
+} from '@sanjeevani/desktop-contract'
 import { bridgeMessage, desktopBridge } from '@/lib/api/data-client'
 import { terminalMutationKeys, terminalQueryKeys } from '@/lib/query-keys/terminal'
 import { terminalShellSettings } from '@/lib/terminal/shell-settings'
@@ -18,7 +22,7 @@ export function terminalsAvailable(): boolean {
 }
 
 // `async` so a missing bridge rejects the mutation instead of throwing out of `mutationFn`.
-async function requireBridge(): Promise<AdamantApi> {
+async function requireBridge(): Promise<SanjeevaniApi> {
   const bridge = desktopBridge()
   if (bridge === null) throw new Error('Terminals are available in the desktop app.')
   return bridge

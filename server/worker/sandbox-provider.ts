@@ -549,7 +549,7 @@ async function touchMarker(file: string): Promise<void> {
 function checkScript(steps: readonly { command: string; workdir?: string | undefined }[]): string {
   const lines = ['set -e']
   for (const [index, step] of steps.entries()) {
-    lines.push(`printf 'ADAMANT_STEP %s\\n' ${String(index)}`)
+    lines.push(`printf 'SANJEEVANI_STEP %s\\n' ${String(index)}`)
     const body = step.workdir ? `cd ${shellQuote(step.workdir)} && ${step.command}` : step.command
     lines.push(`(${body})`)
   }
@@ -559,7 +559,7 @@ function checkScript(steps: readonly { command: string; workdir?: string | undef
 /** The step whose marker was printed last is the one that failed. */
 function failedStepIndex(output: string, count: number): number {
   let index = 0
-  for (const match of output.matchAll(/^ADAMANT_STEP (\d+)$/gm)) {
+  for (const match of output.matchAll(/^SANJEEVANI_STEP (\d+)$/gm)) {
     const value = Number(match[1])
     if (value >= 0 && value < count) index = value
   }
@@ -567,7 +567,7 @@ function failedStepIndex(output: string, count: number): number {
 }
 
 function stripStepMarkers(text: string): string {
-  return text.replace(/^ADAMANT_STEP \d+\n?/gm, '')
+  return text.replace(/^SANJEEVANI_STEP \d+\n?/gm, '')
 }
 
 /**
@@ -601,12 +601,12 @@ export async function evictStaleCaches(
  * `docker run` pulls on its own, as it always did.
  */
 export async function warmSandboxImage(
-  image = process.env.ADAMANT_SANDBOX_IMAGE ?? DEFAULT_SANDBOX_IMAGE,
+  image = process.env.SANJEEVANI_SANDBOX_IMAGE ?? DEFAULT_SANDBOX_IMAGE,
   docker: Pick<DockerSandbox, 'pullImage'> = new DockerSandbox(),
   log: Pick<Console, 'log' | 'error'> = console,
 ): Promise<boolean> {
   const pulled = await docker.pullImage(image)
-  if (pulled) log.log(`@adamant/worker sandbox image ready: ${image}`)
-  else log.error(`@adamant/worker could not pull ${image}; the first sandbox run will try again`)
+  if (pulled) log.log(`@sanjeevani/worker sandbox image ready: ${image}`)
+  else log.error(`@sanjeevani/worker could not pull ${image}; the first sandbox run will try again`)
   return pulled
 }

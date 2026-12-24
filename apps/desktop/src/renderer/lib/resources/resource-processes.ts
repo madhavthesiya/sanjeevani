@@ -2,7 +2,7 @@ import {
   type ResourceProcess,
   type ResourceSystem,
   type ResourceUsage,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import { CPU_WARNING_PERCENT } from '@/lib/layout/reading-density'
 
 export type ResourceSortOption = 'memory' | 'cpu' | 'name'

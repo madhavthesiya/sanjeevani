@@ -16,7 +16,7 @@ function jwt(exp: number): string {
 }
 
 function homeWith(auth: unknown, config?: string): string {
-  const dir = mkdtempSync(path.join(tmpdir(), 'adamant-codex-'))
+  const dir = mkdtempSync(path.join(tmpdir(), 'sanjeevani-codex-'))
   writeFileSync(path.join(dir, 'auth.json'), JSON.stringify(auth))
   if (config !== undefined) writeFileSync(path.join(dir, 'config.toml'), config)
   return dir
@@ -44,7 +44,7 @@ describe('Codex CLI login', () => {
   })
 
   it('is absent when the CLI has no auth file', () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'adamant-codex-'))
+    const dir = mkdtempSync(path.join(tmpdir(), 'sanjeevani-codex-'))
     try {
       assert.equal(readCodexSubscription({ CODEX_HOME: dir }), undefined)
       assert.throws(
@@ -108,7 +108,7 @@ describe('Codex CLI login', () => {
   })
 
   it('asks ChatGPT for the account model, never the API name gpt-6', () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'adamant-codex-'))
+    const dir = mkdtempSync(path.join(tmpdir(), 'sanjeevani-codex-'))
     const token = jwt(4_000_000_000)
     const now = 1_700_000_000_000
     writeFileSync(
@@ -125,8 +125,8 @@ describe('Codex CLI login', () => {
     try {
       const cached = readSyncedCodexLogin(
         {
-          ADAMANT_CODEX_ACCESS_TOKEN: token,
-          ADAMANT_CODEX_ACCOUNT_ID: 'acct-1',
+          SANJEEVANI_CODEX_ACCESS_TOKEN: token,
+          SANJEEVANI_CODEX_ACCOUNT_ID: 'acct-1',
           CODEX_HOME: dir,
           OPENAI_MODEL: 'gpt-6',
         },
@@ -140,9 +140,9 @@ describe('Codex CLI login', () => {
 
       const named = readSyncedCodexLogin(
         {
-          ADAMANT_CODEX_ACCESS_TOKEN: token,
-          ADAMANT_CODEX_ACCOUNT_ID: 'acct-1',
-          ADAMANT_CODEX_MODEL: 'gpt-6.1-terra',
+          SANJEEVANI_CODEX_ACCESS_TOKEN: token,
+          SANJEEVANI_CODEX_ACCOUNT_ID: 'acct-1',
+          SANJEEVANI_CODEX_MODEL: 'gpt-6.1-terra',
           CODEX_HOME: dir,
         },
         now,
@@ -151,12 +151,12 @@ describe('Codex CLI login', () => {
       assert.equal(named.model, 'gpt-6.1-terra')
       assert.equal(codexModelId('gpt-6', named), 'gpt-6.1-terra')
 
-      const empty = mkdtempSync(path.join(tmpdir(), 'adamant-codex-'))
+      const empty = mkdtempSync(path.join(tmpdir(), 'sanjeevani-codex-'))
       try {
         const tokenOnly = readSyncedCodexLogin(
           {
-            ADAMANT_CODEX_ACCESS_TOKEN: token,
-            ADAMANT_CODEX_ACCOUNT_ID: 'acct-1',
+            SANJEEVANI_CODEX_ACCESS_TOKEN: token,
+            SANJEEVANI_CODEX_ACCOUNT_ID: 'acct-1',
             CODEX_HOME: empty,
           },
           now,

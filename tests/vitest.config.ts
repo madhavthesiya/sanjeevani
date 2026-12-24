@@ -15,7 +15,7 @@ const reactDomDir = dirname(requireDesktop.resolve('react-dom/package.json'))
 function desktopDepsFallbackPlugin(): Plugin {
   const virtualImporter = `${desktopRoot}/src/renderer/main.tsx`
   return {
-    name: 'adamant-desktop-deps-fallback',
+    name: 'sanjeevani-desktop-deps-fallback',
     async resolveId(source, importer, options) {
       if (
         !importer ||
@@ -41,13 +41,13 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: '@', replacement: `${desktopRoot}/src/renderer` },
-      { find: /^@adamant\/contract$/, replacement: `${rootDir}/packages/contract/src/index.ts` },
+      { find: /^@sanjeevani\/contract$/, replacement: `${rootDir}/packages/contract/src/index.ts` },
       {
-        find: /^@adamant\/contract\/(.+)$/,
+        find: /^@sanjeevani\/contract\/(.+)$/,
         replacement: `${rootDir}/packages/contract/src/$1.ts`,
       },
       {
-        find: /^@adamant\/desktop-contract$/,
+        find: /^@sanjeevani\/desktop-contract$/,
         replacement: `${rootDir}/packages/desktop-contract/src/index.ts`,
       },
       { find: 'react', replacement: reactDir },

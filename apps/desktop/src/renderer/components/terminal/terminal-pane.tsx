@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { type TerminalInfo } from '@adamant/desktop-contract'
+import { type TerminalInfo } from '@sanjeevani/desktop-contract'
 import { TerminalNotice } from '@/components/terminal/terminal-notice'
 import { MutedAgentSpinner } from '@/components/ui/agent-spinning-dots'
 import { Button } from '@/components/ui/button'

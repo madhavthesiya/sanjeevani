@@ -1,10 +1,10 @@
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
 
-/** The hosted Adamant API, which `pnpm dev` uses too unless `ADAMANT_API_URL` names another. */
-export const DEFAULT_API_URL = 'https://srv2150203.hstgr.cloud'
+/** The local API from `pnpm dev`, unless `SANJEEVANI_API_URL` names a hosted one. */
+export const DEFAULT_API_URL = 'http://localhost:8787'
 
 /**
- * The API origin main talks to, from `ADAMANT_API_URL`: https, or http only on this
+ * The API origin main talks to, from `SANJEEVANI_API_URL`: https, or http only on this
  * machine; no credentials, path, query or fragment. A session token is sent to
  * this origin, so anything looser could hand it to someone else.
  */
@@ -15,18 +15,18 @@ export function resolveApiUrl(raw: string | undefined): string {
   try {
     parsed = new URL(raw)
   } catch {
-    throw new Error('ADAMANT_API_URL must be a valid absolute URL.')
+    throw new Error('SANJEEVANI_API_URL must be a valid absolute URL.')
   }
 
   const local = LOOPBACK_HOSTS.has(parsed.hostname)
   if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && local)) {
-    throw new Error('ADAMANT_API_URL must start with https:// (or http:// for localhost).')
+    throw new Error('SANJEEVANI_API_URL must start with https:// (or http:// for localhost).')
   }
   if (parsed.username || parsed.password) {
-    throw new Error('ADAMANT_API_URL must not contain credentials.')
+    throw new Error('SANJEEVANI_API_URL must not contain credentials.')
   }
   if (parsed.pathname !== '/' || parsed.search || parsed.hash) {
-    throw new Error('ADAMANT_API_URL must be an origin without a path, query, or fragment.')
+    throw new Error('SANJEEVANI_API_URL must be an origin without a path, query, or fragment.')
   }
 
   return parsed.origin

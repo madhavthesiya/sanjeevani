@@ -10,7 +10,7 @@ import { users } from './users.ts'
  * token, so the server can never rotate the login on their computer); Claude is a token the
  * person made with `claude setup-token`.
  *
- * `sealed` is the credential encrypted with AES-256-GCM under ADAMANT_CREDENTIALS_KEY; the
+ * `sealed` is the credential encrypted with AES-256-GCM under SANJEEVANI_CREDENTIALS_KEY; the
  * database never holds it in the clear. `hint` and `email` are safe to show.
  */
 export const providerCredentials = pgTable(

@@ -90,7 +90,7 @@ const result = await runner.run({
   sourceSha: sha,
   ...(failure.logs.length > 0 ? { failureLogs: failure.logs } : {}),
   failedChecks,
-  cacheDir: path.join(tmpdir(), 'adamant-sandbox-cache', `${owner}-${name}`),
+  cacheDir: path.join(tmpdir(), 'sanjeevani-sandbox-cache', `${owner}-${name}`),
 })
 
 console.log(`\n${at()} RESULT ${result.status}${result.error ? `: ${result.error}` : ''}`)

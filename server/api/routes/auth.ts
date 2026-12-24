@@ -1,4 +1,8 @@
-import { CLI_LOGIN_CODE_ALPHABET, CliLoginPollSchema, CliLoginStartSchema } from '@adamant/contract'
+import {
+  CLI_LOGIN_CODE_ALPHABET,
+  CliLoginPollSchema,
+  CliLoginStartSchema,
+} from '@sanjeevani/contract'
 import { Hono, type Context, type MiddlewareHandler } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { html, raw } from 'hono/html'
@@ -48,7 +52,7 @@ const OAUTH_STATE_MAX_AGE_SECONDS = 15 * 60
 const SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60
 
 const CLI_CONFIRM_PATH = '/auth/github/cli/confirm'
-const CLI_CONFIRM_COOKIE = 'adamant_cli_confirm'
+const CLI_CONFIRM_COOKIE = 'sanjeevani_cli_confirm'
 const CONFIRM_SECRET_PATTERN = /^[A-Za-z0-9_-]{43}$/
 
 // A sign-in costs two of these (the CLI start and its browser redirect), so the
@@ -76,7 +80,7 @@ export type AuthRouteOptions = {
 }
 
 const ACCOUNT_CONFLICT_MESSAGE =
-  'This email belongs to another Adamant account. Sign in the way you did before.'
+  'This email belongs to another Sanjeevani account. Sign in the way you did before.'
 
 class OAuthConfigurationError extends Error {}
 class InvalidOAuthStateError extends Error {}
@@ -123,7 +127,7 @@ const PAGE_STYLE =
   '.primary{background:#f8f7f2;color:#09090b;border:0}' +
   '.quiet{background:transparent;color:rgb(248 247 242 / .72);border:0}'
 
-// The six blades from apps/desktop/src/renderer/lib/brand/adamant-mark.ts. Inlined:
+// The six blades from apps/desktop/src/renderer/lib/brand/sanjeevani-mark.ts. Inlined:
 // this page may not request an image.
 const PAGE_MARK =
   '<svg class="mark" viewBox="0 0 240 185" fill="currentColor" aria-hidden="true" focusable="false">' +
@@ -158,21 +162,24 @@ function page(title: string, body: ReturnType<typeof html>) {
 }
 
 /** Static on purpose: the session token must not be interpolated into any page. */
-const SIGNED_IN_PAGE = page('Adamant', html`<p>Signed in. Return to Adamant.</p>`)
-const CANCELLED_PAGE = page('Adamant', html`<p>Sign-in cancelled. Adamant was not signed in.</p>`)
+const SIGNED_IN_PAGE = page('Sanjeevani', html`<p>Signed in. Return to Sanjeevani.</p>`)
+const CANCELLED_PAGE = page(
+  'Sanjeevani',
+  html`<p>Sign-in cancelled. Sanjeevani was not signed in.</p>`,
+)
 const NOT_WAITING_PAGE = page(
-  'Adamant',
+  'Sanjeevani',
   html`<p>
     No sign-in is waiting for this browser. It may have expired or been answered already. Start
-    sign-in in Adamant again.
+    sign-in in Sanjeevani again.
   </p>`,
 )
 const REFUSED_PAGE = page(
-  'Adamant',
+  'Sanjeevani',
   html`<p>This request did not come from the confirmation page. Nothing was changed.</p>`,
 )
 const UNAVAILABLE_PAGE = page(
-  'Adamant',
+  'Sanjeevani',
   html`<p>Sign-in is unavailable right now. Try again shortly.</p>`,
 )
 
@@ -200,17 +207,17 @@ function pastedCodeMatches(value: unknown, expected: string): boolean {
 }
 
 /**
- * The browser half of a sign-in. Adamant is showing the code; this page asks
+ * The browser half of a sign-in. Sanjeevani is showing the code; this page asks
  * for it and does not print it. A link sent to someone else accepts no code
- * their Adamant is showing. Only a matching paste lets the poll collect a session.
+ * their Sanjeevani is showing. Only a matching paste lets the poll collect a session.
  */
 function confirmPage(formToken: string, notice?: string, entered?: string) {
   return page(
-    'Sign in to Adamant',
-    html`<h1>Sign in to Adamant</h1>
+    'Sign in to Sanjeevani',
+    html`<h1>Sign in to Sanjeevani</h1>
       <p>Heal your code as you ship your code.</p>
       <form method="post" action="${CLI_CONFIRM_PATH}">
-        <label for="code">Code from Adamant</label>
+        <label for="code">Code from Sanjeevani</label>
         ${notice === undefined ? '' : html`<p class="notice" role="alert">${notice}</p>`}
         <input
           id="code"
@@ -224,7 +231,7 @@ function confirmPage(formToken: string, notice?: string, entered?: string) {
           value="${entered ?? ''}"
         />
         <p class="hint">
-          Copy it from Adamant. If you did not just start sign-in there, cancel. Someone may have
+          Copy it from Sanjeevani. If you did not just start sign-in there, cancel. Someone may have
           sent you this page to get a session for your account.
         </p>
         <input type="hidden" name="token" value="${formToken}" />
@@ -240,7 +247,7 @@ function confirmPage(formToken: string, notice?: string, entered?: string) {
  */
 function confirmFormToken(confirmSecret: string): string {
   return createHash('sha256')
-    .update(`adamant-cli-confirm-form:${confirmSecret}`)
+    .update(`sanjeevani-cli-confirm-form:${confirmSecret}`)
     .digest('base64url')
 }
 
@@ -296,7 +303,7 @@ function authorizationUrlFor(
 }
 
 function oauthStateCookieName(provider: OAuthProvider): string {
-  return `adamant_oauth_${provider}_state`
+  return `sanjeevani_oauth_${provider}_state`
 }
 
 function oauthStateCookiePath(provider: OAuthProvider): string {
@@ -408,7 +415,7 @@ async function authenticateOAuthUser(
     const headers = {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${accessToken}`,
-      'User-Agent': 'Adamant',
+      'User-Agent': 'Sanjeevani',
     }
     const userResponse = await providerJson(
       fetchProvider,
@@ -469,7 +476,7 @@ async function authenticateOAuthUser(
   }
 }
 
-/** Spends the state, redeems the code with its verifier, and returns the Adamant user. */
+/** Spends the state, redeems the code with its verifier, and returns the Sanjeevani user. */
 async function identifyUser(
   db: Db,
   config: OAuthConfig,
@@ -593,7 +600,7 @@ export function createAuthRoute(db: Db, config: OAuthConfig, options: AuthRouteO
         const userId = await identifyUser(db, config, fetchProvider, provider, code, state)
         if (provider === 'github') {
           // A terminal login gets no session here: this browser must first paste
-          // the code Adamant is showing, and the terminal's poll mints it.
+          // the code Sanjeevani is showing, and the terminal's poll mints it.
           // A browser copy would also outlive the terminal's in the cookie jar.
           const confirmSecret = randomBytes(32).toString('base64url')
           const waiting = await cliLogins.authorize(state, userId, confirmSecret)
@@ -736,8 +743,8 @@ export function createAuthRoute(db: Db, config: OAuthConfig, options: AuthRouteO
           const entered = typeof form.code === 'string' ? form.code.trim().slice(0, 11) : ''
           const notice =
             entered === ''
-              ? 'Paste the code Adamant is showing.'
-              : 'That code does not match Adamant. Copy it again.'
+              ? 'Paste the code Sanjeevani is showing.'
+              : 'That code does not match Sanjeevani. Copy it again.'
           return c.html(confirmPage(confirmFormToken(confirmSecret), notice, entered))
         }
       }

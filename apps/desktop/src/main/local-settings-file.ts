@@ -6,7 +6,7 @@ import {
   LOCAL_SETTING_MAX_LENGTH,
   type ChromeColors,
   type LocalSettingsSnapshot,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 import {
   EMPTY_LOCAL_SETTINGS,
   parseLocalSettings,

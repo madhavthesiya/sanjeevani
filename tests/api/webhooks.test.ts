@@ -273,7 +273,7 @@ describe('webhook triggers a heal', () => {
     const cases = {
       'fork pull request': { head_branch: 'main', head_repository: { id: 999 } },
       'feature branch': { head_branch: 'feature/login' },
-      'our own heal PR': { head_branch: 'adamant/00000000-0000-0000-0000-000000000000' },
+      'our own heal PR': { head_branch: 'sanjeevani/00000000-0000-0000-0000-000000000000' },
       'no head branch': { head_branch: null },
       'no head repository': { head_repository: null },
     }
@@ -295,7 +295,7 @@ describe('webhook triggers a heal', () => {
     store.publishedPrs.set('repository-1234#42', 'run-1')
     store.publishedHeads.set('run-1', {
       headSha: 'abc123',
-      headRef: 'adamant/run-1',
+      headRef: 'sanjeevani/run-1',
       headRepoFullName: 'acme/eval',
       owner: 'acme',
       name: 'eval',
@@ -308,7 +308,7 @@ describe('webhook triggers a heal', () => {
       pull_request: {
         merged: true,
         number: 42,
-        head: { sha: 'abc123', ref: 'adamant/run-1', repo: { full_name: 'acme/eval' } },
+        head: { sha: 'abc123', ref: 'sanjeevani/run-1', repo: { full_name: 'acme/eval' } },
       },
     })
 
@@ -324,7 +324,7 @@ describe('webhook triggers a heal', () => {
     store.runStatuses.set('run-1', 'awaiting_hitl')
     store.publishedHeads.set('run-1', {
       headSha: 'abc123',
-      headRef: 'adamant/run-1',
+      headRef: 'sanjeevani/run-1',
       headRepoFullName: 'acme/eval',
       owner: 'acme',
       name: 'eval',
@@ -337,7 +337,7 @@ describe('webhook triggers a heal', () => {
       pull_request: {
         merged: true,
         number: 42,
-        head: { sha: 'deadbeef', ref: 'adamant/run-1', repo: { full_name: 'acme/eval' } },
+        head: { sha: 'deadbeef', ref: 'sanjeevani/run-1', repo: { full_name: 'acme/eval' } },
       },
     })
 

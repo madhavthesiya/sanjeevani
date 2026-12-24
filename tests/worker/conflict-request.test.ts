@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { type ConflictRefusalReason, type ConflictRepair } from '@adamant/contract'
+import { type ConflictRefusalReason, type ConflictRepair } from '@sanjeevani/contract'
 import {
   conflictIdempotencyKey,
   conflictRequestStep,
@@ -110,7 +110,11 @@ describe('conflict request job', () => {
     ['a missing pull request', null, 'not_found'],
     ['a merged pull request', pullRequest({ state: 'MERGED' }), 'not_open'],
     ["a fork's pull request", pullRequest({ isCrossRepository: true }), 'cross_repository'],
-    ["Adamant's own heal branch", pullRequest({ headRefName: 'adamant/run-9' }), 'unsupported'],
+    [
+      "Sanjeevani's own heal branch",
+      pullRequest({ headRefName: 'sanjeevani/run-9' }),
+      'unsupported',
+    ],
     ['a pull request with no conflicts', pullRequest({ mergeable: 'MERGEABLE' }), 'no_conflict'],
     ['a pull request GitHub is still checking', pullRequest({ mergeable: 'UNKNOWN' }), 'checking'],
   ] as const) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import type { Worktree } from '@adamant/desktop-contract'
+import type { Worktree } from '@sanjeevani/desktop-contract'
 import {
   countLines,
   cutAtLineEnd,
@@ -343,8 +343,8 @@ describe('workspace files: refs', () => {
 
 describe('workspace files: sweep evidence', () => {
   const worktree = (patch: Partial<Worktree>): Worktree => ({
-    path: '/Users/a/.adamant/worktrees/acme__app/brave-otter',
-    branch: 'adamant-local/brave-otter',
+    path: '/Users/a/.sanjeevani/worktrees/acme__app/brave-otter',
+    branch: 'sanjeevani-local/brave-otter',
     sourceBranch: null,
     head: SHA,
     isMain: false,
@@ -372,7 +372,7 @@ describe('workspace files: sweep evidence', () => {
   it('offers a clean worktree whose branch is already in the default branch', () => {
     assert.deepEqual(judge({}), {
       removable: true,
-      reason: 'No changes, and adamant-local/brave-otter is already in main.',
+      reason: 'No changes, and sanjeevani-local/brave-otter is already in main.',
     })
     assert.equal(judge({ branch: null }).reason, 'No changes, and its commit is already in main.')
   })
@@ -408,11 +408,11 @@ describe('workspace files: sweep evidence', () => {
     })
   })
 
-  it('never offers the main checkout, a worktree Adamant did not create, or a locked one', () => {
+  it('never offers the main checkout, a worktree Sanjeevani did not create, or a locked one', () => {
     assert.equal(judge({ isMain: true, managed: false }).removable, false)
     assert.deepEqual(judge({ managed: false }), {
       removable: false,
-      reason: 'Adamant did not create this worktree.',
+      reason: 'Sanjeevani did not create this worktree.',
     })
     assert.equal(judge({ locked: true }).removable, false)
     // Even one whose folder is gone: a lock is the user saying keep it.

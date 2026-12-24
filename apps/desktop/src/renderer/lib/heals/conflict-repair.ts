@@ -4,7 +4,7 @@ import type {
   RepositoryActivity,
   RepositoryHealStatus,
   RunSummary,
-} from '@adamant/desktop-contract'
+} from '@sanjeevani/desktop-contract'
 
 type PullRequest = RepositoryActivity['pullRequests'][number]
 
@@ -13,7 +13,7 @@ type PullRequest = RepositoryActivity['pullRequests'][number]
  * - `waiting`: healing is on, and the worker picks the pull request up on its next sync, or
  *   waits for a person to ask when the repository's auto-resolve is off
  * - `stopped`: healing is stopped for the repository, so nothing will pick it up
- * - `manual`: a draft, or one on Adamant's own branches, which the worker leaves for a person
+ * - `manual`: a draft, or one on Sanjeevani's own branches, which the worker leaves for a person
  * - `queued` / `resolving`: a request or a conflict heal is waiting to start, or merging the branches
  * - `review`: the agent opened a repair pull request into the source branch
  * - `resolved`: the repair passed and landed
@@ -38,8 +38,8 @@ const RESOLVING = new Set(['running', 'publishing'])
 const REVIEW = new Set(['awaiting_hitl', 'changes_requested'])
 const FAILED = new Set(['failed', 'aborted', 'report_only'])
 
-function isAdamantBranch(branch: string): boolean {
-  return branch.startsWith('adamant/')
+function isSanjeevaniBranch(branch: string): boolean {
+  return branch.startsWith('sanjeevani/')
 }
 
 /** What the repository's conflict requests and settings add, once they have loaded. */
@@ -85,7 +85,7 @@ export function conflictHealFor(
   return newest
 }
 
-/** What the conflicts section shows for one pull request, from the heals Adamant has run. */
+/** What the conflicts section shows for one pull request, from the heals Sanjeevani has run. */
 export function conflictRepairOf(
   pr: Pick<PullRequest, 'headSha' | 'draft' | 'headBranch' | 'baseBranch'>,
   heals: ReadonlyArray<RunSummary>,
@@ -153,13 +153,13 @@ export function conflictRepairOf(
       detail: 'Drafts are left for a person to resolve',
     }
   }
-  if (isAdamantBranch(pr.headBranch) || isAdamantBranch(pr.baseBranch)) {
+  if (isSanjeevaniBranch(pr.headBranch) || isSanjeevaniBranch(pr.baseBranch)) {
     return {
       stage: 'manual',
       run: null,
       step: 0,
       label: 'Needs a person',
-      detail: "Conflicts on Adamant's own branches are left for a person",
+      detail: "Conflicts on Sanjeevani's own branches are left for a person",
     }
   }
   // Until the worker reads GitHub, a request has no heal to show.

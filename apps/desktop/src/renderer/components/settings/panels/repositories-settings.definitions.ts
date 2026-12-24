@@ -2,7 +2,7 @@ import { alwaysAvailable } from '@/lib/settings/settings-availability'
 import { defineSettingsSection } from '@/lib/settings-search/settings-definitions'
 
 /**
- * Settings ▸ Repositories: the Adamant GitHub App and the repositories it is installed on. The
+ * Settings ▸ Repositories: the Sanjeevani GitHub App and the repositories it is installed on. The
  * install itself happens on GitHub; this page opens it, and shows what the API knows afterwards.
  */
 export const REPOSITORIES = defineSettingsSection('repositories', {
@@ -10,7 +10,7 @@ export const REPOSITORIES = defineSettingsSection('repositories', {
     availableWhen: alwaysAvailable,
     label: 'Repositories',
     description:
-      'The GitHub App that connects Adamant to your repositories, and where it is installed.',
+      'The GitHub App that connects Sanjeevani to your repositories, and where it is installed.',
     keywords: ['github', 'github app', 'connect', 'repo', 'organisation', 'organization', 'access'],
   },
   app: {
@@ -38,7 +38,7 @@ export const REPOSITORIES = defineSettingsSection('repositories', {
     search: { anchor: 'repositories-install' },
     label: 'Install on GitHub',
     description:
-      'Opens GitHub in your browser, where you choose the account and the repositories Adamant may work on. You can add or remove repositories there at any time.',
+      'Opens GitHub in your browser, where you choose the account and the repositories Sanjeevani may work on. You can add or remove repositories there at any time.',
     availableWhen: alwaysAvailable,
     keywords: ['install', 'add repository', 'connect repository', 'authorize', 'browser'],
   },
@@ -48,7 +48,7 @@ export const REPOSITORIES = defineSettingsSection('repositories', {
     search: { anchor: 'repositories-check' },
     label: 'Check a repository',
     description:
-      'Asks the Adamant API whether the GitHub App is installed on one repository. Useful right after an install, when the repository has not appeared below yet.',
+      'Asks the Sanjeevani API whether the GitHub App is installed on one repository. Useful right after an install, when the repository has not appeared below yet.',
     availableWhen: alwaysAvailable,
     keywords: ['verify', 'is it installed', 'owner/name', 'missing repository'],
   },
