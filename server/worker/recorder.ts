@@ -1,4 +1,4 @@
-import { desc, eq, sql } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import {
   auditEvents,
   patchAttempts,
@@ -8,6 +8,7 @@ import {
   triageResults,
   type Db,
 } from '../db/client.ts'
+import { type Cause } from '../agent/cause.ts'
 import { redact, type RunRecorder, type SandboxVerdict } from '../agent/recorder.ts'
 import { normalizeCorrelationId, withCorrelationPayload } from '../shared/correlation.ts'
 import { assertActiveLease, MissingWorkerLeaseError, type WorkerLeaseContext } from './runs.ts'
@@ -124,6 +125,9 @@ export function createPostgresRecorder(db: Db, context: RecorderContext): RunRec
         commands: [...record.commands],
         verdict: record.verdict,
         exitCode: record.exitCode ?? null,
+        // A finding about the candidate this replaces must not pass for one about this.
+        cause: null,
+        causeEvidence: null,
         startedAt: new Date(finishedAt.getTime() - (record.durationMs ?? 0)),
         finishedAt,
       }
@@ -138,6 +142,26 @@ export function createPostgresRecorder(db: Db, context: RecorderContext): RunRec
             target: [sandboxResults.runId, sandboxResults.attemptNumber],
             set: row,
           })
+      })
+    },
+
+    async causeFinding(record) {
+      const activeLease = ensureLeaseContext()
+      const { cause, ...evidence } = record.finding
+      await db.transaction(async (tx) => {
+        if (activeLease) {
+          await assertActiveLease(tx, activeLease)
+        }
+        await tx
+          .update(sandboxResults)
+          .set({ cause, causeEvidence: redact(evidence) })
+          .where(
+            and(
+              eq(sandboxResults.runId, context.runId),
+              eq(sandboxResults.attemptNumber, record.attemptNumber),
+              eq(sandboxResults.candidateHash, record.candidateHash),
+            ),
+          )
       })
     },
 
@@ -243,6 +267,18 @@ export function createPostgresRecorder(db: Db, context: RecorderContext): RunRec
         .limit(1)
 
       return (rows[0]?.verdict as SandboxVerdict | undefined) ?? null
+    },
+
+    async latestCause() {
+      // The row `latestSandboxVerdict` reads, so the two answers are about one candidate.
+      const rows = await db
+        .select({ cause: sandboxResults.cause })
+        .from(sandboxResults)
+        .where(eq(sandboxResults.runId, context.runId))
+        .orderBy(desc(sandboxResults.startedAt), desc(sandboxResults.attemptNumber))
+        .limit(1)
+
+      return (rows[0]?.cause as Cause | null | undefined) ?? null
     },
 
     async publishedPrNumber() {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
@@ -27,11 +27,11 @@ function run(call: string, containers: Containers = {}): string[] {
   const dir = mkdtempSync(path.join(tmpdir(), 'sanjeevani-deploy-test-'))
   const calls = path.join(dir, 'calls')
   try {
-    execFileSync(
-      'bash',
-      [
-        '-c',
-        `${functions}
+    // As a file: a script this long and this quoted does not survive Windows as a `-c` argument.
+    const harness = path.join(dir, 'harness.sh')
+    writeFileSync(
+      harness,
+      `${functions}
 sleep() { SECONDS=$((SECONDS + \${1%.*})); }
 docker() {
   printf '%s|%s\\n' "\${SANJEEVANI_IMAGE:-}" "docker $*" >> "$CALLS"
@@ -43,19 +43,19 @@ docker() {
     "inspect -f {{.State.Running}} {{.State.Restarting}} {{.RestartCount}} worker-container") echo "$WORKER" ;;
   esac
 }
-${call}`,
-      ],
-      {
-        env: {
-          PATH: process.env.PATH ?? '',
-          CALLS: calls,
-          API_HEALTH: containers.apiHealth ?? 'healthy',
-          WORKER: containers.worker ?? 'true false 0',
-          SANJEEVANI_DEPLOY_WORKER_SETTLE: '30',
-        },
-        stdio: ['ignore', 'ignore', 'pipe'],
-      },
+${call}
+`,
     )
+    execFileSync('bash', [harness], {
+      env: {
+        PATH: process.env.PATH ?? '',
+        CALLS: calls,
+        API_HEALTH: containers.apiHealth ?? 'healthy',
+        WORKER: containers.worker ?? 'true false 0',
+        SANJEEVANI_DEPLOY_WORKER_SETTLE: '30',
+      },
+      stdio: ['ignore', 'ignore', 'pipe'],
+    })
     return readFileSync(calls, 'utf8').trim().split('\n')
   } finally {
     rmSync(dir, { recursive: true, force: true })

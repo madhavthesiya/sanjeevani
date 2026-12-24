@@ -29,6 +29,7 @@
     "test:nfr": "node --experimental-strip-types --test --test-timeout=60000 tests/non-functional/*.test.ts",
     "test:windows": "node --experimental-strip-types --test --test-timeout=30000 --test-concurrency=2 tests/electron/*.test.ts tests/electron/renderer/*.test.ts tests/agent/cli-harness-loop.test.ts tests/agent/process.test.ts",
     "test:docker": "node --experimental-strip-types --test tests/security/patch-oracle-docker.test.ts",
+    "benchmark:cause": "node --experimental-strip-types --no-warnings scripts/benchmark-cause.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

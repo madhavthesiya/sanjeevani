@@ -7,6 +7,7 @@ import {
   type PreviousAttempt,
   type PullRequestRef,
 } from './deps.ts'
+import { attributeCause, type CauseFinding } from './cause.ts'
 import { SecureGitClient, ToolDeniedError } from './tools.ts'
 import { parseFailure, type FailureContext } from './triage.ts'
 import { buildCommitMessage, buildPrBody, buildPrTitle } from './pr.ts'
@@ -48,6 +49,30 @@ function previousAttempt(state: AgentState): PreviousAttempt | null {
     attemptNumber: state.attemptNumber,
     patch: state.candidatePatch ?? '',
     failure: state.lastAttemptFailure,
+  }
+}
+
+/** The run was stopped, or another worker has it now. Neither says anything about the repair. */
+function endsThisWorker(error: unknown): boolean {
+  return (
+    error instanceof RunStoppedError ||
+    (error instanceof Error &&
+      (error.name === 'FencedWorkerError' || error.name === 'MissingWorkerLeaseError'))
+  )
+}
+
+/**
+ * The validation of a candidate. The tests named in the log run first on every attempt. A miss
+ * ends there, in seconds. Only a pass continues to the full suite, and only that full run can
+ * say pass, so the merge gate is unchanged.
+ */
+function validationOf(state: AgentState, candidateHash: string) {
+  return {
+    attemptNumber: state.attemptNumber,
+    candidateHash,
+    ...(state.failure && state.failure.failingTests.length > 0
+      ? { focus: state.failure.failingTests }
+      : {}),
   }
 }
 
@@ -515,16 +540,7 @@ export const createNodes = (deps: AgentDependencies) => {
         candidateHash: state.candidateHash,
       })
 
-      const validation = {
-        attemptNumber: state.attemptNumber,
-        candidateHash: state.candidateHash,
-        // The tests named in the log run first on every attempt. A miss ends
-        // there, in seconds. Only a pass continues to the full suite, and only
-        // that full run can say pass, so the merge gate is unchanged.
-        ...(state.failure && state.failure.failingTests.length > 0
-          ? { focus: state.failure.failingTests }
-          : {}),
-      }
+      const validation = validationOf(state, state.candidateHash)
       await faults.check('validation.sandbox.before', {
         runId: state.runId,
         attempt: state.attemptNumber,
@@ -620,6 +636,66 @@ export const createNodes = (deps: AgentDependencies) => {
       }
     },
 
+    /**
+     * Asks whether the code change is what made the sandbox pass (cause.ts). Whatever it finds,
+     * the pull request is opened: a stale test is a real repair that only a person can confirm.
+     * Security runs have the oracle, and a conflict has no failing test to bring back.
+     */
+    causeNode: async (state: AgentState): Promise<Partial<AgentState>> => {
+      const patch = state.candidatePatch
+      const candidateHash = state.candidateHash
+      if (state.kind === 'security' || state.kind === 'conflict' || !patch || !candidateHash) {
+        return {}
+      }
+      await deps.recorder.audit('run.cause_checking', {
+        stage: 'sandbox',
+        attempt: state.attemptNumber,
+      })
+
+      const git = gateway(state)
+      const { sandbox } = deps
+      const probe = sandbox.probe?.bind(sandbox)
+      const unproven = (reason: string): CauseFinding => ({
+        cause: 'unproven',
+        reason,
+        testFiles: [],
+        durationMs: 0,
+      })
+      let finding: CauseFinding
+      if (!probe) {
+        finding = unproven('This sandbox cannot repeat a check, so the cause was not looked for.')
+      } else {
+        try {
+          finding = await attributeCause(patch, {
+            reset: () => git.resetToBase(),
+            apply: (part) => git.applyPatch(part),
+            probe,
+            validate: () => sandbox.runValidation(validationOf(state, candidateHash)),
+          })
+        } catch (error) {
+          if (endsThisWorker(error)) throw error
+          console.error('[heal] checking the cause of the pass failed:', error)
+          finding = unproven(
+            'The fix could not be compared with the old code, so it is not known whether this change is what fixed the build.',
+          )
+        }
+      }
+      // The commit takes what is applied, and only a proven candidate is known to be all there.
+      if (finding.cause !== 'source_change') await git.applyPatch(patch)
+
+      await deps.recorder.causeFinding({
+        attemptNumber: state.attemptNumber,
+        candidateHash,
+        finding,
+      })
+      await deps.recorder.audit('run.cause_checked', {
+        stage: 'sandbox',
+        attempt: state.attemptNumber,
+        ...finding,
+      })
+      return { cause: finding }
+    },
+
     openPrNode: async (state: AgentState): Promise<Partial<AgentState>> => {
       if (state.sandboxResult?.verdict !== 'pass') {
         throw new Error('Cannot open PR without a passing sandbox result.')
@@ -659,6 +735,7 @@ export const createNodes = (deps: AgentDependencies) => {
             environment: state.deployEnvironment,
             workflowName: state.deployWorkflow?.name ?? null,
             unverifiedCandidate: state.unverifiedCandidate,
+            ...(state.cause ? { cause: state.cause } : {}),
             ...(state.candidatePatch ? { patch: state.candidatePatch } : {}),
           })
 
@@ -840,13 +917,7 @@ export const createNodes = (deps: AgentDependencies) => {
       } catch (error) {
         // Stopped runs, fencing errors, and transient infrastructure failures must propagate
         // to graphStep so lease release, retry backoff, and fencing invariants stay intact.
-        if (error instanceof RunStoppedError) throw error
-        if (
-          error instanceof Error &&
-          (error.name === 'FencedWorkerError' || error.name === 'MissingWorkerLeaseError')
-        ) {
-          throw error
-        }
+        if (endsThisWorker(error)) throw error
         if (isTransientInfrastructureError(error)) throw error
         console.error('[heal] opening the pull request failed:', error)
         const message = finalRunReason(error)
@@ -880,6 +951,20 @@ export const createNodes = (deps: AgentDependencies) => {
             : {}),
         })
         return { status: 'awaiting_hitl' }
+      }
+
+      // Green is not proof that the code was fixed: see cause.ts. Read back from the table, like
+      // every other gate, so a finding that was never stored merges nothing.
+      if (state.kind === 'ci') {
+        const cause = await deps.recorder.latestCause()
+        if (cause !== 'source_change') {
+          await deps.recorder.audit('run.awaiting_review', {
+            prNumber: state.prNumber,
+            prUrl: state.prUrl,
+            reason: `cause_${cause ?? 'unproven'}`,
+          })
+          return { status: 'awaiting_hitl' }
+        }
       }
 
       // The sandbox passed this patch on `baseSha`. If the branch has moved since, merging by

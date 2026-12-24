@@ -387,16 +387,19 @@ Index: `webhook_deliveries_received_at_idx` on `received_at` (for
 
 ### `sandbox_results`
 
-| Column         | Type              | Constraints                                 |
-| -------------- | ----------------- | ------------------------------------------- |
-| `id`           | uuid              | PK                                          |
-| `run_id`       | uuid              | not null, FK → `runs.id` restrict           |
-| `verdict`      | `sandbox_verdict` | not null                                    |
-| `artifact_key` | text              | not null (log object key; not the log body) |
-| `created_at`   | timestamptz       | not null, default now() **(exec)**          |
+| Column           | Type              | Constraints                                                                                |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------ |
+| `id`             | uuid              | PK                                                                                         |
+| `run_id`         | uuid              | not null, FK → `runs.id` restrict                                                          |
+| `verdict`        | `sandbox_verdict` | not null                                                                                   |
+| `artifact_key`   | text              | not null (log object key; not the log body)                                                |
+| `cause`          | text              | null until the cause check finishes; `source_change`, `test_change`, `flaky` or `unproven` |
+| `cause_evidence` | jsonb             | the runs behind `cause` (redacted)                                                         |
+| `created_at`     | timestamptz       | not null, default now() **(exec)**                                                         |
 
 A run may have many rows (one per attempt). Open and merge only when the
-**latest** row is `pass`. Index: `sandbox_results_run_id_idx` on `run_id`.
+**latest** row is `pass`; a CI repair also needs `cause = source_change` on that row. Running
+an attempt again clears its `cause`. Index: `sandbox_results_run_id_idx` on `run_id`.
 
 Do not put sandbox stdout in this table. Artifacts are files (or object storage later).
 
@@ -546,7 +549,7 @@ Implement these next to the writes, with tests. Do not encode them as triggers i
 1. Unknown / out-of-scope tool → `tool_result_status = denied`, run may go `failed`. No retry
    from the sandbox on git/API 403.
 2. `opening_pr` and `merge_pull_request` only if the latest
-   `sandbox_results.verdict` is `pass`.
+   `sandbox_results.verdict` is `pass`. A CI repair merges only if its `cause` is `source_change`.
 3. HITL `UPDATE` (later) must include `version` (409 on mismatch).
 4. `agent_branch` is always `sanjeevani/{run_id}`.
 5. Merge only this run's PR (`runs.pr_number`, head `sanjeevani/{run_id}`), and only

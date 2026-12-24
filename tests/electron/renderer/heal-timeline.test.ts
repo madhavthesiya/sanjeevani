@@ -65,6 +65,47 @@ const titles = (groups: Group[]) => groups.map((g) => g.title)
 const states = (stages: Stage[]) => stages.map((s) => s.state)
 
 describe('heal timeline: grouping events by stage', () => {
+  it('says in words why a pull request waits, for every code the worker sends', () => {
+    const waiting = (reason?: string) =>
+      describeHealEvent(ev('run.awaiting_review', { ...PR, ...(reason ? { reason } : {}) }, 176))
+    assert.equal(waiting(), 'Waiting for your review of #97')
+    for (const code of [
+      'cause_test_change',
+      'cause_flaky',
+      'cause_unproven',
+      'base_moved',
+      'base_unreadable',
+      'cd_deploy_review',
+      'recovered_existing_pr',
+      'recovered_after_publication',
+    ]) {
+      const words = waiting(code)
+      assert.match(words, /^Waiting for your review of #97: /)
+      assert.doesNotMatch(words, /_/, code)
+    }
+  })
+
+  it('says why a candidate passed, inside the sandbox stage', () => {
+    const words = (payload: Record<string, unknown>) =>
+      describeHealEvent(ev('run.cause_checked', { stage: 'sandbox', attempt: 1, ...payload }, 149))
+    assert.match(
+      words({ cause: 'source_change', reason: 'Because.' }),
+      /^The code change is what fixed it/,
+    )
+    assert.match(words({ cause: 'test_change' }), /^It passes because its tests changed/)
+    assert.match(words({ cause: 'flaky' }), /^The failing check is flaky/)
+    assert.match(words({ cause: 'something new' }), /^Not known to be what fixed the build/)
+
+    const events = upToReview()
+    events.splice(
+      -4,
+      0,
+      ev('run.cause_checked', { stage: 'sandbox', attempt: 1, cause: 'flaky' }, 149),
+    )
+    const stages = (list: unknown[]) => build('awaiting_hitl', list).stages
+    assert.deepEqual(states(stages(events)), states(stages(upToReview())), 'it moves no stage')
+  })
+
   it('puts every event in its stage, in the order the pipeline ran them', () => {
     const events = upToReview()
     const timeline = build('awaiting_hitl', events)

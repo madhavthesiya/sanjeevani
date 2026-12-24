@@ -1,4 +1,5 @@
 import { summarizePatch } from '../shared/diff.ts'
+import { type CauseFinding } from './cause.ts'
 import { type FailureContext } from './triage.ts'
 import { redactText } from './recorder.ts'
 
@@ -25,6 +26,8 @@ export interface PrContent {
   readonly environment?: string | null
   readonly workflowName?: string | null
   readonly unverifiedCandidate?: boolean
+  /** Why the candidate passes. Absent where the check does not apply (security, conflicts). */
+  readonly cause?: CauseFinding
   readonly validationCounts?: {
     readonly passed: number
     readonly failed: number
@@ -213,6 +216,32 @@ export function buildPrReviewPacketSummary(content: PrContent): PrReviewPacketSu
   }
 }
 
+const CAUSE_HEADLINE = {
+  test_change: 'This passes because its tests changed',
+  flaky: 'The failing check is flaky',
+  unproven: 'Not known to be what fixed the build',
+} as const
+
+/** Tells the reviewer, before the diff, that green may not mean fixed. */
+function causeBanner(cause: CauseFinding | undefined): string[] {
+  if (!cause || cause.cause === 'source_change') return []
+  return ['> [!WARNING]', `> **${CAUSE_HEADLINE[cause.cause]}.** ${cause.reason}`, '']
+}
+
+function causeEvidence(cause: CauseFinding | undefined): string[] {
+  if (cause?.cause !== 'source_change') return []
+  return [
+    '',
+    '## Why it passes',
+    `- ${cause.reason}`,
+    ...(cause.originalTests === 'pass'
+      ? [
+          `- The original tests pass with only the code change applied, so the edits to ${cause.testFiles.map((file) => `\`${file}\``).join(', ')} are not what makes the build green.`,
+        ]
+      : []),
+  ]
+}
+
 export function buildPrBody(content: PrContent): string {
   const tests =
     content.failure.failingTests.length > 0
@@ -241,6 +270,7 @@ export function buildPrBody(content: PrContent): string {
 
   return [
     ...unverifiedBanner,
+    ...causeBanner(content.cause),
     '## Summary',
     summary(content),
     '',
@@ -263,6 +293,7 @@ export function buildPrBody(content: PrContent): string {
     `Candidate ${content.attemptNumber} passed in a sealed container with the network off:`,
     ...content.commands.map((command) => `- \`${command}\``),
     ...optionalCountsLine,
+    ...causeEvidence(content.cause),
     '',
     '## Not checked',
     '- Anything outside those commands: other workflows, runtime behaviour, and performance.',

@@ -266,6 +266,27 @@ export function buildCorrelatedAttempts(detail: ApiRunDetail): ReviewCorrelatedA
   return rows
 }
 
+const CAUSE_LABEL: Readonly<Record<string, string>> = {
+  test_change: 'Passes because its tests changed',
+  flaky: 'The failing check is flaky',
+  unproven: 'Not known to be what fixed the build',
+}
+
+/** Green that the code change did not earn, from the worker's latest cause check. */
+function causeLimitation(events: ApiRunDetail['auditEvents']): ReviewLimitationItem | null {
+  const checked = events.findLast((event) => event.eventType === 'run.cause_checked')
+  const cause = checked?.payload.cause
+  if (typeof cause !== 'string' || cause === 'source_change') return null
+  const reason = checked?.payload.reason
+  return {
+    id: `cause-${cause}`,
+    severity: 'critical',
+    label: CAUSE_LABEL[cause] ?? 'Not known to be what fixed the build',
+    detail:
+      typeof reason === 'string' ? reason : 'The fix was not proven against the original code.',
+  }
+}
+
 /**
  * Pure builder for the 9-facet E11 reviewer experience packet over existing `ApiRunDetail` fields.
  * Never fabricates missing evidence, metrics, costs, or test coverage.
@@ -348,6 +369,8 @@ export function buildReviewPacket(
         'A generated candidate or security oracle check did not complete clean verification.',
     })
   }
+  const unproven = causeLimitation(detail.auditEvents)
+  if (unproven) limitations.push(unproven)
   if (
     detail.run.status === 'failed' ||
     detail.run.status === 'report_only' ||

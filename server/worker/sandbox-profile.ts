@@ -301,6 +301,11 @@ export function createDetectingSandbox(
     async reproduce(focus): Promise<SandboxOutcome | null> {
       return (await sandbox()).reproduce?.(focus) ?? null
     },
+    async probe(): Promise<SandboxOutcome> {
+      const s = await sandbox()
+      if (!s.probe) throw new Error('This sandbox cannot repeat a check')
+      return s.probe()
+    },
     async failedChecks() {
       return (await sandbox()).failedChecks?.() ?? NO_FAILED_CHECKS
     },

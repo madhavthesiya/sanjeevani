@@ -1,4 +1,5 @@
 import { REDACTED, redactText } from '../shared/redact.ts'
+import { type Cause, type CauseFinding } from './cause.ts'
 
 export { redactText }
 
@@ -41,6 +42,13 @@ export interface SandboxResultRecord {
   readonly durationMs?: number
 }
 
+/** What the cause check found about a candidate the sandbox passed; see cause.ts. */
+export interface CauseRecord {
+  readonly attemptNumber: number
+  readonly candidateHash: string
+  readonly finding: CauseFinding
+}
+
 export interface PrPublicationRecord {
   readonly prNumber: number
   readonly prUrl: string
@@ -70,9 +78,13 @@ export interface RunRecorder {
   toolInvocation(record: ToolInvocationRecord): Promise<void>
   patchAttempt(record: PatchAttemptRecord): Promise<void>
   sandboxResult(record: SandboxResultRecord): Promise<void>
+  /** Kept with the sandbox result it is about, and dropped when that attempt runs again. */
+  causeFinding(record: CauseRecord): Promise<void>
   prPublication(record: PrPublicationRecord): Promise<void>
   /** Verdict of the newest persisted sandbox_results row, or null if none. */
   latestSandboxVerdict(): Promise<SandboxVerdict | null>
+  /** The cause kept with that same row, or null when the check has not finished for it. */
+  latestCause(): Promise<Cause | null>
   /** PR number persisted for this run, or null before one is opened. */
   publishedPrNumber(): Promise<number | null>
   /** Head commit persisted with this run's PR, or null when none was recorded. */
@@ -113,11 +125,26 @@ export function redact(input: Record<string, unknown>): Record<string, unknown> 
   return redactValue(input, 0) as Record<string, unknown>
 }
 
+/** The finding about exactly this sandbox result; one about another candidate does not count. */
+export function causeOf(
+  result: SandboxResultRecord | undefined,
+  causes: readonly CauseRecord[],
+): Cause | null {
+  if (!result) return null
+  const found = causes.findLast(
+    (record) =>
+      record.attemptNumber === result.attemptNumber &&
+      record.candidateHash === result.candidateHash,
+  )
+  return found?.finding.cause ?? null
+}
+
 export interface MemoryRecorder extends RunRecorder {
   readonly audits: { eventType: string; payload: Record<string, unknown> }[]
   readonly tools: ToolInvocationRecord[]
   readonly patches: PatchAttemptRecord[]
   readonly sandboxes: SandboxResultRecord[]
+  readonly causes: CauseRecord[]
   readonly publications: PrPublicationRecord[]
   readonly triages: TriageRecord[]
 }
@@ -128,6 +155,7 @@ export function createMemoryRecorder(): MemoryRecorder {
   const tools: ToolInvocationRecord[] = []
   const patches: PatchAttemptRecord[] = []
   const sandboxes: SandboxResultRecord[] = []
+  const causes: CauseRecord[] = []
   const publications: PrPublicationRecord[] = []
   const triages: TriageRecord[] = []
 
@@ -136,6 +164,7 @@ export function createMemoryRecorder(): MemoryRecorder {
     tools,
     patches,
     sandboxes,
+    causes,
     publications,
     triages,
     async audit(eventType, payload) {
@@ -150,6 +179,9 @@ export function createMemoryRecorder(): MemoryRecorder {
     async sandboxResult(record) {
       sandboxes.push(record)
     },
+    async causeFinding(record) {
+      causes.push(record)
+    },
     async prPublication(record) {
       publications.push(record)
     },
@@ -159,6 +191,9 @@ export function createMemoryRecorder(): MemoryRecorder {
     },
     async latestSandboxVerdict() {
       return sandboxes.at(-1)?.verdict ?? null
+    },
+    async latestCause() {
+      return causeOf(sandboxes.at(-1), causes)
     },
     async publishedPrNumber() {
       return publications.at(-1)?.prNumber ?? null

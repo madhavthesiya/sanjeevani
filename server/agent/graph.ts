@@ -20,6 +20,7 @@ export const compileHealGraph = (
     .addNode('planNode', nodes.planNode)
     .addNode('patchNode', nodes.patchNode)
     .addNode('sandboxNode', nodes.sandboxNode)
+    .addNode('causeNode', nodes.causeNode)
     .addNode('openPrNode', nodes.openPrNode)
     .addNode('mergePrNode', nodes.mergePrNode)
     .addNode('giveUpNode', nodes.giveUpNode)
@@ -38,8 +39,10 @@ export const compileHealGraph = (
       state.status === 'diagnosing' ? retryOrGiveUp(state) : 'sandboxNode',
     )
     .addConditionalEdges('sandboxNode', (state: AgentState) =>
-      state.sandboxResult?.verdict === 'pass' ? 'openPrNode' : retryOrGiveUp(state),
+      state.sandboxResult?.verdict === 'pass' ? 'causeNode' : retryOrGiveUp(state),
     )
+    // Every finding goes on to a pull request; only a proven one can be merged from it.
+    .addEdge('causeNode', 'openPrNode')
     .addConditionalEdges('openPrNode', (state: AgentState) =>
       state.status === 'failed' ||
       state.status === 'awaiting_hitl' ||

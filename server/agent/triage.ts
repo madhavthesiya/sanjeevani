@@ -57,6 +57,8 @@ const LOCATION_PATTERNS: readonly RegExp[] = [
 // Lines are already trimmed at the end, so the name runs to the end of the line.
 const TEST_PATTERNS: readonly RegExp[] = [
   /^\s*not ok \d+\s*-\s*(.+)$/,
+  // node --test's spec reporter, which newer Node versions use off a terminal too.
+  /^\s*✖ (.+) \(\d+(?:\.\d+)?ms\)$/,
   /^\s*FAIL\s+(.+)$/,
   // pytest: `FAILED tests/test_sum.py::test_add - AssertionError`; the id alone.
   /^\s*FAILED\s+(\S+::\S+)/,

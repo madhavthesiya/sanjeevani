@@ -1,4 +1,5 @@
 import { Annotation } from '@langchain/langgraph'
+import { type CauseFinding } from './cause.ts'
 import { type DeployWorkflow, type SourceExcerpt } from './deps.ts'
 import { type UntestedCandidate } from './sandbox-unavailable.ts'
 import { type FailureContext } from './triage.ts'
@@ -77,6 +78,8 @@ export const AgentStateAnnotation = Annotation.Root({
   /** A candidate a deferred pass made but could not test; the next patch step tests it as is. */
   untestedCandidate: Annotation<UntestedCandidate | null>({ reducer: last, default: () => null }),
   sandboxResult: Annotation<SandboxResult | null>({ reducer: last, default: () => null }),
+  /** Why the passing candidate passes, for the pull request. The merge gate reads the stored one. */
+  cause: Annotation<CauseFinding | null>({ reducer: last, default: () => null }),
   error: Annotation<string | null>({ reducer: last, default: () => null }),
   prNumber: Annotation<number | null>({ reducer: last, default: () => null }),
   prUrl: Annotation<string | null>({ reducer: last, default: () => null }),

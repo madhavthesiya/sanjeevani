@@ -10,6 +10,7 @@ import {
   githubInstallations,
   repositories,
   runs,
+  sandboxResults,
   userIdentities,
   users,
   type Db,
@@ -138,6 +139,70 @@ describe(
 
       assert.equal(await recorder.publishedPrNumber(), 7)
       assert.equal(await recorder.publishedHeadSha(), HEAD_SHA)
+    })
+
+    it('keeps a cause with the sandbox result it is about, and drops it when that runs again', async () => {
+      const run = await addRun({ type: 'User', githubId: randomInt(1, 2 ** 47) })
+      const recorder = createPostgresRecorder(db(), run)
+      const result = (attemptNumber: number, candidateHash: string) => ({
+        attemptNumber,
+        candidateHash,
+        baseSha: 'deadbeef',
+        commands: ['npm test'],
+        verdict: 'pass' as const,
+      })
+      const proven = (attemptNumber: number, candidateHash: string) => ({
+        attemptNumber,
+        candidateHash,
+        finding: {
+          cause: 'source_change' as const,
+          reason: 'It failed without the change.',
+          withoutCandidate: { runs: 3, passes: 0 },
+          testFiles: [],
+          durationMs: 12,
+        },
+      })
+
+      await recorder.sandboxResult(result(1, 'one'))
+      assert.equal(await recorder.latestCause(), null)
+      await recorder.causeFinding(proven(1, 'another'))
+      assert.equal(await recorder.latestCause(), null, 'a finding about another candidate')
+
+      await recorder.causeFinding(proven(1, 'one'))
+      assert.equal(await recorder.latestCause(), 'source_change')
+      const [row] = await db()
+        .select({ evidence: sandboxResults.causeEvidence })
+        .from(sandboxResults)
+        .where(eq(sandboxResults.runId, run.runId))
+      assert.deepEqual((row?.evidence as Record<string, unknown>).withoutCandidate, {
+        runs: 3,
+        passes: 0,
+      })
+
+      await recorder.sandboxResult(result(1, 'one'))
+      assert.equal(
+        await recorder.latestCause(),
+        null,
+        'the same attempt, run again after a restart',
+      )
+    })
+
+    it('refuses a cause it does not know', async () => {
+      const run = await addRun({ type: 'User', githubId: randomInt(1, 2 ** 47) })
+      const recorder = createPostgresRecorder(db(), run)
+      await recorder.sandboxResult({
+        attemptNumber: 1,
+        candidateHash: 'one',
+        baseSha: 'deadbeef',
+        commands: [],
+        verdict: 'pass',
+      })
+      await assert.rejects(
+        db()
+          .update(sandboxResults)
+          .set({ cause: 'looks_fine' })
+          .where(eq(sandboxResults.runId, run.runId)),
+      )
     })
 
     it("follows the installer's manual setting on an organization's repository", async () => {

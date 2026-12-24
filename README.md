@@ -2,13 +2,13 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/sanjeevani-logo-dark.svg">
-  <img alt="Sanjeevani" src="docs/brand/sanjeevani-logo-light.svg" width="360">
+  <img alt="Sanjeevani" src="docs/brand/sanjeevani-logo-light.svg" width="440">
 </picture>
 
 ### Heal your code as you ship your code.
 
 A desktop workspace for coding agents that keeps your repositories healthy.<br>
-Sanjeevani watches CI/CD Code Performance and Vulnerabilties, proves each fix in a sandbox, then opens the pull request and merges it.
+Sanjeevani watches CI/CD Code Performance and Vulnerabilities, proves each fix in a sandbox, then opens the pull request and merges it.
 
 ![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
@@ -23,6 +23,8 @@ Sanjeevani watches CI/CD Code Performance and Vulnerabilties, proves each fix in
 
 <img src="docs/screenshots/workspace.png" alt="Sanjeevani repository workspace with healing status, activity and the agent composer" width="100%">
 
+<sub>Screenshots show the real app with sample heals and usage numbers.</sub>
+
 </div>
 
 ## Features
@@ -31,6 +33,11 @@ Sanjeevani watches CI/CD Code Performance and Vulnerabilties, proves each fix in
 
 When a check fails on the default branch, Sanjeevani finds the cause, writes a patch and
 proves it in a sandbox. Only then does it open the pull request and merge it.
+
+- **Green is not enough.** A weakened assertion turns a build green too, and so does a flaky
+  test. Before merging, Sanjeevani takes the fix away and checks that the failure comes back,
+  then checks that the original tests pass on the code change alone. If they do not, the pull
+  request waits for you and says why. See [the cause check](docs/cause-check.md).
 
 - **Healing you control.** Choose the model for each repository, the fallbacks to use at
   a usage limit, a daily heal limit and whether Sanjeevani merges its own pull requests.
@@ -93,7 +100,8 @@ PostgreSQL and share their schemas through `@sanjeevani/contract`.
 </picture>
 
 The worker runs each heal as a LangGraph state graph and publishes nothing until the
-sandbox passes. Heals push only to `sanjeevani/*` branches, never force-push and merge only
+sandbox passes. It then repeats the failing check with and without the fix, and merges only
+when the change to the code is what made the difference. Heals push only to `sanjeevani/*` branches, never force-push and merge only
 the pull request they opened.
 
 More detail: [local orchestration](docs/local-orchestrator.md),
@@ -110,18 +118,19 @@ pnpm --filter @sanjeevani/server db:migrate
 pnpm dev
 ```
 
-`pnpm dev` starts the renderer with hot reload and opens Electron against the hosted API.
-To run the API and worker locally too, set `SANJEEVANI_API_URL=http://localhost:8787`. See
+`pnpm dev` starts the renderer with hot reload, the API on `http://localhost:8787` and the
+worker, then opens Electron. Set `SANJEEVANI_API_URL` to use a hosted API instead. See
 [backend setup](docs/db-and-worker-setup.md) for details.
 
-| Command          | What it does                                  |
-| ---------------- | --------------------------------------------- |
-| `pnpm dev`       | Run the desktop app in development            |
-| `pnpm typecheck` | Type-check every package and the tests        |
-| `pnpm lint`      | Run ESLint                                    |
-| `pnpm test`      | Run the test suite                            |
-| `pnpm build`     | Build main, preload and renderer bundles      |
-| `pnpm package`   | Package the desktop app with electron-builder |
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `pnpm dev`             | Run the desktop app in development            |
+| `pnpm typecheck`       | Type-check every package and the tests        |
+| `pnpm lint`            | Run ESLint                                    |
+| `pnpm test`            | Run the test suite                            |
+| `pnpm benchmark:cause` | Show which green candidates merge, and why    |
+| `pnpm build`           | Build main, preload and renderer bundles      |
+| `pnpm package`         | Package the desktop app with electron-builder |
 
 ## Repository layout
 

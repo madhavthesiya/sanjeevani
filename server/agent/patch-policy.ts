@@ -19,7 +19,7 @@ interface Edit {
   readonly added: string[]
 }
 
-interface FileChange {
+export interface FileChange {
   /** The path before the change, or null for a new file. */
   from: string | null
   /** The path after the change, or null for a deleted file. */
@@ -137,7 +137,7 @@ const matchesAny = (patterns: readonly RegExp[], text: string) =>
 const count = (lines: readonly string[], patterns: readonly RegExp[]) =>
   lines.filter((line) => matchesAny(patterns, line)).length
 
-const isTestFile = (path: string) => matchesAny(TEST_FILE, path)
+export const isTestFile = (path: string) => matchesAny(TEST_FILE, path)
 
 /**
  * Where tests can be marked or removed. Rust unit tests live in `src/` under
@@ -173,7 +173,7 @@ function track(files: FileChange[], from: string | null, to: string | null): Fil
 }
 
 /** The files a unified diff touches, with the lines it adds and removes in each. */
-function filesOf(patch: string): FileChange[] {
+export function filesOf(patch: string): FileChange[] {
   const lines = patch.split('\n')
   // normalizePatch gives a multi-file diff `diff --git` lines; without them a
   // `---`/`+++` pair before a hunk starts the next file, as in `diff -u` output.

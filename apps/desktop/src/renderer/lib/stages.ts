@@ -176,6 +176,8 @@ export function eventLabel(type: string): string {
     'run.patched': 'Patch written',
     'run.sandboxing': 'Testing in sandbox',
     'run.sandboxed': 'Sandbox finished',
+    'run.cause_checking': 'Checking the fix against the old code',
+    'run.cause_checked': 'Cause of the pass checked',
     'run.attempt_failed': 'Attempt failed',
     'run.agent_tried': 'Agent attempt',
     'run.publishing': 'Opening pull request',

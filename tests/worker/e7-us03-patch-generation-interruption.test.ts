@@ -10,6 +10,7 @@ import { createMemoryRecorder } from '../../server/agent/recorder.ts'
 import { createTestFaultInjector } from '../../server/shared/fault-injection.ts'
 import { graphStep } from '../../server/worker/index.ts'
 import { type WorkerLeaseContext } from '../../server/worker/runs.ts'
+import { redBase } from '../helpers/red-base.ts'
 
 const REPO = { owner: 'octo', name: 'repo', installationId: '1', defaultBranch: 'main' }
 const VALID_PATCH = [
@@ -295,25 +296,27 @@ describe('E7 US-03 — Patch Generation Interruption', () => {
     ])
     const applyRecorder = createMemoryRecorder()
     let applyRetrySandboxRuns = 0
-    const retryGraph = compileHealGraph({
-      git: baseGit(),
-      sandbox: {
-        runValidation: async () => {
-          applyRetrySandboxRuns += 1
-          return { verdict: 'pass', commands: ['node --test'], exitCode: 0, output: 'ok' }
+    const retryGraph = compileHealGraph(
+      redBase({
+        git: baseGit(),
+        sandbox: {
+          runValidation: async () => {
+            applyRetrySandboxRuns += 1
+            return { verdict: 'pass', commands: ['node --test'], exitCode: 0, output: 'ok' }
+          },
         },
-      },
-      recorder: applyRecorder,
-      faultInjector: applyFaultInjector,
-      repair: {
-        repair: async ({ previousAttempt }) => ({
-          diagnosis: 'd',
-          plan: 'p',
-          // Vary diff genuinely on attempt 2 (normalizePatch trims trailing newlines)
-          patch: previousAttempt ? ALT_VALID_PATCH : VALID_PATCH,
-        }),
-      },
-    })
+        recorder: applyRecorder,
+        faultInjector: applyFaultInjector,
+        repair: {
+          repair: async ({ previousAttempt }) => ({
+            diagnosis: 'd',
+            plan: 'p',
+            // Vary diff genuinely on attempt 2 (normalizePatch trims trailing newlines)
+            patch: previousAttempt ? ALT_VALID_PATCH : VALID_PATCH,
+          }),
+        },
+      }),
+    )
     const recovered = await retryGraph.invoke({
       runId: 'run-apply-fault',
       repository: REPO,

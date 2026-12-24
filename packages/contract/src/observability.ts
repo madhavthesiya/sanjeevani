@@ -213,6 +213,8 @@ const LEGACY_MAP: ReadonlyMap<
   ['candidate.rejected', { canonicalType: 'candidate.rejected', stage: 'generation' }],
   ['run.sandboxing', { canonicalType: 'validation.started', stage: 'validation' }],
   ['validation.started', { canonicalType: 'validation.started', stage: 'validation' }],
+  ['run.cause_checking', { canonicalType: 'evidence.recorded', stage: 'evidence' }],
+  ['run.cause_checked', { canonicalType: 'evidence.generated', stage: 'evidence' }],
   ['evidence.generated', { canonicalType: 'evidence.generated', stage: 'evidence' }],
   ['agent.run', { canonicalType: 'evidence.recorded', stage: 'evidence' }],
   ['agent.tool', { canonicalType: 'evidence.recorded', stage: 'evidence' }],

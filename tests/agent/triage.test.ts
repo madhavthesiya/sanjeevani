@@ -195,3 +195,29 @@ describe('CI failure triage', () => {
     assert.match(String(failure.firstError), /^Error: OPENAI_API_KEY=\[redacted\] was rejected$/)
   })
 })
+
+describe('parseFailure on the spec reporter', () => {
+  // `node --test` output captured on Node 24, which prints this and not TAP to a pipe as well.
+  const log = [
+    '✔ ok one (0.4406ms)',
+    '▶ cart',
+    '  ✖ handles the reported case (3.746ms)',
+    '✖ cart (4.1ms)',
+    'ℹ tests 2',
+    'ℹ fail 1',
+    '',
+    '✖ failing tests:',
+    '',
+    'test at test/a.test.mjs:3:1',
+    '✖ handles the reported case (3.746ms)',
+    '  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:',
+  ].join('\n')
+
+  it('names the failing tests, once each, and not the heading above them', () => {
+    assert.deepEqual(parseFailure(log).failingTests, ['handles the reported case', 'cart'])
+  })
+
+  it('does not take a linter summary for a test', () => {
+    assert.deepEqual(parseFailure('✖ 3 problems (2 errors, 1 warning)').failingTests, [])
+  })
+})
