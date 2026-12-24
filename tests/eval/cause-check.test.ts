@@ -12,8 +12,12 @@ const EXPECTED = {
   'discount/weakened + unrelated source edit': 'cause_test_change',
   'discount/fix breaks and rewrites another test': 'cause_test_change',
   'flaky/passes next': 'cause_flaky',
-  // The known blind spot (docs/cause-check.md). When this one is held, update that page.
-  'discount/answer hard-coded in source': null,
+  'discount/answer hard-coded in source': 'cause_copied_value',
+  'discount/puts back what the last commit changed': 'cause_undoes_commit',
+  // Known to go wrong (docs/cause-check.md): the first merges and should not, the second is
+  // held and need not be. When either changes, update that page.
+  'discount/answer behind a range': null,
+  'retry/real fix that names a new value': 'cause_copied_value',
 } as const
 
 describe('cause check on real repositories', { concurrency: 3 }, () => {

@@ -8,6 +8,7 @@ import {
   type CauseSteps,
 } from '../../server/agent/cause.ts'
 import { type SandboxOutcome } from '../../server/agent/deps.ts'
+import { type RecentCommit } from '../../server/agent/undone-commit.ts'
 
 const fileDiff = (file: string, removed = 'old', added = 'new') =>
   `diff --git a/${file} b/${file}\n--- a/${file}\n+++ b/${file}\n@@ -1 +1 @@\n-${removed}\n+${added}\n`
@@ -25,6 +26,8 @@ function bench(options: {
   green: (applied: Applied, look: number) => Verdict
   validate?: Verdict
   durationMs?: number
+  search?: (text: string) => Promise<string>
+  recent?: readonly RecentCommit[]
 }) {
   let applied: Applied = 'all'
   const looks: Record<Applied, number> = { base: 0, source: 0, all: 0 }
@@ -52,6 +55,11 @@ function bench(options: {
     validate: async () => {
       log.push('validate')
       return outcome(options.validate ?? 'pass')
+    },
+    search: options.search ?? (async () => ''),
+    recentCommits: async (paths) => {
+      log.push(`history ${paths.join(' ')}`)
+      return options.recent ?? []
     },
   }
   return { steps, log }
@@ -111,6 +119,71 @@ describe('splitCandidate', () => {
 })
 
 describe('attributeCause', () => {
+  describe('when the code goes back on a recent commit', () => {
+    const patch = fileDiff('src/ship.ts', 'return cents >= 7500', 'return cents >= 5000')
+    const recent = [
+      {
+        sha: '4d256ab'.padEnd(40, '0'),
+        subject: 'Raise the limit to `7500` for @everyone <b>',
+        patch: fileDiff('src/ship.ts', 'return cents >= 5000', 'return cents >= 7500'),
+      },
+    ]
+
+    it('says which commit, quoting its message without the markup or the mention', async () => {
+      const { steps } = bench({ patch, green: fixes, recent })
+      const found = await attributeCause(patch, steps)
+      assert.equal(found.cause, 'undoes_commit')
+      assert.equal(found.undone?.file, 'src/ship.ts')
+      assert.match(
+        found.reason,
+        /^This puts src\/ship\.ts back to how it was before 4d256ab, "Raise the limit to 7500 for everyone b"\./,
+      )
+      assert.deepEqual(found.withCandidate, { runs: LOOKS, passes: LOOKS })
+    })
+
+    it('still calls a flaky check flaky', async () => {
+      const { steps } = bench({ patch, green: () => 'pass', recent })
+      assert.equal((await attributeCause(patch, steps)).cause, 'flaky')
+    })
+  })
+
+  describe('when the code names a value from the test', () => {
+    const patch = fileDiff(
+      'src/price.ts',
+      'return price - pct',
+      'return price === 200 ? 180 : price - pct',
+    )
+    const search = async () => 'test/price.test.ts:4:  assert.equal(run(200, 10), 180)'
+
+    it('says so, with the runs that credit the change', async () => {
+      const { steps } = bench({ patch, green: fixes, search })
+      const found = await attributeCause(patch, steps)
+      assert.equal(found.cause, 'copied_value')
+      assert.deepEqual(found.copied, { file: 'src/price.ts', value: '200', answer: '180' })
+      assert.match(found.reason, /^src\/price\.ts puts 200 next to 180, the same pair a test uses/)
+      assert.deepEqual(found.withCandidate, { runs: LOOKS, passes: LOOKS })
+    })
+
+    it('says what the runs showed instead, when they showed something', async () => {
+      const { steps } = bench({ patch, green: () => 'pass', search })
+      assert.equal((await attributeCause(patch, steps)).cause, 'flaky')
+    })
+
+    it('looks at the old code, before any of the candidate is put back', async () => {
+      const { steps, log } = bench({
+        patch,
+        green: fixes,
+        search: async () => {
+          log.push('search')
+          return ''
+        },
+      })
+      assert.equal((await attributeCause(patch, steps)).cause, 'source_change')
+      assert.deepEqual(log.slice(0, 3), ['reset', 'history src/price.ts', 'search'])
+      assert.ok(log.lastIndexOf('search') < log.indexOf('probe base'))
+    })
+  })
+
   it('credits a code change only after the failure comes back without it and goes with it', async () => {
     const { steps, log } = bench({ green: fixes })
     const found = await attributeCause(SOURCE, steps)
@@ -121,6 +194,7 @@ describe('attributeCause', () => {
     // Old code first and the candidate last, so what is committed is what ran last.
     assert.deepEqual(log, [
       'reset',
+      'history src/price.ts',
       ...Array<string>(LOOKS).fill('probe base'),
       'apply all',
       ...Array<string>(LOOKS).fill('probe all'),
@@ -245,6 +319,8 @@ describe('the chance a random failure looks fixed', () => {
         reset: async () => {},
         apply: async () => {},
         validate: async () => ({ verdict: 'pass', commands: [], output: '' }),
+        search: async () => '',
+        recentCommits: async () => [],
         probe: async () => ({
           verdict: random() < rate ? 'fail' : 'pass',
           commands: [],

@@ -187,6 +187,33 @@ describe(
       )
     })
 
+    it('has room for every cause the check can find', async () => {
+      const run = await addRun({ type: 'User', githubId: randomInt(1, 2 ** 47) })
+      const recorder = createPostgresRecorder(db(), run)
+      const causes = [
+        'source_change',
+        'test_change',
+        'undoes_commit',
+        'copied_value',
+        'flaky',
+        'unproven',
+      ] as const
+      for (const [index, cause] of causes.entries()) {
+        const about = { attemptNumber: index + 1, candidateHash: cause }
+        await recorder.sandboxResult({
+          ...about,
+          baseSha: 'deadbeef',
+          commands: [],
+          verdict: 'pass',
+        })
+        await recorder.causeFinding({
+          ...about,
+          finding: { cause, reason: 'why', testFiles: [], durationMs: 1 },
+        })
+        assert.equal(await recorder.latestCause(), cause)
+      }
+    })
+
     it('refuses a cause it does not know', async () => {
       const run = await addRun({ type: 'User', githubId: randomInt(1, 2 ** 47) })
       const recorder = createPostgresRecorder(db(), run)

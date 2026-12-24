@@ -268,6 +268,8 @@ export function buildCorrelatedAttempts(detail: ApiRunDetail): ReviewCorrelatedA
 
 const CAUSE_LABEL: Readonly<Record<string, string>> = {
   test_change: 'Passes because its tests changed',
+  undoes_commit: 'Undoes a recent commit',
+  copied_value: 'May only work for the value in the test',
   flaky: 'The failing check is flaky',
   unproven: 'Not known to be what fixed the build',
 }

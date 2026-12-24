@@ -71,6 +71,8 @@ describe('heal timeline: grouping events by stage', () => {
     assert.equal(waiting(), 'Waiting for your review of #97')
     for (const code of [
       'cause_test_change',
+      'cause_undoes_commit',
+      'cause_copied_value',
       'cause_flaky',
       'cause_unproven',
       'base_moved',
@@ -93,6 +95,8 @@ describe('heal timeline: grouping events by stage', () => {
       /^The code change is what fixed it/,
     )
     assert.match(words({ cause: 'test_change' }), /^It passes because its tests changed/)
+    assert.match(words({ cause: 'undoes_commit' }), /^It undoes a recent commit/)
+    assert.match(words({ cause: 'copied_value' }), /^It may only work for the value in the test/)
     assert.match(words({ cause: 'flaky' }), /^The failing check is flaky/)
     assert.match(words({ cause: 'something new' }), /^Not known to be what fixed the build/)
 

@@ -464,8 +464,9 @@ describe('autonomous heal loop', () => {
     assert.deepEqual(tools.slice(3), [
       'git_read_file',
       'git_apply_patch',
-      // The cause check: back to the old code, then the candidate again.
+      // The cause check: back to the old code, a look at its history, then the candidate again.
       'git_reset',
+      'git_recent_commits',
       'git_apply_patch',
       'git_commit',
       'git_push',

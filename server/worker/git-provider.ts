@@ -363,6 +363,10 @@ export function createGitHubGitProvider(
       return workspace.search(text)
     },
 
+    async recentCommits(paths) {
+      return workspace.recentCommits(paths)
+    },
+
     async getFailureLogs() {
       if (context.conflictRepair) {
         const repair = context.conflictRepair

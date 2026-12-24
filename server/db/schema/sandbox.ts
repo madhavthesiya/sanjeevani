@@ -66,7 +66,7 @@ export const sandboxResults = pgTable(
     check(
       'sandbox_results_cause_check',
       sql`${table.cause} is null
-          or ${table.cause} in ('source_change','test_change','flaky','unproven')`,
+          or ${table.cause} in ('source_change','test_change','undoes_commit','copied_value','flaky','unproven')`,
     ),
     check(
       'sandbox_results_baseline_candidate_check',

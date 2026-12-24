@@ -671,6 +671,8 @@ export const createNodes = (deps: AgentDependencies) => {
             apply: (part) => git.applyPatch(part),
             probe,
             validate: () => sandbox.runValidation(validationOf(state, candidateHash)),
+            search: (text) => git.search(text),
+            recentCommits: (paths) => git.recentCommits(paths),
           })
         } catch (error) {
           if (endsThisWorker(error)) throw error

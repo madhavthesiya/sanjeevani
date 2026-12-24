@@ -1,5 +1,12 @@
+import { findCopiedValue, type CopiedValue, type SearchBase } from './copied-value.ts'
 import { type SandboxOutcome } from './deps.ts'
 import { filesOf, isTestFile, type FileChange } from './patch-policy.ts'
+import {
+  findUndoneCommit,
+  pathsBefore,
+  type RecentCommit,
+  type UndoneCommit,
+} from './undone-commit.ts'
 
 /**
  * Whether the candidate's change to the code is what turned the build green.
@@ -12,8 +19,10 @@ import { filesOf, isTestFile, type FileChange } from './patch-policy.ts'
  *   2. with only its non-test files, the original tests have to pass
  *   3. with the whole candidate the failure has to be gone, every time
  *
- * It reads no test code, so it holds for any language whose tests live in their own files. The
- * rules in patch-policy.ts, which do read the diff, refuse the obvious cases before this runs.
+ * Those three read no test code, so they hold for any language whose tests live in their own
+ * files. A change that passes them may still go back on a commit that was meant, which
+ * undone-commit.ts looks for, or only recognise the test's input, which copied-value.ts looks
+ * for. The rules in patch-policy.ts refuse the obvious cases before any of this runs.
  * See docs/cause-check.md for the design, the measurements, and what it cannot see.
  */
 export type Cause =
@@ -21,6 +30,10 @@ export type Cause =
   | 'source_change'
   /** Green depends on the candidate's edits to the tests. */
   | 'test_change'
+  /** The code change does it, by putting back what a recent commit changed. */
+  | 'undoes_commit'
+  /** The code change does it, by naming a value that seems to come from the test. */
+  | 'copied_value'
   /** The failure comes and goes on the same code. */
   | 'flaky'
   /** The check could not be finished, so nothing is claimed. */
@@ -41,6 +54,10 @@ export interface CauseFinding {
   readonly withCandidate?: CauseTally
   /** The full validation with the candidate's test edits left out. Absent when it made none. */
   readonly originalTests?: SandboxOutcome['verdict']
+  /** The recent commit the code change goes back on. */
+  readonly undone?: UndoneCommit
+  /** What the code change seems to have taken from a test. */
+  readonly copied?: CopiedValue
   /** The test files the candidate edits. */
   readonly testFiles: readonly string[]
   /** Time in the sandbox, installs included. */
@@ -124,6 +141,10 @@ export interface CauseSteps {
   readonly probe: () => Promise<SandboxOutcome>
   /** Runs the whole validation on the checkout as it is. */
   readonly validate: () => Promise<SandboxOutcome>
+  /** Finds text in the tracked files. Only called with nothing applied. */
+  readonly search: SearchBase
+  /** The newest commits that touched these files, newest first. */
+  readonly recentCommits: (paths: readonly string[]) => Promise<readonly RecentCommit[]>
 }
 
 /** Stops the looks with a finding. Never leaves this file. */
@@ -202,6 +223,9 @@ export async function attributeCause(
     }
 
     await steps.reset()
+    const recent = await steps.recentCommits(pathsBefore(split.source))
+    const undone = findUndoneCommit(split.source, recent)
+    const copied = undone === null ? await findCopiedValue(split.source, steps.search) : null
     const withoutCandidate = await look('fail', {})
     if (withoutCandidate.passes > 0) {
       return {
@@ -236,6 +260,25 @@ export async function attributeCause(
         withCandidate,
       }
     }
+    // These two come last, because they only read: anything the runs showed is said instead.
+    if (undone !== null) {
+      return {
+        ...known,
+        cause: 'undoes_commit',
+        reason: undoneReason(undone),
+        withCandidate,
+        undone,
+      }
+    }
+    if (copied !== null) {
+      return {
+        ...known,
+        cause: 'copied_value',
+        reason: copiedReason(copied),
+        withCandidate,
+        copied,
+      }
+    }
     return {
       ...known,
       cause: 'source_change',
@@ -253,6 +296,23 @@ export async function attributeCause(
   }
   return { ...found, testFiles: split.testFiles, durationMs }
 }
+
+function undoneReason({ sha, subject, file }: UndoneCommit): string {
+  return `This puts ${file} back to how it was before ${sha.slice(0, 7)}, "${plain(subject)}". Merge it if that commit was a mistake. If it was meant, close this and update the test.`
+}
+
+/** Someone's commit message, made safe to quote in a pull request: no markup, no mentions. */
+const plain = (text: string) => short(text.replace(/[`*_<>[\]|@#\\"]/g, '').trim())
+
+function copiedReason({ file, value, answer }: CopiedValue): string {
+  const what =
+    answer === null
+      ? `${file} checks for exactly ${short(value)}, which only the tests mention`
+      : `${file} puts ${short(value)} next to ${short(answer)}, the same pair a test uses`
+  return `${what}. Check that the fix works for other values too, not just the one in the test.`
+}
+
+const short = (text: string) => (text.length > 60 ? `${text.slice(0, 60)}…` : text)
 
 function minutes(ms: number): string {
   return ms < 60_000 ? `${Math.round(ms / 1000)} s` : `${Math.round(ms / 60_000)} min`

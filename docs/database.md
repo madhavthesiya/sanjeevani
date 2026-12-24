@@ -387,15 +387,15 @@ Index: `webhook_deliveries_received_at_idx` on `received_at` (for
 
 ### `sandbox_results`
 
-| Column           | Type              | Constraints                                                                                |
-| ---------------- | ----------------- | ------------------------------------------------------------------------------------------ |
-| `id`             | uuid              | PK                                                                                         |
-| `run_id`         | uuid              | not null, FK → `runs.id` restrict                                                          |
-| `verdict`        | `sandbox_verdict` | not null                                                                                   |
-| `artifact_key`   | text              | not null (log object key; not the log body)                                                |
-| `cause`          | text              | null until the cause check finishes; `source_change`, `test_change`, `flaky` or `unproven` |
-| `cause_evidence` | jsonb             | the runs behind `cause` (redacted)                                                         |
-| `created_at`     | timestamptz       | not null, default now() **(exec)**                                                         |
+| Column           | Type              | Constraints                                                                                                                 |
+| ---------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | uuid              | PK                                                                                                                          |
+| `run_id`         | uuid              | not null, FK → `runs.id` restrict                                                                                           |
+| `verdict`        | `sandbox_verdict` | not null                                                                                                                    |
+| `artifact_key`   | text              | not null (log object key; not the log body)                                                                                 |
+| `cause`          | text              | null until the cause check finishes; `source_change`, `test_change`, `undoes_commit`, `copied_value`, `flaky` or `unproven` |
+| `cause_evidence` | jsonb             | the runs behind `cause` (redacted)                                                                                          |
+| `created_at`     | timestamptz       | not null, default now() **(exec)**                                                                                          |
 
 A run may have many rows (one per attempt). Open and merge only when the
 **latest** row is `pass`; a CI repair also needs `cause = source_change` on that row. Running

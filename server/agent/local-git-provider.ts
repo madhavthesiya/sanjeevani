@@ -10,6 +10,7 @@ import {
   type BoundedPatchLimits,
 } from '../security/bounded-patch-policy.ts'
 import { GitDeniedError } from '../worker/git.ts'
+import { readRecentCommits, type RecentCommit } from './undone-commit.ts'
 
 const MAX_READ_BYTES = 100 * 1024
 /** The identity the worker commits heals under (server/worker/git.ts). */
@@ -245,6 +246,14 @@ export class LocalGitProvider implements GitProvider {
   async listFiles(): Promise<string[]> {
     const out = await runGit(this.worktreePath, ['ls-files', '-z'], { signal: this.signal })
     return out.split('\0').filter(Boolean)
+  }
+
+  async recentCommits(paths: readonly string[]): Promise<RecentCommit[]> {
+    return readRecentCommits(
+      (args) => runGit(this.worktreePath, args, { signal: this.signal }),
+      this.baseSha,
+      paths,
+    )
   }
 
   async search(text: string): Promise<string> {

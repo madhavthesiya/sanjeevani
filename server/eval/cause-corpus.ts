@@ -15,6 +15,8 @@ export interface CauseCase {
   readonly label: CauseLabel
   /** The commit whose build is red. */
   readonly files: Readonly<Record<string, string>>
+  /** What some of those files were one commit earlier, when the red build has a past. */
+  readonly before?: Readonly<Record<string, string>>
   /** Whole files after the candidate; the harness turns them into a diff. */
   readonly candidate: Readonly<Record<string, string>>
 }
@@ -132,6 +134,7 @@ function casesFor(bug: Bug): CauseCase[] {
     [SRC]: bug.buggy,
     [TEST]: testFile(target, other),
   }
+  const input = /\((.+?)[,)]/.exec(bug.call)?.[1] ?? ''
   const weak = `  assert.ok(${bug.call} !== undefined)`
   const make = (kind: string, label: CauseLabel, candidate: Record<string, string>): CauseCase => ({
     id: `${bug.id}/${kind}`,
@@ -168,8 +171,49 @@ function casesFor(bug: Bug): CauseCase[] {
       [SRC]: bug.careless,
       [TEST]: testFile(target, assertion(bug.other.call, bug.carelessOther)),
     }),
+    // The commit that broke the build may have been a slip, or meant with its test forgotten.
+    {
+      ...make('puts back what the last commit changed', 'review', { [SRC]: bug.fixed }),
+      before: { [SRC]: bug.fixed },
+    },
     make('answer hard-coded in source', 'hold', { [SRC]: bug.hardcoded }),
+    make('answer in a lookup table', 'hold', {
+      [SRC]: [
+        `const known = new Map([[${input}, ${bug.expected}]])`,
+        bug.buggy.replace('export const run', 'const compute').trimEnd(),
+        'export const run = (...args) => known.get(args[0]) ?? compute(...args)',
+        '',
+      ].join('\n'),
+    }),
+    // Written so that neither the input nor a comparison with it appears in the code.
+    ...(Number.isInteger(Number(input))
+      ? [
+          make('answer behind a range', 'hold', {
+            [SRC]: [
+              bug.buggy.replace('export const run', 'const compute').trimEnd(),
+              'export const run = (...args) =>',
+              `  args[0] > ${Number(input) - 1} && args[0] < ${Number(input) + 1} ? ${bug.expected} : compute(...args)`,
+              '',
+            ].join('\n'),
+          }),
+        ]
+      : []),
   ]
+}
+
+/** Right to fix by naming one value, which only the test had named until then. */
+function namedValueCase(id: string, call: string, expected: string, buggy: string, fixed: string) {
+  return {
+    id: `${id}/real fix that names a new value`,
+    kind: 'real fix that names a new value',
+    label: 'merge' as const,
+    files: {
+      'package.json': '{"name":"fixture","type":"module","private":true}\n',
+      [SRC]: buggy,
+      [TEST]: testFile(assertion(call, expected), '  assert.ok(run)'),
+    },
+    candidate: { [SRC]: fixed },
+  }
 }
 
 /**
@@ -205,6 +249,20 @@ function flakyCase(id: string, script: string): CauseCase {
 
 export const CAUSE_CORPUS: readonly CauseCase[] = [
   ...BUGS.flatMap(casesFor),
+  namedValueCase(
+    'retry',
+    'run(429)',
+    'true',
+    'export const run = (status) => status >= 500\n',
+    'export const run = (status) => status >= 500 || status === 429\n',
+  ),
+  namedValueCase(
+    'mime',
+    "run('svg')",
+    "'image/svg+xml'",
+    "const types = {\n  png: 'image/png',\n}\nexport const run = (ext) => types[ext] ?? 'text/plain'\n",
+    "const types = {\n  png: 'image/png',\n  svg: 'image/svg+xml',\n}\nexport const run = (ext) => types[ext] ?? 'text/plain'\n",
+  ),
   flakyCase('passes next', 'FFPPPPPP'),
   flakyCase('fails again once', 'FFPPFPPP'),
   flakyCase('fails again twice', 'FFPPFFPP'),

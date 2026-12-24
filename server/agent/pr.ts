@@ -75,7 +75,7 @@ function section(text: string): string {
 function cutAtWord(text: string, max: number): string {
   const cut = text.slice(0, max)
   const space = cut.lastIndexOf(' ')
-  return (space >= (max * 2) / 3 ? cut.slice(0, space) : cut).replace(/[\s,;:]+$/, '')
+  return (space >= (max * 2) / 3 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, '')
 }
 
 export function buildPrTitle(
@@ -95,14 +95,19 @@ export function buildPrTitle(
     return 'Security: bump dependency to fixed version'
   }
 
-  const subject = failure.firstError ?? failure.failingTests[0] ?? 'failing CI check'
-  const oneLine = redactText(subject).split('\n')[0]?.trim() ?? 'failing CI check'
+  // A test's name says what broke; what its assertion printed ("2 !== 3") rarely does.
+  const test = kind === undefined || kind === 'ci' ? failure.failingTests[0] : undefined
+  const subject = test ?? failure.firstError ?? failure.failingTests[0] ?? 'failing CI check'
+  const oneLine = (redactText(subject).split('\n')[0]?.trim() ?? 'failing CI check').replace(
+    /^error: (?=\S)/i,
+    '',
+  )
   const trimmed = oneLine.length > 60 ? `${cutAtWord(oneLine, 57)}...` : oneLine
 
   if (kind === 'cd') {
     return `Fix deploy: ${trimmed}`
   }
-  return `fix: ${trimmed}`
+  return test === undefined ? `fix: ${trimmed}` : `Fix failing test: ${trimmed}`
 }
 
 export function buildCommitMessage(
@@ -218,6 +223,8 @@ export function buildPrReviewPacketSummary(content: PrContent): PrReviewPacketSu
 
 const CAUSE_HEADLINE = {
   test_change: 'This passes because its tests changed',
+  undoes_commit: 'This undoes a recent commit',
+  copied_value: 'This fix may only work for the value in the test',
   flaky: 'The failing check is flaky',
   unproven: 'Not known to be what fixed the build',
 } as const

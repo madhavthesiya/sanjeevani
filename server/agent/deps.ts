@@ -1,6 +1,7 @@
 import { type FailureContext } from './triage.ts'
 import { type RunRecorder } from './recorder.ts'
 import { type FaultInjector } from '../shared/fault-injection.ts'
+import { type RecentCommit } from './undone-commit.ts'
 
 export interface PullRequestRef {
   readonly number: number
@@ -72,6 +73,11 @@ export interface GitProvider {
   listFiles(): Promise<string[]>
   /** Lines of tracked files containing `text` literally, as `path:line:content`. */
   search(text: string): Promise<string>
+  /**
+   * The newest commits before this run that touched any of these files, newest first. Absent
+   * where a run has no history to read.
+   */
+  recentCommits?(paths: readonly string[]): Promise<readonly RecentCommit[]>
 }
 
 /** A window of a file the failure points at, so the model edits what is there. */

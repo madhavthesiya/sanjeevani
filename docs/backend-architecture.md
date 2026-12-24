@@ -372,7 +372,9 @@ A passing sandbox says the build is green with the candidate, not why. Before a 
 may merge, `causeNode` (`server/agent/cause.ts`) takes parts of the candidate away and looks
 at what the tests do: without it the failure must come back three times out of three, with
 only its non-test files the original tests must pass, and with all of it the failure must be
-gone three times out of three. Anything else still opens the pull request, with a warning at
+gone three times out of three. It also holds a change that puts back what a recent commit changed
+(`server/agent/undone-commit.ts`) and one that names a value which seems to come from a test
+(`server/agent/copied-value.ts`). Anything else still opens the pull request, with a warning at
 the top, and waits for a person. Design, measurements and limits: [cause-check.md](cause-check.md).
 
 ### GitHub API
