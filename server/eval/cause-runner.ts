@@ -105,12 +105,23 @@ async function diffOf(repoDir: string, candidate: Readonly<Record<string, string
   return patch
 }
 
+/** The case's red commit, on top of the one before it when the case has one. */
+async function repositoryFor(item: CauseCase) {
+  const repo = await createTempGitRepo({ ...item.files, ...item.before })
+  if (!item.before) return repo
+  for (const file of Object.keys(item.before)) {
+    await writeFile(resolve(repo.repoDir, file), item.files[file] ?? '', 'utf8')
+  }
+  gitSync(repo.repoDir, ['commit', '-am', 'Rework the calculation'])
+  return { ...repo, baseSha: gitSync(repo.repoDir, ['rev-parse', 'HEAD']).trim() }
+}
+
 export async function runCauseCase(
   item: CauseCase,
   runner: Runner = hostRunner(),
 ): Promise<CauseCaseResult> {
   const started = performance.now()
-  const { repoDir, baseSha } = await createTempGitRepo(item.files)
+  const { repoDir, baseSha } = await repositoryFor(item)
   let sandboxRuns = 0
   let merged = false
   try {

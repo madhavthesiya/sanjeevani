@@ -36,8 +36,9 @@ proves it in a sandbox. Only then does it open the pull request and merge it.
 
 - **Green is not enough.** A weakened assertion turns a build green too, and so does a flaky
   test. Before merging, Sanjeevani takes the fix away and checks that the failure comes back,
-  then checks that the original tests pass on the code change alone. If they do not, the pull
-  request waits for you and says why. See [the cause check](docs/cause-check.md).
+  then checks that the original tests pass on the code change alone. It also looks for a fix
+  that undoes a recent commit, or that only recognises the value in the test. If anything is off, the pull request waits for
+  you and says why. See [the cause check](docs/cause-check.md).
 
 - **Healing you control.** Choose the model for each repository, the fallbacks to use at
   a usage limit, a daily heal limit and whether Sanjeevani merges its own pull requests.

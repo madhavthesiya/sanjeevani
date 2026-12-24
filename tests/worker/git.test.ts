@@ -583,6 +583,55 @@ describe('GitWorkspace against real git', () => {
     await ws.cleanup()
   })
 
+  for (const mirrorRoot of [true, false]) {
+    it(`reads what the commits before a one-commit checkout changed, ${mirrorRoot ? 'through' : 'without'} a mirror`, async () => {
+      const origin = await upstream()
+      const git = async (...args: string[]) => {
+        const result = await execGit(args, {
+          cwd: origin.dir,
+          env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' },
+        })
+        assert.equal(result.code, 0, result.stderr)
+        return result.stdout.trim()
+      }
+      const save = async (file: string, text: string, message: string) => {
+        await fs.writeFile(path.join(origin.dir, file), text)
+        await git('add', '-A')
+        await git('-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-qm', message)
+        return git('rev-parse', 'HEAD')
+      }
+      const add = (sign: string) => `def add(a, b):\n    return a ${sign} b\n`
+      const fixed = await save('sum.py', add('+'), 'Add')
+      await save('other.py', 'x = 1\n', 'Not about this file')
+      const broken = await save('sum.py', add('*'), 'Multiply instead')
+
+      const ws = new GitWorkspace({
+        runId: 'run-real',
+        dir: path.join(await tempDir(), 'run-real'),
+        owner: 'acme',
+        name: 'eval',
+        token: async () => 'unused',
+        exec: execFrom(origin.dir),
+        ...(mirrorRoot ? { mirrorRoot: await tempDir() } : {}),
+      })
+      await ws.init()
+      await ws.fetchSha(broken)
+      await ws.checkout(broken)
+
+      const commits = await ws.recentCommits(['sum.py'])
+      assert.deepEqual(
+        commits.map((commit) => [commit.sha, commit.subject]),
+        [
+          [broken, 'Multiply instead'],
+          [fixed, 'Add'],
+        ],
+      )
+      assert.match(commits[0]?.patch ?? '', /- {4}return a \+ b\n\+ {4}return a \* b/)
+      assert.equal(await ws.getHeadSha(), broken, 'the checkout itself has not moved')
+      await ws.cleanup()
+    })
+  }
+
   it('keeps using the mirror after the tests replaced the checkout’s .git', async () => {
     const { ws, dir, sha } = await mirrored()
     const marker = path.join(await tempDir(), 'ran-on-the-host')

@@ -5,6 +5,7 @@ import * as fs from 'node:fs/promises'
 import * as os from 'node:os'
 import * as path from 'node:path'
 import { chownTree, sandboxOwner, type FileOwner } from '../sandbox/owner.ts'
+import { readRecentCommits, RECENT_COMMITS, type RecentCommit } from '../agent/undone-commit.ts'
 import { redactText } from '../shared/redact.ts'
 import { relativeInsideRoot } from '../shared/worktree-path.ts'
 import { SANDBOX_OWNED_PATHS } from './sandbox-profile.ts'
@@ -647,6 +648,27 @@ export class GitWorkspace {
       if (error instanceof GitCommandError && error.code === 1) return ''
       throw error
     }
+  }
+
+  /**
+   * The newest commits that touched these files. A checkout has only its own commit, so the
+   * few before it are fetched first, and only when something asks.
+   */
+  async recentCommits(paths: readonly string[]): Promise<RecentCommit[]> {
+    const sha = this.baseSha
+    if (!sha) throw new Error('Checkout the base commit before reading its history.')
+    // One more than is read, so that the oldest has a parent to be compared with.
+    const fetch = ['fetch', '--depth', String(RECENT_COMMITS + 1), '--quiet', 'origin', sha]
+    const mirror = this.mirrorPath
+    if (mirror === null) {
+      await this.run(fetch, { authenticated: true })
+    } else {
+      await withMirrorLock(mirror, async () => {
+        await removeStaleGitLocks(mirror)
+        await this.run(fetch, { authenticated: true, cwd: mirror })
+      })
+    }
+    return readRecentCommits(async (args) => (await this.run(args)).stdout, sha, paths)
   }
 
   /**

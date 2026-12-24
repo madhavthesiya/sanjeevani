@@ -118,6 +118,65 @@ describe('the cause check as a merge gate', () => {
     assert.match(bench.body(), /^> \[!WARNING\]\n> \*\*This passes because its tests changed\.\*\*/)
   })
 
+  const HARDCODED = change('src/add.ts', 'a - b', 'a === 40 ? 42 : a - b')
+  const copies = { patch: HARDCODED, green: (applied: string) => applied.includes('42') }
+
+  it('holds a fix that only knows the answer the test asks for', async () => {
+    const bench = await heal({
+      ...copies,
+      git: { search: async () => 'test/add.test.ts:3:  equal(add(40, 2), 42)' },
+    })
+
+    assert.equal((await bench.run()).status, 'awaiting_hitl')
+    assert.equal(bench.heldFor(), 'cause_copied_value')
+    assert.deepEqual(bench.merged, [])
+    assert.equal(bench.committed(), HARDCODED)
+    assert.match(bench.body(), /\*\*This fix may only work for the value in the test\.\*\*/)
+  })
+
+  it('holds a fix that puts back what the last commit changed, and names the commit', async () => {
+    const asked: (readonly string[])[] = []
+    const bench = await heal({
+      patch: SOURCE,
+      green: (applied) => applied.includes('a + b'),
+      git: {
+        recentCommits: async (paths) => {
+          asked.push(paths)
+          const patch = change('src/add.ts', 'a + b', 'a - b')
+          return [{ sha: 'c0ffee1'.padEnd(40, '0'), subject: 'Subtract instead', patch }]
+        },
+      },
+    })
+
+    assert.equal((await bench.run()).status, 'awaiting_hitl')
+    assert.equal(bench.heldFor(), 'cause_undoes_commit')
+    assert.deepEqual(bench.merged, [])
+    assert.deepEqual(asked, [['src/add.ts']])
+    assert.equal(bench.committed(), SOURCE)
+    assert.match(bench.body(), /\*\*This undoes a recent commit\.\*\*.*c0ffee1, "Subtract instead"/)
+  })
+
+  it('merges nothing when the history cannot be read', async () => {
+    const bench = await heal({
+      patch: SOURCE,
+      green: (applied) => applied.includes('a + b'),
+      git: { recentCommits: () => Promise.reject(new Error('git fetch failed')) },
+    })
+    assert.equal((await bench.run()).status, 'awaiting_hitl')
+    assert.equal(bench.heldFor(), 'cause_unproven')
+  })
+
+  it('merges nothing when the tests cannot be searched', async () => {
+    const bench = await heal({
+      ...copies,
+      git: { search: () => Promise.reject(new Error('git grep failed')) },
+    })
+
+    assert.equal((await bench.run()).status, 'awaiting_hitl')
+    assert.equal(bench.heldFor(), 'cause_unproven')
+    assert.equal(bench.committed(), HARDCODED)
+  })
+
   it('holds a change to an unrelated file when the failure went away by itself', async () => {
     let looks = 0
     const bench = await heal({
@@ -220,7 +279,13 @@ describe('the merge gateway and a stored cause', () => {
     assert.equal(g.merged(), 0)
   })
 
-  for (const cause of ['test_change', 'flaky', 'unproven'] as const) {
+  for (const cause of [
+    'test_change',
+    'undoes_commit',
+    'copied_value',
+    'flaky',
+    'unproven',
+  ] as const) {
     it(`refuses a candidate stored as ${cause}`, async () => {
       const g = await gateway('ci')
       await g.recorder.causeFinding({

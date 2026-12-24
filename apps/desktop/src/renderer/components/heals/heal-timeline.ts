@@ -168,6 +168,8 @@ function plural(count: number, noun: string): string {
 /** Why a pull request waits: the worker sends these as codes. */
 const REVIEW_REASONS: ReadonlyMap<string, string> = new Map([
   ['cause_test_change', 'it passes because its tests changed'],
+  ['cause_undoes_commit', 'it undoes a recent commit'],
+  ['cause_copied_value', 'it may only work for the value in the test'],
   ['cause_flaky', 'the failing check is flaky'],
   ['cause_unproven', 'it is not proven to be what fixed the build'],
   ['base_moved', 'the branch moved after the fix was tested'],
@@ -222,6 +224,10 @@ function causeWords(payload: Record<string, unknown>): string {
       return withReason('The code change is what fixed it', reason)
     case 'test_change':
       return withReason('It passes because its tests changed', reason)
+    case 'undoes_commit':
+      return withReason('It undoes a recent commit', reason)
+    case 'copied_value':
+      return withReason('It may only work for the value in the test', reason)
     case 'flaky':
       return withReason('The failing check is flaky', reason)
     default:

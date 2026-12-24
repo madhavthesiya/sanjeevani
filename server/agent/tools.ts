@@ -6,6 +6,7 @@ import {
   settingsViolations,
 } from './patch-policy.ts'
 import { type RunRecorder } from './recorder.ts'
+import { type RecentCommit } from './undone-commit.ts'
 import {
   validateBoundedPatch,
   DEFAULT_BOUNDED_PATCH_LIMITS,
@@ -30,6 +31,7 @@ export const ALLOWED_GIT_TOOLS = [
   'git_read_file',
   'git_list_files',
   'git_search',
+  'git_recent_commits',
   'git_reset',
   'conflict_still_active',
 ] as const
@@ -264,6 +266,15 @@ export class SecureGitClient {
   /** The text is logged; matches are not, as file contents are not. */
   async search(text: string): Promise<string> {
     return this.guarded('git_search', { text }, () => this.git.search(text))
+  }
+
+  /** Only which files were asked about is logged. */
+  async recentCommits(paths: readonly string[]): Promise<readonly RecentCommit[]> {
+    return this.guarded(
+      'git_recent_commits',
+      { paths },
+      async () => (await this.git.recentCommits?.(paths)) ?? [],
+    )
   }
 
   async conflictStillActive(): Promise<boolean> {

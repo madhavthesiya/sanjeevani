@@ -48,9 +48,28 @@ describe('buildPrTitle', () => {
     assert.match(title, /^fix: AssertionError: Expected 3 to equal 5$/)
   })
 
-  it('falls back to the first failing test name when firstError is null', () => {
-    const title = buildPrTitle(failure({ firstError: null, failingTests: ['adds two numbers'] }))
-    assert.match(title, /^fix: adds two numbers$/)
+  it('names the failing test, which says more than what its assertion printed', () => {
+    const title = buildPrTitle(
+      failure({
+        firstError: 'error: Expected values to be strictly equal: 2 !== 3',
+        failingTests: ['gives a partly filled page its own page', 'pageCount'],
+      }),
+    )
+    assert.equal(title, 'Fix failing test: gives a partly filled page its own page')
+  })
+
+  it('keeps the error for a deploy, where the log names a step and not a test', () => {
+    const title = buildPrTitle(
+      failure({ firstError: 'npm run build failed', failingTests: ['x'] }),
+      'cd',
+    )
+    assert.equal(title, 'Fix deploy: npm run build failed')
+  })
+
+  it('redacts and shortens a test name like any other text', () => {
+    const name = `${'word '.repeat(20)}ghs_ABCDEFGHIJKLMNOP`
+    const title = buildPrTitle(failure({ firstError: null, failingTests: [name] }))
+    assert.match(title, /^Fix failing test: (word )+word\.\.\.$/)
   })
 
   it('falls back to a generic message when both firstError and failingTests are absent', () => {
@@ -71,7 +90,7 @@ describe('buildPrTitle', () => {
           'error: The error is expected to be an instance of "RangeError". Received "TypeError"',
       }),
     )
-    assert.equal(title, 'fix: error: The error is expected to be an instance of...')
+    assert.equal(title, 'fix: The error is expected to be an instance of "RangeError"...')
   })
 
   it('keeps a firstError of exactly 60 characters whole', () => {
