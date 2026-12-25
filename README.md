@@ -16,7 +16,7 @@ Sanjeevani watches CI/CD Code Performance and Vulnerabilities, proves each fix i
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-[Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started) ·
+[Demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started) ·
 [Contributing](#contributing)
 
 <br>
@@ -26,6 +26,12 @@ Sanjeevani watches CI/CD Code Performance and Vulnerabilities, proves each fix i
 <sub>Screenshots show the real app with sample heals and usage numbers.</sub>
 
 </div>
+
+## Demo
+
+[![Preview: a fix is taken away to prove it works, then another is held because it undoes a commit](docs/demo/sanjeevani-demo.gif)](docs/demo/sanjeevani-demo.mp4)
+
+<sub><a href="docs/demo/sanjeevani-demo.mp4"><b>Watch the full demo</b></a> (2 minutes, with voice and subtitles). It replays two real heals from a test repository, sped up. The first fix is proven and merged. The second would have undone a deliberate change, so it waits for a person. The voice is computer-generated.</sub>
 
 ## Features
 

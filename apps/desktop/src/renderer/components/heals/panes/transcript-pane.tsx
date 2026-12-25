@@ -246,11 +246,11 @@ function eventIcon(eventType: string, failed: boolean, wraps: boolean): ReactNod
 }
 
 /**
- * A failure's reason, and a note such as why the sandbox is waiting, is the point of the row.
- * Those wrap. A short start or done line stays on one line.
+ * A failure's reason, a note such as why the sandbox is waiting, and what the cause check found
+ * are the point of the row. Those wrap. A short start or done line stays on one line.
  */
 function rowWraps(row: HealTimelineRow): boolean {
-  return row.tone === 'destructive' || row.phase === 'note'
+  return row.tone === 'destructive' || row.phase === 'note' || row.eventType === 'run.cause_checked'
 }
 
 /** One audit event: icon, its name in mono, a dot, what it says, how long it took, and when. */
