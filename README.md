@@ -29,9 +29,9 @@ Sanjeevani watches CI/CD Code Performance and Vulnerabilities, proves each fix i
 
 ## Demo
 
-[![Preview: a fix is taken away to prove it works, then another is held because it undoes a commit](docs/demo/sanjeevani-demo.gif)](docs/demo/sanjeevani-demo-75s.mp4)
+[![Preview: the fix is taken away and the tests fail, put back and they pass, then held because it undoes the newest commit](docs/demo/sanjeevani-demo.gif)](https://youtu.be/AYAkHeB_zH4)
 
-<sub><a href="docs/demo/sanjeevani-demo-75s.mp4"><b>Watch the demo</b></a> (75 seconds, with voice and subtitles) or the <a href="docs/demo/sanjeevani-demo.mp4">2-minute version</a>. They replay two real heals from a test repository, sped up. The first fix is proven and merged. The second would have undone a deliberate change, so it waits for a person. The voice is computer-generated.</sub>
+<sub><a href="https://youtu.be/AYAkHeB_zH4"><b>Watch the 72-second demo</b></a> or the <a href="https://youtu.be/YxXkmAF2NM0">2-minute version</a>, both with voice and subtitles. They replay real heals from a test repository, sped up. The voice is computer-generated.</sub>
 
 ## Features
 
