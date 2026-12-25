@@ -110,6 +110,24 @@ describe('heal timeline: grouping events by stage', () => {
     assert.deepEqual(states(stages(events)), states(stages(upToReview())), 'it moves no stage')
   })
 
+  it('stays in the sandbox stage until the cause check has finished', () => {
+    const sandboxed = [
+      ev('run.sandboxing', { stage: 'sandbox', attempt: 1 }, 100),
+      ev('run.sandboxed', { stage: 'sandbox', attempt: 1, verdict: 'pass' }, 110),
+      ev('run.cause_checking', { stage: 'sandbox', attempt: 1 }, 110),
+    ]
+    const checking = build('running', sandboxed)
+    assert.equal(checking.stages[3].state, 'running')
+    assert.equal(checking.stages[4].state, 'waiting', 'nothing is being published yet')
+
+    const checked = build('running', [
+      ...sandboxed,
+      ev('run.cause_checked', { stage: 'sandbox', attempt: 1, cause: 'source_change' }, 130),
+    ])
+    assert.equal(checked.stages[3].state, 'done')
+    assert.equal(checked.stages[4].state, 'running')
+  })
+
   it('puts every event in its stage, in the order the pipeline ran them', () => {
     const events = upToReview()
     const timeline = build('awaiting_hitl', events)
