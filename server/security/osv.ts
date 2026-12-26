@@ -19,6 +19,7 @@ export interface OsvFinding {
 }
 
 export interface OsvQueryResult {
+  /** Only `complete` may be read as "nothing else is known to be vulnerable". */
   readonly status: 'complete' | 'incomplete'
   readonly findings: readonly OsvFinding[]
   readonly error?: string
@@ -293,6 +294,7 @@ export interface OsvLookupOptions {
 
 const sharedCache = new Map<string, OsvCacheEntry>()
 
+/** `complete` is false when any part of OSV's answer is missing, so a gap never reads as clean. */
 async function collectAdvisory(
   doFetch: typeof fetch,
   apiUrl: string,
@@ -300,7 +302,7 @@ async function collectAdvisory(
   now: number,
   pkg: { name: string; version: string },
   first: OsvBatchResult | undefined,
-): Promise<OsvVulnerability[]> {
+): Promise<{ vulns: OsvVulnerability[]; complete: boolean }> {
   const collected = [...(first?.vulns ?? [])]
   let token = first?.next_page_token
   let bytes = 0
@@ -349,12 +351,16 @@ async function collectAdvisory(
     cache.set(cacheKey, { timestamp: now, vulns: [advisory] })
     return advisory
   })
-  return hydrated.filter((vuln): vuln is OsvVulnerability => vuln !== null)
+  const vulns = hydrated.filter((vuln): vuln is OsvVulnerability => vuln !== null)
+  // A page token still set here means the loop above stopped early.
+  const complete = first !== undefined && !token && vulns.length === collected.length
+  return { vulns, complete }
 }
 
 /**
  * Batch queries OSV.dev for vulnerabilities in the given packages.
- * Caches results for 24 hours. If OSV is down or unreachable, returns { status: 'incomplete' }.
+ * Caches complete results for 24 hours. If OSV is down, or any part of its answer cannot be
+ * loaded, returns { status: 'incomplete' } with the findings that did arrive.
  */
 export async function queryOsv(
   packages: readonly LockedPackage[],
@@ -374,6 +380,7 @@ export async function queryOsv(
 
   const uncachedQueries: Array<{ name: string; version: string }> = []
   const vulnsByPkg = new Map<string, OsvVulnerability[]>()
+  const unanswered: string[] = []
 
   for (const [key, pkg] of uniquePkgs) {
     const cached = cache.get(key)
@@ -422,10 +429,11 @@ export async function queryOsv(
         const results = data.results ?? []
         const hydrated = await mapLimit(slice, ADVISORY_CONCURRENCY, async (queryPkg, j) => ({
           key: `${queryPkg.name}@${queryPkg.version}`,
-          vulns: await collectAdvisory(doFetch, apiUrl, cache, now, queryPkg, results[j]),
+          ...(await collectAdvisory(doFetch, apiUrl, cache, now, queryPkg, results[j])),
         }))
         for (const row of hydrated) {
-          cache.set(row.key, { timestamp: now, vulns: row.vulns })
+          if (row.complete) cache.set(row.key, { timestamp: now, vulns: row.vulns })
+          else unanswered.push(row.key)
           vulnsByPkg.set(row.key, row.vulns)
         }
       } catch (error) {
@@ -460,6 +468,14 @@ export async function queryOsv(
         summary: vuln.summary ?? vuln.details ?? 'Security vulnerability',
         fixedVersion,
       })
+    }
+  }
+
+  if (unanswered.length > 0) {
+    return {
+      status: 'incomplete',
+      findings,
+      error: `OSV did not return every advisory for ${unanswered.length} package(s), including ${unanswered[0]}`,
     }
   }
 

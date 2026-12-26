@@ -236,6 +236,80 @@ describe('OSV query: offline tests with mocked fetch', () => {
     assert.match(resultNetwork.error ?? '', /connection refused/)
   })
 
+  describe('when OSV answers only part of the question', () => {
+    const lodash: OsvVulnerability = {
+      id: 'GHSA-lodash',
+      summary: 'Prototype pollution in lodash',
+      database_specific: { severity: 'HIGH' },
+    }
+    const batch = (...results: object[]) => Response.json({ results })
+    const fakeOsv = (routes: Record<string, () => Response>) =>
+      (async (input: string | URL | Request) => {
+        const route = Object.keys(routes).find((path) => String(input).endsWith(path))
+        return route ? (routes[route]?.() as Response) : new Response('', { status: 503 })
+      }) as typeof fetch
+
+    it('is incomplete when an advisory cannot be loaded, and keeps the others', async () => {
+      const result = await queryOsv([pkg('lodash', '4.17.20'), pkg('express', '4.18.2')], {
+        fetchImpl: fakeOsv({
+          '/querybatch': () => batch({ vulns: [lodash] }, { vulns: [{ id: 'GHSA-lost' }] }),
+        }),
+        cache: new Map(),
+      })
+
+      assert.equal(result.status, 'incomplete')
+      assert.match(result.error ?? '', /express@4\.18\.2/)
+      assert.deepEqual(
+        result.findings.map((finding) => finding.advisoryId),
+        ['GHSA-lodash'],
+      )
+    })
+
+    it('asks again next time instead of caching the partial answer', async () => {
+      const cache = new Map()
+      const stub = () => batch({ vulns: [{ id: 'GHSA-lodash' }] })
+      const options = { cache, now: 1700000000000 }
+
+      const first = await queryOsv([pkg('lodash', '4.17.20')], {
+        ...options,
+        fetchImpl: fakeOsv({ '/querybatch': stub }),
+      })
+      const second = await queryOsv([pkg('lodash', '4.17.20')], {
+        ...options,
+        fetchImpl: fakeOsv({
+          '/querybatch': stub,
+          '/vulns/GHSA-lodash': () => Response.json(lodash),
+        }),
+      })
+
+      assert.equal(first.status, 'incomplete')
+      assert.equal(second.status, 'complete')
+      assert.equal(second.findings.length, 1)
+    })
+
+    it('is incomplete when a later page of results cannot be loaded', async () => {
+      const result = await queryOsv([pkg('lodash', '4.17.20')], {
+        fetchImpl: fakeOsv({
+          '/querybatch': () => batch({ vulns: [lodash], next_page_token: 'page-2' }),
+        }),
+        cache: new Map(),
+      })
+
+      assert.equal(result.status, 'incomplete')
+      assert.equal(result.findings.length, 1)
+    })
+
+    it('is incomplete when the answer has no row for a package', async () => {
+      const result = await queryOsv([pkg('lodash', '4.17.20'), pkg('express', '4.18.2')], {
+        fetchImpl: fakeOsv({ '/querybatch': () => batch({ vulns: [lodash] }) }),
+        cache: new Map(),
+      })
+
+      assert.equal(result.status, 'incomplete')
+      assert.match(result.error ?? '', /express@4\.18\.2/)
+    })
+  })
+
   it('caches results for 24 hours to avoid redundant requests', async () => {
     let callCount = 0
     const mockFetch = (async () => {
