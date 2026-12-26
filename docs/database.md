@@ -3,7 +3,7 @@
 > Desktop direction: [Local repository orchestration](local-orchestrator.md) is the
 > current architecture and implementation plan. The material below documents the
 > retained hosted CI-healing compatibility system and its historical roadmap.
-> Docker deployment files have been removed; the desktop uses a local SQLite host.
+> The desktop host keeps its state in PostgreSQL, in the `orchestrator` schema.
 
 Schema for the hosted backend. Tasks in [tasks.md](tasks.md). Why the
 tables exist: [backend-architecture.md](backend-architecture.md).

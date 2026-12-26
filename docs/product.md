@@ -3,7 +3,7 @@
 > Desktop direction: [Local repository orchestration](local-orchestrator.md) is the
 > current architecture and implementation plan. The material below documents the
 > retained hosted CI-healing compatibility system and its historical roadmap.
-> Docker deployment files have been removed; the desktop uses a local SQLite host.
+> The desktop host keeps its state in PostgreSQL, in the `orchestrator` schema.
 
 When CI goes red, Sanjeevani proves a fix in a sandbox, opens a PR, and **merges
 that PR**. It targets TypeScript repositories on GitHub Actions.
@@ -50,7 +50,8 @@ accepts authenticated repair requests and exposes runs and activity to API clien
 
 ## Rules
 
-- Push only `refs/heads/sanjeevani/{run_id}`. No force-push. No push to `main`.
+- Push only `refs/heads/sanjeevani/{run_id}`. Never a plain force-push: a retry may replace
+  its own branch with `--force-with-lease`. No push to `main`.
 - Merge **only** the PR this run opened, after `sandbox_results.verdict = pass`.
 - Allowlisted tools, logged with `run_id`. Unknown tools fail closed.
 - Do not weaken tests. Infra / secrets / flakes: report and stop.

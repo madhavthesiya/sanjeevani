@@ -131,7 +131,7 @@ is re-run before each PR, and its numbers go in the PR description.
   kind, and repos with deploy workflows keep manual merge until detection is proven.
 - An upgrade can move many transitive packages. One PR per package, at most 3 open per repo, manual
   review.
-- OSV can be slow or down. Cache for 24 hours, retry, and mark the scan incomplete instead of clean.
+- OSV can be slow or down. Cache for 24 hours, retry, and mark the scan incomplete instead of clean. The same goes for a partial answer: save what arrived, close nothing.
 
 ## Open questions for the team lead
 

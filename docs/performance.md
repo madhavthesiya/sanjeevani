@@ -2,7 +2,7 @@
 
 ## Local desktop orchestration
 
-The local host schedules from SQLite and wakes on submission/completion/cancellation
+The local host schedules from PostgreSQL and wakes on submission/completion/cancellation
 or the next retry deadline; it does not poll GitHub or spin a model while idle.
 Independent task reads use separate committed snapshots. Dependencies consume no
 execution slots. The limits are four active tasks globally and two per repository

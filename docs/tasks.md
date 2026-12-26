@@ -3,7 +3,7 @@
 > Desktop direction: [Local repository orchestration](local-orchestrator.md) is the
 > current architecture and implementation plan. The material below documents the
 > retained hosted CI-healing compatibility system and its historical roadmap.
-> Docker deployment files have been removed; the desktop uses a local SQLite host.
+> The desktop host keeps its state in PostgreSQL, in the `orchestrator` schema.
 
 One TypeScript repo. The GitHub App stays on. The CLI shows everything.
 
