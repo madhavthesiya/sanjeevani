@@ -13,7 +13,7 @@ the tests, tools, commands and results. All numbers come from runs on
 | System testing (black box)                     | Done                                                                         | `tests/system/blackbox-ep-bva.test.ts`                                                                       |
 | Acceptance testing                             | Done                                                                         | `tests/acceptance/uat-workflows.test.ts`                                                                     |
 | GUI testing                                    | Done                                                                         | `tests/gui/` (Vitest + Testing Library), `tests/e2e/` (Playwright + Electron)                                |
-| Mutation testing                               | Done                                                                         | `stryker.config.mjs`, `reports/mutation.html`                                                                |
+| Mutation testing                               | Done                                                                         | `tests/config/stryker.config.mjs`, `reports/mutation.html`                                                   |
 | Non-functional testing                         | Done                                                                         | `tests/non-functional/`                                                                                      |
 
 ## 1. Unit testing — how we did it
@@ -162,7 +162,7 @@ pnpm test:report          # copies both, merged, to docs/testing/reports/mutatio
 ```
 
 Targets are the security-critical files, where a missed bug matters most. Each runs against the
-tests written for it (`stryker.config.mjs`, and `stryker.redact.config.mjs` for the redactor):
+tests written for it (`tests/config/stryker.config.mjs`, and `tests/config/stryker.redact.config.mjs` for the redactor):
 
 | File                                           | Mutants | Killed | Timed out | Survived | Score |
 | ---------------------------------------------- | ------- | ------ | --------- | -------- | ----- |
@@ -173,7 +173,7 @@ tests written for it (`stryker.config.mjs`, and `stryker.redact.config.mjs` for 
 | `server/shared/redact.ts`                      | 136     | 123    | 6         | 7        | 94.9% |
 | **All files**                                  | 426     | 362    | 19        | 45       | 89.4% |
 
-The overall score is **89.4%**, above the 80% target in `stryker.config.mjs` (75% fails the run).
+The overall score is **89.4%**, above the 80% target in `tests/config/stryker.config.mjs` (75% fails the run).
 
 What we learned from it:
 

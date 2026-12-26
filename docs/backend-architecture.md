@@ -702,6 +702,6 @@ HITL before merge, Electron Heal, OAuth, agent-on-checkout, fingerprints,
 
 ## Ruleset
 
-[`sanjeevani-protocols.json`](../sanjeevani-protocols.json) is the desired live ruleset. It targets
+[`sanjeevani-protocols.json`](../.github/sanjeevani-protocols.json) is the desired live ruleset. It targets
 `~DEFAULT_BRANCH` and requires an approving review, linear history, Copilot code review and
 CodeQL code scanning. Repository administrators keep the GitHub ruleset aligned with this file.

@@ -32,7 +32,7 @@ export default tseslint.config(
       'scripts/**/*.mjs',
       '**/vite.config.mts',
       'tests/vitest.config.ts',
-      'stryker.config.mjs',
+      'tests/config/*.mjs',
     ],
     languageOptions: {
       globals: { ...globals.node },

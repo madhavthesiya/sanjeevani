@@ -11,7 +11,7 @@ whether this is a development or packaged build. Name the journey being polished
 observable acceptance criteria before editing. Preserve unrelated work and running sessions.
 Branch from the intended integration base; do not assume a local stacked branch is merged.
 
-Read `.agents/skills/AGENTS.md`, `CONTRIBUTING.md`, and the relevant code. Treat architecture docs
+Read `.agents/skills/AGENTS.md`, `.github/CONTRIBUTING.md`, and the relevant code. Treat architecture docs
 as claims to check against the checkout. Keep desktop task execution and the API/worker healer
 separate in findings: a pass in one does not establish a pass in the other.
 

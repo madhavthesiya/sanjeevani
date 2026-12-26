@@ -14,7 +14,7 @@ import { savedAppIconId } from './app-icon-id.mjs'
 const choiceFile = () => join(app.getPath('userData'), 'app-icon.json')
 
 function iconsDir(): string {
-  // Shipped: `<resources>/app-icons` (electron-builder.yml). Development: the source folder.
+  // Shipped: `<resources>/app-icons` (build/electron-builder.yml). Development: the source folder.
   return app.isPackaged
     ? join(process.resourcesPath, 'app-icons')
     : join(app.getAppPath(), 'apps', 'desktop', 'resources', 'app-icons')

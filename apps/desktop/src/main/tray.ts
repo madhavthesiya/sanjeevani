@@ -30,7 +30,7 @@ const listening = new Set<number>()
 let pending: TrayCommand[] = []
 
 function trayDir(): string {
-  // Shipped: `<resources>/tray` (electron-builder.yml). Development: the source folder.
+  // Shipped: `<resources>/tray` (build/electron-builder.yml). Development: the source folder.
   return app.isPackaged
     ? join(process.resourcesPath, 'tray')
     : join(app.getAppPath(), 'apps', 'desktop', 'resources', 'tray')

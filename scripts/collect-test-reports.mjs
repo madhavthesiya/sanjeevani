@@ -16,8 +16,8 @@ import {
 import { homedir } from 'node:os'
 import { join, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import sharedConfig from '../stryker.config.mjs'
-import redactConfig from '../stryker.redact.config.mjs'
+import sharedConfig from '../tests/config/stryker.config.mjs'
+import redactConfig from '../tests/config/stryker.redact.config.mjs'
 
 const root = process.cwd()
 const out = 'docs/testing/reports'

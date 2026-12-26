@@ -81,7 +81,7 @@ export function configureCodeCache(): void {
 /**
  * Windows only: the AppUserModelID groups the app's notifications under its own name and icon.
  * Without it a heal's notification is attributed to Electron. It must match `appId` in
- * electron-builder.yml, which the installer registers.
+ * build/electron-builder.yml, which the installer registers.
  */
 export function configureAppUserModelId(): void {
   if (process.platform === 'win32') app.setAppUserModelId('dev.sanjeevani.app')

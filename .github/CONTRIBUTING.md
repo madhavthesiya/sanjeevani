@@ -17,8 +17,8 @@ when its code changes, output prefixed `[api]` and `[worker]`), and Electron ope
 answers. An API already running on that port is used as it is. `SANJEEVANI_DEV_WORKER=off` keeps the
 worker out.
 
-The task list is [docs/tasks.md](docs/tasks.md). Layout and
-security: [AGENTS.md](.agents/skills/AGENTS.md) (applies to people as well as agents).
+The task list is [docs/tasks.md](../docs/tasks.md). Layout and
+security: [AGENTS.md](../.agents/skills/AGENTS.md) (applies to people as well as agents).
 
 ## Workflow
 
@@ -33,12 +33,12 @@ security: [AGENTS.md](.agents/skills/AGENTS.md) (applies to people as well as ag
    pnpm format:check
    ```
 5. **Open a PR** using the template. Keep it short and only claim what you verified; the
-   [`write-pull-request`](.agents/skills/write-pull-request/SKILL.md) skill has the rules and an
+   [`write-pull-request`](../.agents/skills/write-pull-request/SKILL.md) skill has the rules and an
    example.
 
 ## Polishing the product
 
-Use [the polishing workflow](docs/polishing.md) for evidence-based UX, reliability, provider,
+Use [the polishing workflow](../docs/polishing.md) for evidence-based UX, reliability, provider,
 performance and packaging passes. It includes a journey matrix, severity rules, completion gates
 and a ready-to-use agent instruction.
 
@@ -54,7 +54,7 @@ The checked-in ruleset targets the default branch. Repository administrators kee
 ruleset aligned with [sanjeevani-protocols.json](sanjeevani-protocols.json).
 
 Reviewers check correctness first, then the security rules in AGENTS.md, then
-[docs/performance.md](docs/performance.md) for run-path changes. Style is Prettier and ESLint's
+[docs/performance.md](../docs/performance.md) for run-path changes. Style is Prettier and ESLint's
 job.
 
 ## Using AI coding agents
