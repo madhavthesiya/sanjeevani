@@ -61,8 +61,9 @@ proves it in a sandbox. Only then does it open the pull request and merge it.
 
 - **One prompt box.** Run Claude Code, Codex, Cursor or any OpenRouter model in Agent,
   Plan, Debug or Multi-task mode.
-- **Isolated worktrees.** Each task runs in its own Git worktree, so agents never touch
-  your checkout.
+- **You choose where edits go.** Agent and Debug mode edit the folder you opened, at the
+  access level you pick, and leave the changes uncommitted. Plan and Multi-task mode only
+  read. The tasks you confirm each run in their own Git worktree and hand back a patch.
 - **A full workspace.** File explorer, CodeMirror editor, Git staging, terminals and a
   built-in browser, all in one window.
 
@@ -96,8 +97,8 @@ PostgreSQL and share their schemas through `@sanjeevani/contract`.
 
 - The renderer never touches the file system, provider keys or the database. It calls the
   typed `window.sanjeevani` bridge, and the main process does the work.
-- The repository host is an Electron utility process. It schedules agent tasks, each in its
-  own worktree pinned to a commit, and keeps running when the window closes.
+- The repository host is an Electron utility process. It runs Plan and Multi-task work,
+  each task in its own worktree pinned to a commit, and keeps running when the window closes.
 
 ### How a heal works
 
@@ -159,7 +160,7 @@ worker, then opens Electron. Set `SANJEEVANI_API_URL` to use a hosted API instea
 
 Branch from `main` (`feat/…`, `fix/…`, `docs/…` or `chore/…`), run the checks and open a
 PR. PRs are squash-merged after one approving review. The full workflow is in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Origin and contributors
 

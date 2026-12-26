@@ -143,4 +143,4 @@ Task-specific instructions live in `.agents/skills/` (read by Claude Code, Codex
   reserved for the agent.
 - Follow `.github/pull_request_template.md` and the `write-pull-request` skill: short, specific,
   only claims you verified.
-- See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the review and merge flow.
+- See [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) for the review and merge flow.
