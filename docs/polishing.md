@@ -151,7 +151,7 @@ These are inspection seeds, not a completed product audit (2026-11-12):
 
 1. **Align claims with behavior.** `scripts/dev.mjs` starts API/worker services, while
    `.agents/skills/AGENTS.md` says Electron does not launch them. Some performance docs still
-   describe SQLite and an OpenAI-only model path. Trace the current implementations and update
+   describe an OpenAI-only model path. Trace the current implementations and update
    each statement to describe the relevant path precisely.
 2. **Check the workspace promise.** `workspace-agent-composer.tsx` explicitly queues messages
    while execution is unavailable. Confirm the resting UI makes this clear. Decide the release

@@ -108,8 +108,9 @@ PostgreSQL and share their schemas through `@sanjeevani/contract`.
 
 The worker runs each heal as a LangGraph state graph and publishes nothing until the
 sandbox passes. It then repeats the failing check with and without the fix, and merges only
-when the change to the code is what made the difference. Heals push only to `sanjeevani/*` branches, never force-push and merge only
-the pull request they opened.
+when the change to the code is what made the difference. Heals push only to `sanjeevani/*` branches and merge only
+the pull request they opened. They never use a plain force-push: a retry may replace its own
+branch, but only with `--force-with-lease`, which fails if anyone else has pushed to it.
 
 More detail: [local orchestration](docs/local-orchestrator.md),
 [backend architecture](docs/backend-architecture.md) and [tech stack](docs/tech-stack.md).

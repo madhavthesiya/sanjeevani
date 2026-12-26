@@ -3,7 +3,7 @@
 > Desktop direction: [Local repository orchestration](local-orchestrator.md) is the
 > current architecture and implementation plan. The material below documents the
 > retained hosted CI-healing compatibility system and its historical roadmap.
-> Docker deployment files have been removed; the desktop uses a local SQLite host.
+> The desktop host keeps its state in PostgreSQL, in the `orchestrator` schema.
 
 Sanjeevani repairs a repo on a working branch, proves the change in a sealed
 container, opens a pull request, and **merges that PR**. It does not wait

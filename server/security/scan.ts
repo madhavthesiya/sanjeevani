@@ -932,30 +932,31 @@ export async function scanRepository(
   if (!lockError && !manifest) dependencyReason = 'no_lockfile'
   if (!lockError && manifest) {
     const osvResult: OsvQueryResult = await queryFn(manifest.packages)
+    const saved = await mapLimit(osvResult.findings, 8, (finding) =>
+      deps.store.upsertFinding({
+        repositoryId: input.repositoryId,
+        packageName: finding.packageName,
+        installedVersion: finding.installedVersion,
+        advisoryId: finding.advisoryId,
+        cveAliases: finding.cveAliases,
+        severity: finding.severity,
+        fixedVersion: finding.fixedVersion,
+        summary: finding.summary,
+        scannedSha: headSha,
+      }),
+    )
+    for (const res of saved) {
+      if (res.created) newFindings += 1
+      if (res.updated) updatedFindings += 1
+    }
+
+    // A finding missing from a partial answer may still be there, so only a complete one closes it.
     if (osvResult.status === 'incomplete') {
-      dependencyError = osvResult.error
+      dependencyError = osvResult.error ?? 'OSV returned an incomplete answer'
     } else {
       const activeAdvisoryKeys = new Set(
         osvResult.findings.map((finding) => `${finding.packageName}#${finding.advisoryId}`),
       )
-      const saved = await mapLimit(osvResult.findings, 8, (finding) =>
-        deps.store.upsertFinding({
-          repositoryId: input.repositoryId,
-          packageName: finding.packageName,
-          installedVersion: finding.installedVersion,
-          advisoryId: finding.advisoryId,
-          cveAliases: finding.cveAliases,
-          severity: finding.severity,
-          fixedVersion: finding.fixedVersion,
-          summary: finding.summary,
-          scannedSha: headSha,
-        }),
-      )
-      for (const res of saved) {
-        if (res.created) newFindings += 1
-        if (res.updated) updatedFindings += 1
-      }
-
       const activeFindings = await deps.store.listActiveFindings(input.repositoryId)
       const stale = activeFindings.filter((old) => {
         if (old.cweId || old.advisoryId.startsWith('CWE-')) return false

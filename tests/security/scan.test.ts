@@ -246,6 +246,41 @@ describe('Security scan: findings and idempotency', () => {
     assert.equal(result.error, 'OSV rate limited')
   })
 
+  it('saves what a partial OSV answer has and never closes what it leaves out', async () => {
+    const store = createMemorySecurityStore()
+    const advisory = (advisoryId: string): OsvQueryResult['findings'][number] => ({
+      advisoryId,
+      cveAliases: [],
+      packageName: 'lodash',
+      installedVersion: '4.17.20',
+      severity: 'high',
+      summary: 'Prototype pollution in lodash',
+      fixedVersion: '4.17.21',
+    })
+    const scan = (osv: OsvQueryResult) =>
+      scanRepository(repoInput, {
+        store,
+        github: {
+          branchHead: async () => 'commit-sha-1',
+          getFileContents: async () => sampleLockfileVulnerable,
+        },
+        queryOsv: async () => osv,
+      })
+
+    await scan({ status: 'complete', findings: [advisory('GHSA-old')] })
+    const partial = await scan({
+      status: 'incomplete',
+      error: 'OSV did not return every advisory',
+      findings: [advisory('GHSA-new')],
+    })
+
+    assert.equal(partial.status, 'incomplete')
+    assert.equal(partial.newFindings, 1)
+    assert.equal(partial.fixedFindings, 0)
+    const active = await store.listActiveFindings('repo-1')
+    assert.deepEqual(active.map((finding) => finding.advisoryId).sort(), ['GHSA-new', 'GHSA-old'])
+  })
+
   it('securityScanStep executes scan for single repository', async () => {
     const store = createMemorySecurityStore()
     const logged: Array<{ msg: string; meta?: Record<string, unknown> | undefined }> = []

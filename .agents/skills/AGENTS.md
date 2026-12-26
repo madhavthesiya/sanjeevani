@@ -4,12 +4,12 @@ Sanjeevani diagnoses a red CI build, proves a fix in a sandbox, opens a pull
 request, and merges **that** PR. It does not merge anyone else's work.
 
 The primary architecture is a local desktop host: Electron supervises a utility
-process running the custom TypeScript orchestrator and SQLite. The desktop agent
+process running the custom TypeScript orchestrator, with its state in PostgreSQL. The desktop agent
 execution direction is the user's installed CLI and its signed-in subscription;
 the API-backed runtime still needs migration.
-Start at [docs/local-orchestrator.md](../../docs/local-orchestrator.md). Hono/Postgres/
-Graphile and the CI healer remain a separate compatibility path; Electron does
-not require or launch them. Docker deployment files have been removed.
+Start at [docs/local-orchestrator.md](../../docs/local-orchestrator.md). Hono/Graphile
+and the CI healer remain a separate compatibility path; Electron does
+not require or launch them.
 
 Read before larger changes:
 
@@ -27,7 +27,7 @@ Read before larger changes:
 contract/           @sanjeevani/contract shared zod schemas
 electron/           desktop + local host supervision
 server/             @sanjeevani/server   one package.json and one tsconfig.json
-  orchestrator/     local SQLite scheduler, task DAGs, inboxes, harness adapters
+  orchestrator/     local scheduler (PostgreSQL), task DAGs, inboxes, harness adapters
   api/              Hono (webhooks + CLI)
   db/               Drizzle; drizzle.config.ts lives here
   worker/           graphile-worker
@@ -96,7 +96,7 @@ Agent execution and authentication:
 
 Local orchestrator:
 
-- SQLite belongs to one utility-process host. Do not open it in the renderer or
+- The `orchestrator` schema belongs to one utility-process host. Do not query it from the renderer or
   hold transactions across model calls, Git commands or other asynchronous work.
 - Every task is scoped to a workflow, repository and committed SHA. Reads use
   Git objects; task worktrees use `--no-checkout` so local filters cannot execute.
@@ -104,12 +104,13 @@ Local orchestrator:
   `AbortSignal`; late completions cannot revive cancelled workflows.
 - Local workflow success means valid agent outputs, not verified code. No shell,
   PR publication or merge authority is exposed through local model tools.
-- Model tools fail closed and write redacted per-task events in SQLite. Keep
+- Model tools fail closed and write redacted per-task events in PostgreSQL. Keep
   CLI authentication within the CLI, never in IPC results or persisted state.
 
 Legacy CI healer (from docs/backend-architecture.md):
 
-- The agent force-pushes nowhere and pushes only `refs/heads/sanjeevani/{run_id}`.
+- The agent pushes only `refs/heads/sanjeevani/{run_id}` and never uses a plain force-push.
+  A retry may replace that branch with `--force-with-lease`.
   It may merge **only** the PR for that run, after a passing `sandbox_results`
   row. Use the `add-agent-tool` skill for `merge_pull_request`.
 - Every agent tool is allowlisted, logged to `tool_invocations` / `audit_events` with `run_id`, and
